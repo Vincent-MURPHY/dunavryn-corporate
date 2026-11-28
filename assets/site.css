@@ -35,3 +35,6 @@ h1 em{color:var(--forest);font-style:italic}.hero .eyebrow,.subhero .eyebrow{col
 /* Preserve dedicated corporate navigation and interactive components */
 header nav .links summary{color:var(--graphite)}.links details>div{background:var(--paper);border-color:var(--rule);border-radius:0;box-shadow:none}.lang-current,.lang-switch{border-color:var(--rule);border-radius:0;color:var(--forest)}.lang-current{background:#e2e8df}.value-band,.roi-results{background:var(--forest);color:var(--ivory);border-radius:0}.value-band .eyebrow,.value-band a,.metric-grid strong{color:#d2e3d4}.value-band p{color:#d0d5ce}.roi-grid input{border-color:var(--rule);border-radius:0}.foot{grid-template-columns:2fr 1fr 1fr 1.4fr}.utility a{color:var(--ivory)!important}.hero p[style*="55c5ff"]{color:var(--forest)!important}
 @media(max-width:1050px){header nav .mobile-toggle{background:var(--ivory);color:var(--forest);border-color:var(--rule);border-radius:0}header nav .links details>div{background:#e8e9e0}header nav .links>details,header nav .links>a{border-color:var(--rule)}.foot{grid-template-columns:1fr 1fr}}
+
+/* Minimal masthead: remove utility strapline, retain a single subtle separator */
+body > .utility{display:none!important}body > header{border-bottom:1px solid #d8d8d2;background:#f4f2eb}body > header nav{border:0}
