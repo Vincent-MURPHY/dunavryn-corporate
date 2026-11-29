@@ -42,3 +42,6 @@ body > .utility{display:none!important}body > header{border-bottom:1px solid #d8
 /* Responsive editorial cards: support numbered and unnumbered articles */
 .cards article{min-width:0;border-radius:0}.cards article>*{min-width:0;overflow-wrap:break-word}.cards article:not(:has(>.num)){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 @media(max-width:1050px){.cards article,.cards article:not(:has(>.num)){display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:22px 0}.cards article>*{width:auto;max-width:100%;margin:0;grid-column:auto}.cards article h3{line-height:1.3}.cards article p{line-height:1.65}}
+
+/* Neutral language selectors */
+header nav .lang-current,header nav .lang-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:34px;padding:0;border:1px solid currentColor;border-radius:0;background:transparent;flex-shrink:0;text-decoration:none}header nav .lang-current{border-width:2px}header nav .lang-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
