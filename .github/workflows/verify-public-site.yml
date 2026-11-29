@@ -8,35 +8,34 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
-      - name: DNS diagnostics
-        run: |
+      - uses: actions/checkout@v4
+      - run: |
           dig +noall +answer dunavryn.com A
-          dig +noall +answer dunavryn.com AAAA
           dig +noall +answer www.dunavryn.com CNAME
-      - name: Verify live HTTPS and published content
-        shell: bash
-        run: |
           set -euo pipefail
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 12); do
             ok=1
-            for page in index.html index-fr.html murphy-rentals/; do
-              url="https://dunavryn.com/$page"
-              echo "Checking $url"
-              if ! curl --fail --silent --show-error --location --max-time 25 --dump-header headers.txt --output page.html --write-out 'HTTP %{http_code} URL %{url_effective} IP %{remote_ip}\n' "$url"; then
-                ok=0
-                continue
-              fi
-              cat headers.txt
-              sha256sum page.html
-              if grep -Eiq 'pre-incorporation|pré-incorporation|pré-constitution' page.html; then ok=0; fi
-              case "$page" in
-                index.html) grep -Fq 'Trust is not a one-time decision' page.html && grep -iq 'Murphy Rentals' page.html || ok=0 ;;
-                *) grep -iq 'DUNAVRYN' page.html || ok=0 ;;
-              esac
+            for page in / /index.html /index-fr.html; do
+              expected=index.html
+              if [ "$page" = /index-fr.html ]; then expected=index-fr.html; fi
+              for mode in normal fresh; do
+                url="https://dunavryn.com${page}"
+                if [ "$mode" = fresh ]; then url="$url?v=${GITHUB_SHA}"; fi
+                echo "Checking $url"
+                if ! curl --fail --silent --show-error --location --max-time 15 --dump-header headers.txt --output page.html --write-out 'HTTP %{http_code} URL %{url_effective}\n' "$url"; then
+                  ok=0
+                  continue
+                fi
+                cat headers.txt
+                sha256sum "$expected" page.html
+                cmp -s "$expected" page.html || ok=0
+                grep -Fq 'id="benchmark-execution"' page.html || ok=0
+                grep -Fq 'id="design-partners"' page.html || ok=0
+              done
             done
-            if [ "$ok" = 1 ]; then echo "Public content checks passed"; exit 0; fi
-            if [ "$attempt" != 5 ]; then sleep 30; fi
+            if [ "$ok" = 1 ]; then echo "All public URLs match source bytes"; exit 0; fi
+            sleep 35
           done
           exit 1
