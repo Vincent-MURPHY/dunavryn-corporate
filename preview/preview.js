@@ -9,7 +9,7 @@ async function assess(compare) {
     const body = JSON.stringify({tools, baseline: compare ? baseline : null});
     if (new TextEncoder().encode(body).length > 32768) throw new Error("Inventory exceeds 32 KB");
     status.textContent = "Requesting live ATS assessment...";
-    const response = await fetch("https://api.dunavryn.com/v1/assessments/mcp/tools", {method:"POST", headers:{"Content-Type":"application/json"}, body, signal:AbortSignal.timeout(15000)});
+    const response = await fetch("https://dev.dunavryn.com/v1/assessments/mcp/tools", {method:"POST", headers:{"Content-Type":"application/json"}, body, signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error("API returned HTTP " + response.status);
     const data = await response.json();
     if (!data.fingerprints || !data.status) throw new Error("Unexpected API response");
