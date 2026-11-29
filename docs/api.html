@@ -3,19 +3,19 @@
 DUNAVRYN | 29 November 2026 | Engineering preview
 
 ## Availability and access
-Private development API v0.3.0 and restricted preview implementation v0.1.0 are distinct. Public cloud access is not confirmed. Obtain the authorised service URL and authentication instructions from vincent@dunavryn.com. Do not send credentials or confidential tool definitions to public demonstrations.
+This reference covers the restricted engineering preview v0.1.0. Public cloud access is not confirmed. Obtain the authorised service URL and authentication instructions from vincent@dunavryn.com. Do not send credentials or confidential tool definitions to public demonstrations.
 
 ## Endpoint inventory
 | Method | Path | Input |
 |---|---|---|
 | GET | /health | None |
-| POST | /v1/assessments/mcp/tools | tools, optional baseline, private engine also allowed |
-| POST | /v1/assessments/package | ecosystem, name, version |
-| GET | /v1/intelligence/cve/{cve} | CVE identifier |
-| GET | /v1/mcp/discovery | limit (1–100, default 10), optional cursor |
-| POST | /v1/assessments/mcp | name, version, packages, remotes |
+| POST | /v1/assessments/mcp/tools | tools, optional baseline |
 
-Only health and MCP tool metadata assessment are implemented in the restricted preview. Other listed endpoints belong to the private development implementation; deployment of every endpoint has not been verified.
+
+
+
+
+This public contract covers health and MCP tool metadata assessment only.
 
 ## Quickstart
 Set ATS_BASE_URL to the authorised endpoint and ATS_TOKEN to a valid identity token supplied via the agreed access procedure. The example assumes bearer authentication at the deployment boundary; confirm with the service operator.
@@ -30,7 +30,7 @@ curl --fail-with-body --max-time 30 "$ATS_BASE_URL/v1/assessments/mcp/tools" \
 Save the returned fingerprints map as baseline in a subsequent request. Change the tool description, resubmit, and inspect drift.modified. Do not interpret a changed fingerprint as proof of malicious intent.
 
 ## Tool assessment request
-tools: array of JSON objects with unique nonempty string names. Restricted preview requires 1–20 tools and a maximum 32768-byte request with Content-Length. baseline: optional mapping of tool names to lowercase SHA-256 hexadecimal hashes; restricted preview permits up to 20 entries. Private implementation additionally supports an optional allowed list of tool names and at most 100 tools.
+tools: array of JSON objects with unique nonempty string names. Restricted preview requires 1–20 tools and a maximum 32768-byte request with Content-Length. baseline: optional mapping of tool names to lowercase SHA-256 hexadecimal hashes; restricted preview permits up to 20 entries.
 
 ## Response
 - fingerprints: map of observed tool names to SHA-256 digests.
