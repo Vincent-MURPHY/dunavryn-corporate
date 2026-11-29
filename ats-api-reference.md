@@ -1,3 +1,7 @@
+![DUNAVRYN](assets/dunavryn-mark.svg)
+
+**DUNAVRYN · Agent Trust Signal**
+
 # Agent Trust Signal — API reference
 
 DUNAVRYN | 29 November 2026 | Engineering preview
