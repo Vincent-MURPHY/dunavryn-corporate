@@ -3,7 +3,7 @@
   "info": {
     "title": "DUNAVRYN Agent Trust Signal — restricted preview",
     "version": "0.1.0",
-    "description": "Source-aligned engineering preview. Deployment access is not confirmed public.",
+    "description": "Restricted engineering preview contract, reviewed against source. Service access requires authorisation; this document does not grant access.",
     "contact": {
       "email": "vincent@dunavryn.com",
       "url": "https://dunavryn.com/"
@@ -38,7 +38,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Check service health"
       }
     },
     "/v1/assessments/mcp/tools": {
@@ -49,6 +50,14 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Assessment"
+              },
+              "example": {
+                "tools": [
+                  {
+                    "name": "quote",
+                    "description": "Calculate a synthetic rental quote"
+                  }
+                ]
               }
             }
           }
@@ -60,6 +69,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Result"
+                },
+                "example": {
+                  "fingerprints": {
+                    "quote": "8272b8b493327d0c2dab8ecccec9a8ff7e7650b459fe669a8b4d636f795b7fbe"
+                  },
+                  "drift": null,
+                  "findings": [],
+                  "status": "no_observed_indicators",
+                  "limitations": "Heuristic metadata review only; does not establish safety, runtime behavior, identity or actual permissions."
                 }
               }
             }
@@ -70,7 +88,8 @@
           "422": {
             "description": "Invalid request or inventory"
           }
-        }
+        },
+        "summary": "Assess MCP tool metadata"
       }
     }
   },
