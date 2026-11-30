@@ -33,6 +33,8 @@
   nav.innerHTML='<a class="brand" href="/'+(fr?'index-fr.html':'')+'"><img src="/assets/dunavryn-mark.svg" alt="">DUNAVRYN</a>'
       +'<div class="links">'+platform+solutions+link('/technology'+(fr?'-fr':'')+'.html',fr?'Technologie':'Technology')+resources+company+'</div>'
       +(fr?'<a class="lang-switch" href="/index.html" lang="en" hreflang="en" aria-label="English">EN</a><span class="lang-current" aria-current="true">FR</span>':'<span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="/index-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a>');
+  const explicit=current.querySelector('.lang-switch');
+  if(explicit){const generated=nav.querySelector('.lang-switch');if(generated)generated.replaceWith(explicit.cloneNode(true));}
   header.replaceChildren(nav);
 })();
 
