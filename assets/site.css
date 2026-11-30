@@ -45,3 +45,19 @@ body > .utility{display:none!important}body > header{border-bottom:1px solid #d8
 
 /* Neutral language selectors */
 header nav .lang-current,header nav .lang-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:34px;padding:0;border:1px solid currentColor;border-radius:0;background:transparent;flex-shrink:0;text-decoration:none}header nav .lang-current{border-width:2px}header nav .lang-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+
+/* Consistent, persistent corporate masthead. No fixed-content overlap. */
+body > header{position:sticky;top:0;z-index:1000;background:#f4f2eb;box-shadow:0 2px 8px rgba(0,0,0,.045)}
+body > header nav{min-width:0}
+body > header .links{min-width:0}
+body > header nav details>div{z-index:1010}
+html{scroll-padding-top:110px}
+.labcrosslink{padding:18px 0 24px;margin-inline:auto;max-width:1280px;width:90%;font-size:15px}
+.labcrosslink a{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;border-bottom:1px solid currentColor}
+.labtabs-wrap{padding:12px 0 18px;max-width:1280px}
+.labtabs-wrap .labtabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.lab .forest .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,72px);align-items:start}
+body.lab .forest .split>*{min-width:0;max-width:100%;overflow-wrap:break-word}
+@media(max-width:900px){body.lab .forest .split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1050px){body > header{max-height:100dvh;overflow-y:auto}html{scroll-padding-top:120px}}
