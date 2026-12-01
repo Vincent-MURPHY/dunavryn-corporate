@@ -1,0 +1,19 @@
+# DUNAVRYN
+
+> Independent security intelligence for agentic AI, MCP servers, APIs and software dependencies.
+
+Agent Trust Signal (ATS) helps enterprises assess security risks and collect verifiable evidence. Public documentation is available; service access requires authorisation. Development benchmarks are not independent production validation.
+
+## Company and platform
+- [Company](https://dunavryn.com/company.html): Company and founder information.
+- [ATS platform](https://dunavryn.com/signal.html): Security intelligence capabilities.
+- [French homepage](https://dunavryn.com/index-fr.html): Présentation en français.
+
+## Developer resources
+- [Documentation](https://dunavryn.com/docs/): Public developer portal.
+- [OpenAPI](https://dunavryn.com/docs/openapi.json): API specification.
+- [Security guidance](https://dunavryn.com/docs/security.html): Integration security.
+- [Research](https://dunavryn.com/research.html): Research and benchmark methodology.
+- [Observatory](https://dunavryn.com/observatory.html): Security observatory.
+
+Contact: vincent@dunavryn.com
