@@ -37,3 +37,16 @@ for(const file of ['developers.html','developers-fr.html'])test('Production mile
  await expect(page.locator('#production-milestone-20261201')).toContainText('0.3.0');
  await expect(page.locator('#operational-milestone')).toBeVisible();
 });
+
+for(const width of [390,1440])test('Sandbox registration language round trip '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto(base+'/docs/access.html');
+ await expect(page.locator('header .lang-switch')).toHaveAttribute('href','/docs/access-fr.html');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/docs/access-fr.html');
+ await expect(page.locator('html')).toHaveAttribute('lang','fr');
+ await expect(page.locator('#registration-heading')).toContainText('Créez votre clé API sandbox');
+ await expect(page.locator('header .lang-switch')).toHaveAttribute('href','/docs/access.html');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/docs/access.html');
+ await expect(page.locator('#registration-heading')).toContainText('Create your sandbox key');
+});
