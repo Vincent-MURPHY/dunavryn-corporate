@@ -21,3 +21,19 @@ for(const lab of labs)for(const width of [390,1440])test(lab+' language round tr
  await page.locator('header .lang-switch').click();
  await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
+
+for(const file of pages())for(const width of [390,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto(base+'/'+file);
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+ expect(overflow,file+' horizontal overflow').toBeLessThanOrEqual(2);
+ if(['index.html','index-fr.html','developers.html','developers-fr.html','signal.html','signal-fr.html'].includes(file)){
+  await testInfo.attach('page-preview',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+ }
+});
+for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
+ await page.goto(base+'/'+file);
+ await expect(page.locator('#production-milestone-20261201')).toBeVisible();
+ await expect(page.locator('#production-milestone-20261201')).toContainText('0.3.0');
+ await expect(page.locator('#operational-milestone')).toBeVisible();
+});
