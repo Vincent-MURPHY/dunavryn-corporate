@@ -50,3 +50,14 @@ for(const width of [390,1440])test('Sandbox registration language round trip '+w
  await expect(page).toHaveURL(base+'/docs/access.html');
  await expect(page.locator('#registration-heading')).toContainText('Create your sandbox key');
 });
+
+test('French homepage mobile API access menu opens French registration',async({page})=>{
+ await page.setViewportSize({width:390,height:900});await page.goto(base+'/index-fr.html');
+ await page.locator('header .mobile-toggle').click();
+ await page.locator('header summary').filter({hasText:/^Ressources$/}).click();
+ const access=page.locator('header a').filter({hasText:/^Accès API$/});
+ await expect(access).toHaveAttribute('href',/\/docs\/access-fr\.html$/);
+ await access.click();await expect(page).toHaveURL(base+'/docs/access-fr.html');
+ await expect(page.locator('html')).toHaveAttribute('lang','fr');
+ await expect(page.locator('#registration-heading')).toContainText('Créez votre clé API sandbox');
+});
