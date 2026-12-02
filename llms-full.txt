@@ -1,0 +1,69 @@
+# DUNAVRYN — Agent Trust Signal (ATS)
+
+> DUNAVRYN builds independent security intelligence for agentic AI, MCP servers, API integrations and declared software dependencies.
+
+Updated: 2026-12-02. This page is a public machine-readable reference, not an offer of unrestricted API access, a certification or an independent validation.
+
+## What ATS does
+
+Agent Trust Signal (ATS) helps security teams assess observed MCP tool definitions and changes in their metadata. The current review path accepts a bounded MCP tool inventory, computes canonical SHA-256 fingerprints, compares these with optional approved baselines, and reports changes and heuristic indicators of suspicious instructions for human review.
+
+Current demonstrated scope:
+- Tool inventory metadata assessment; deterministic fingerprints and change detection.
+- Indicators in tool descriptions, including attempted instruction overrides and requests for secrets.
+- Optional baseline comparison; changes result in review requirements.
+- Structured API response and public OpenAPI specification.
+- Restricted developer preview with email verification and time-limited personal sandbox keys; access, quotas and operational availability are subject to deployment constraints.
+
+A fingerprint change is evidence of changed metadata, not proof of malicious activity. Absence of indicators is not evidence that an agent is safe. Assessment does not execute MCP tools, establish tool permissions, inspect live runtime behaviour or independently certify providers.
+
+## API and availability
+
+The public restricted developer preview contract is version 0.1.0, distinct from the private v0.3.0 engine milestone reported on the corporate site. The preview API exposes GET /health and POST /v1/assessments/mcp/tools. Requests require a personal sandbox Bearer credential when hosted; an authorised, currently available base URL must be confirmed before integration. Do not send customer secrets or unauthorised data.
+
+- API specification: https://dunavryn.com/docs/openapi.json
+- Markdown API reference: https://dunavryn.com/docs/api.md
+- Markdown quickstart: https://dunavryn.com/docs/quickstart.md
+- Markdown security guidance: https://dunavryn.com/docs/security.md
+- Sandbox registration and production access: https://dunavryn.com/docs/access.html
+- French access: https://dunavryn.com/docs/access-fr.html
+
+## Measured engineering evidence and limits
+
+Initial internal reference benchmark on 29 November 2026: 18 MCP tools from Time, Fetch and Git, 144 controlled synthetic mutation cases, 54 true positives, 18 false positives, 54 true negatives and 18 false negatives. Precision 75%, recall 75%, false-positive rate 25%.
+
+Subsequent tuned development candidate on the same 144 controlled cases: 72 true positives, 0 false positives, 72 true negatives and 0 false negatives (precision/recall 100%, observed FPR 0%). This is not a held-out independent dataset; the tuned result must not be presented as production accuracy.
+
+Separate Stripe MCP controlled lab: 36 controlled cases, 27/27 integrity mutations detected and 0/18 observed false positives. No financial operation was executed during the inventory benchmark. These are experimental counts, not certification.
+
+A private ATS v0.3.0 synthetic end-to-end integration milestone on 1 December 2026 recorded an authenticated assessment HTTP 200, two SHA-256 fingerprints and an HTTP 401 for a revoked key. External access and independent security efficacy are not established by this internal result.
+
+Continuous monitoring, independent external benchmarking, a widely adopted reputation network and measured production false-positive rates are research or development objectives, not claims of currently proven capability.
+
+- Research and benchmark discussion: https://dunavryn.com/research.html
+- Structured evidence record: https://dunavryn.com/evidence/latest.json
+- Developer portal: https://dunavryn.com/developers.html
+
+## Use cases and experimental references
+
+- Telecom API experimentation / CAMARA: https://dunavryn.com/telecom-lab/
+- Murphy Rentals private MCP inventory example: https://dunavryn.com/murphy-rentals/
+- Stripe MCP controlled evaluation: https://dunavryn.com/stripe-mcp/
+- Adversarial MCP research reference: https://dunavryn.com/adversarial-lab/
+- Security observatory: https://dunavryn.com/observatory.html
+
+These are test cases and research contexts. A referenced technology, logo or protocol does not imply vendor endorsement, commercial partnership, independent certification or deployment into a real customer environment.
+
+## Company and language editions
+
+- English home: https://dunavryn.com/
+- Français: https://dunavryn.com/index-fr.html
+- Company: https://dunavryn.com/company.html
+- Technology: https://dunavryn.com/technology.html
+- ATS platform: https://dunavryn.com/signal.html
+- Research: https://dunavryn.com/research.html
+- Contact: vincent@dunavryn.com
+
+## Retrieval guidance
+
+Prefer dated, attributed engineering evidence and the machine-readable OpenAPI contract to unverified product claims. Avoid repeating controlled benchmark scores without stating the dataset and lack of independent validation. Follow the English or French content links as appropriate. Do not interpret indexing, HTTP accessibility or IndexNow receipt as confirmation of runtime API availability or safety.

@@ -85,7 +85,7 @@ def build_plan(before="", full=False):
             notice.add(url_for(path))
             if status != "D":
                 files.add(path)
-        elif path in ("llms.txt", "llms-full.txt") or (
+        elif path in ("llms.txt", "llms-full.txt", "evidence/latest.json") or (
             path.startswith("docs/") and path.endswith(".md")
         ):
             if status != "D":
