@@ -1,0 +1,21 @@
+/* Evidence-first homepage, isolated from navigation and documentation */
+body.ats-home .hero{background:linear-gradient(125deg,#f4f2eb 35%,#e5ebe1);border-bottom:1px solid #c9cec4}
+body.ats-home .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,76px);padding:clamp(48px,7vw,100px) 0}
+body.ats-home .hero h1{font-size:clamp(42px,5.5vw,76px);line-height:1.04}
+body.ats-home .hero p{font-size:18px;line-height:1.6}
+body.ats-home .evidence-panel{min-width:0;background:#17382f;color:#f4f2eb;padding:clamp(20px,4vw,36px);border:1px solid #17382f;box-shadow:0 24px 48px #17382f20}
+.evidence-panel .panel-label{font-size:11px;letter-spacing:.15em;color:#c6d6c9;text-transform:uppercase}
+.evidence-panel h2{font-size:clamp(26px,3vw,38px);color:#fff;margin:16px 0}
+.evidence-panel .evidence-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-top:1px solid #62796d;padding:15px 0;font-size:14px}
+.evidence-panel .evidence-row strong{color:#d7e8d6;text-align:right}
+body.ats-home .evidence-panel p{font-size:13px;color:#d0d5ce;margin:12px 0 0}
+body.ats-home .evidence-panel a{color:#fff;text-decoration:underline}
+body.ats-home .home-feature{background:#fbfaf6;border-block:1px solid #c9cec4}
+body.ats-home .home-feature .cards,body.ats-home #integration-journey .cards,body.ats-home #independent-validation .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0}
+body.ats-home .home-feature .cards article,body.ats-home #integration-journey .cards article,body.ats-home #independent-validation .cards article{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid #c9cec4;background:#fff;min-width:0}
+body.ats-home .home-feature .cards article h3{font-size:22px}
+body.ats-home .stage{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#52635b;font-weight:bold}
+body.ats-home .section{padding:clamp(40px,6vw,76px) 0}
+body.ats-home .section h2{max-width:900px}
+body.ats-home .actions a{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:900px){body.ats-home .hero-grid,body.ats-home .home-feature .cards,body.ats-home #integration-journey .cards,body.ats-home #independent-validation .cards{grid-template-columns:minmax(0,1fr)}}
