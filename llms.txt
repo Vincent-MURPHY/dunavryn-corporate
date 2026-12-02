@@ -17,3 +17,10 @@ Agent Trust Signal (ATS) helps enterprises assess security risks and collect ver
 - [Observatory](https://dunavryn.com/observatory.html): Security observatory.
 
 Contact: vincent@dunavryn.com
+
+## Expanded AI-readable reference
+- [Full AI-readable overview](https://dunavryn.com/llms-full.txt): Product scope, engineering evidence and limits.
+- [API reference in Markdown](https://dunavryn.com/docs/api.md): Versioned preview contract and authentication.
+- [Developer quickstart in Markdown](https://dunavryn.com/docs/quickstart.md): Synthetic assessment workflow.
+- [Security and limitations in Markdown](https://dunavryn.com/docs/security.md): Interpretation and safeguards.
+- [Structured evidence](https://dunavryn.com/evidence/latest.json): Dated internal benchmark facts and provenance.

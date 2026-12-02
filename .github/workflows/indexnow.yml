@@ -1,0 +1,54 @@
+name: IndexNow verified post-deployment
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_refresh:
+        description: Re-notify all public sitemap URLs
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run IndexNow unit tests (no external submissions)
+        run: python3 -m unittest discover -s tests -p test_indexnow.py -v
+
+  notify:
+    needs: tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for successful GitHub Pages deployment of exact main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/indexnow.py wait-pages --sha "$GITHUB_SHA"
+
+      - name: Verify live release and notify IndexNow
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          FULL_REFRESH: ${{ inputs.full_refresh }}
+        shell: bash
+        run: |
+          args=(run --sha "$GITHUB_SHA" --before "$BEFORE_SHA")
+          if [[ "$FULL_REFRESH" == "true" ]]; then args+=(--full); fi
+          python3 scripts/indexnow.py "${args[@]}"
