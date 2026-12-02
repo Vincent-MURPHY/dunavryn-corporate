@@ -37,6 +37,12 @@ class IndexNowTests(unittest.TestCase):
         self.assertIn("https://dunavryn.com/index-fr.html", plan["urls"])
         self.assertIn("https://dunavryn.com/research.html", plan["urls"])
 
+    def test_new_indexnow_key_submits_all_existing_pages(self):
+        with patch.object(mod, "changed_files", return_value=[("A", mod.KEY_FILE)]):
+            plan = mod.build_plan()
+        self.assertEqual(set(plan["urls"]),
+                         mod.sitemap_urls((mod.ROOT / "sitemap.xml").read_text()))
+
     def test_asset_change_notifies_all_pages(self):
         with patch.object(mod, "changed_files", return_value=[("M", "assets/site.css")]):
             plan = mod.build_plan()

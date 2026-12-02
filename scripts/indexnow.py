@@ -74,6 +74,10 @@ def build_plan(before="", full=False):
             if status != "D":
                 assets.add(path)
             notice.update(urls)
+        elif path == KEY_FILE:
+            # The first publication of the ownership proof announces every existing page.
+            if status != "D":
+                notice.update(urls)
         elif path == "sitemap.xml":
             files.add(path)
             notice.update(urls.symmetric_difference(old))
