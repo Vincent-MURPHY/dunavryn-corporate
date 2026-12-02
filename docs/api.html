@@ -18,7 +18,7 @@ This reference covers the restricted engineering preview v0.1.0. Create a sandbo
 This public contract covers health and MCP tool metadata assessment only.
 
 ## Quickstart
-Set ATS_BASE_URL to the authorised endpoint and ATS_TOKEN to a valid identity token supplied via the agreed access procedure. The example assumes bearer authentication at the deployment boundary; confirm with the service operator.
+Set ATS_BASE_URL to the confirmed sandbox assessment endpoint and ATS_TOKEN to the personal sandbox key obtained through email verification. Private production credentials and endpoints are separate.
 
 ```bash
 curl --fail-with-body --max-time 30 "$ATS_BASE_URL/v1/assessments/mcp/tools" \
@@ -40,7 +40,7 @@ tools: array of JSON objects with unique nonempty string names. Restricted previ
 - limitations: scope disclaimer.
 
 ## Errors
-HTTP 422: invalid inventory or schema; HTTP 413: restricted preview request exceeds body limit or required Content-Length is absent/invalid. Deployment authentication and infrastructure errors depend on the deployment boundary. Treat non-2xx as unavailable evidence, never as a successful assessment.
+HTTP 401: missing, invalid, expired or revoked sandbox key; HTTP 429: sandbox quota exceeded; HTTP 422: invalid inventory or schema; HTTP 413: restricted preview request exceeds body limit or required Content-Length is absent/invalid. Deployment authentication and infrastructure errors depend on the deployment boundary. Treat non-2xx as unavailable evidence, never as a successful assessment.
 
 ## Architecture
 MCP tools/list → inventory validation → deterministic JSON serialization → SHA-256 fingerprint → baseline comparison + heuristic review → structured evidence. No MCP tool execution occurs in this assessment.
