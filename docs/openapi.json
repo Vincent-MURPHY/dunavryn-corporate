@@ -39,7 +39,8 @@
             }
           }
         },
-        "summary": "Check service health"
+        "summary": "Check service health",
+        "security": []
       }
     },
     "/v1/assessments/mcp/tools": {
@@ -82,14 +83,25 @@
               }
             }
           },
+          "401": {
+            "description": "Missing, invalid, expired or revoked sandbox key"
+          },
           "413": {
             "description": "Content-Length required; maximum 32768 bytes"
           },
           "422": {
             "description": "Invalid request or inventory"
+          },
+          "429": {
+            "description": "Sandbox request quota exceeded"
           }
         },
-        "summary": "Assess MCP tool metadata"
+        "summary": "Assess MCP tool metadata",
+        "security": [
+          {
+            "SandboxBearer": []
+          }
+        ]
       }
     }
   },
@@ -215,6 +227,13 @@
             "type": "string"
           }
         }
+      }
+    },
+    "securitySchemes": {
+      "SandboxBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Personal sandbox API key obtained through email verification. Never expose keys in client-side code."
       }
     }
   }
