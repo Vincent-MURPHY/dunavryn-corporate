@@ -28,7 +28,11 @@ for(const file of pages())for(const width of [390,1440])test('Responsive '+file+
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
  expect(overflow,file+' horizontal overflow').toBeLessThanOrEqual(2);
  if(['index.html','index-fr.html','developers.html','developers-fr.html','signal.html','signal-fr.html'].includes(file)){
-  await testInfo.attach('page-preview',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  try {
+   await testInfo.attach('page-preview',{body:await page.screenshot({fullPage:true,animations:'disabled',timeout:15000}),contentType:'image/png'});
+  } catch (error) {
+   console.warn('Non-blocking screenshot artifact failure for '+file+' '+width+': '+String(error));
+  }
  }
 });
 for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
