@@ -194,3 +194,29 @@ test('Corporate content images use optimized formats, dimensions and lazy loadin
   }
  }
 });
+
+/* Compact-content release gate: compare protected chrome against the exact
+   pre-refinement stylesheet, using the same DOM and viewport. */
+for(const file of pages())for(const width of [360,390,768,1024,1440,1920])test('Protected chrome '+file+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto(base+'/'+file);
+ const header=page.locator('body > header'),footer=page.locator('body > footer');
+ await expect(header).toBeVisible();
+ await page.evaluate(()=>document.fonts.ready);
+ const before=await header.screenshot({animations:'disabled'});
+ const footBefore=await footer.count()?await footer.screenshot({animations:'disabled'}):null;
+ await page.evaluate(()=>{for(const sheet of document.styleSheets){try{for(let i=sheet.cssRules.length-1;i>=0;i--){const rule=sheet.cssRules[i];if(rule.cssText.includes('body:not(.lab) >'))sheet.deleteRule(i)}}catch(e){throw e}}});
+ expect(await header.screenshot({animations:'disabled'})).toEqual(before);
+ if(footBefore)expect(await footer.screenshot({animations:'disabled'})).toEqual(footBefore);
+ await page.reload();
+ const height=(await header.boundingBox()).height;
+ expect(height,file+' closed masthead height').toBeLessThanOrEqual(width<=1050?80:100);
+ const toggle=header.locator('.mobile-toggle');
+ if(await toggle.isVisible())await toggle.click();
+ for(const summary of await header.locator('details > summary').all()){
+  await summary.click();
+  const links=summary.locator('..').locator('a');
+  for(const link of await links.all())await expect(link).toBeVisible();
+  await summary.click();
+ }
+});
