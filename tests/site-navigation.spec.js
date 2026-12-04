@@ -39,12 +39,14 @@ for(const french of pages().filter(file=>file.endsWith('-fr.html'))){
  });
 }
 
-for(const file of pages())for(const width of [390,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
+for(const file of pages())for(const width of [320,360,390,430,1024,1280,1440,1920])test('Responsive '+file+' '+width,async({page},testInfo)=>{
  await page.setViewportSize({width,height:900});
  await page.goto(base+'/'+file);
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
  expect(overflow,file+' horizontal overflow').toBeLessThanOrEqual(2);
- if(['index.html','index-fr.html','developers.html','developers-fr.html','signal.html','signal-fr.html'].includes(file)){
+ const headerHeight=await page.locator('body > header').evaluate(element=>element.getBoundingClientRect().height);
+ expect(headerHeight,file+' header height at '+width+'px').toBeLessThanOrEqual(width<=1050?80:96);
+ if([390,1440].includes(width)&&['index.html','index-fr.html','developers.html','developers-fr.html','signal.html','signal-fr.html'].includes(file)){
   try {
    await testInfo.attach('page-preview',{body:await page.screenshot({fullPage:true,animations:'disabled',timeout:15000}),contentType:'image/png'});
   } catch (error) {
