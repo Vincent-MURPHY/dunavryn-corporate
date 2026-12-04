@@ -1,20 +1,29 @@
 # B4 — release readiness and evidence
 
-Status reviewed 2026-12-04: **HOLD — not approved for integration or release.** This is a release-planning record, not an authorization to merge or deploy. The target integration branch is `sprint/seo-founding-five-20261204` (PR #6); do not merge to `main` or deploy production. The open B1–B4 draft PRs currently list `main` as their base; the owner must retarget them to the requested integration branch before review or integration.
+Status reviewed 2026-12-04: **HOLD — the integration candidate is tested, but not approved for `main` or release.** This record does not authorize a main merge or production deployment. The candidate uses `sprint/seo-founding-five-20261204` (PR #6) as its baseline and combines the actual changes from PRs #11–14. Those source PRs remain open drafts.
 
 ## Integration order
 
 1. Use PR #6 (`sprint/seo-founding-five-20261204`, head `1cd2068260ee2026439c6af75ad91b24518b1b17`) as the integration baseline. Its browser regression and IndexNow workflows passed for that commit ([browser run](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774435), [IndexNow run](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774728)). Those results do not validate later changes.
-2. After owner approval, integrate B1 (PR #12) and B2 (PR #11) onto the baseline, reviewing overlapping page changes together. Keep B2 intake disabled until its safeguards and owner approval are confirmed.
-3. Run B3 (PR #13) regression gates against the combined candidate, including bilingual navigation, metadata, sitemap, assets, accessibility and disabled-by-default intake. Resolve failures before proceeding.
-4. Update this record's status and claim mapping only after checking the resulting evidence. Merge or release only after the owner approves and all required checks pass. B1–B3 are open drafts as of this review, so integration is blocked.
+2. The current candidate integrates B1 (PR #12) and B2 (PR #11), with overlapping homepage, navigation and metadata changes reconciled. The intake remains disabled; no application form or live intake is enabled.
+3. B3 (PR #13) regression gates and B4 (PR #14) release/evidence documentation are included. The combined-candidate validation results are recorded below; individual PR checks alone are not evidence for the combined candidate.
+4. Keep release on hold pending owner review and explicit release approval. No main merge or production deployment is authorized.
+
+## Candidate validation (2026-12-04)
+
+- `python3 -m unittest discover -s tests -v`: **26 passed** (6 static-site regression, 11 closed-intake, 9 IndexNow unit tests). IndexNow external notification was not run.
+- `npx playwright test tests/site-navigation.spec.js --workers=2 --reporter=list`: **161 passed** on the combined candidate, including every bilingual page pair, responsive checks and SEO/image assertions.
+- CodeQL: **0 alerts** across Actions, Python and JavaScript.
+- The individual browser checks for PRs #11–14 also completed successfully; they were run on the separate PR heads before integration.
+- Remaining blockers: owner review/approval and any separately required release gates. Keep this PR in draft; do not merge to `main` or deploy production.
 
 ## Release checklist
 
-- [ ] Confirm the candidate is based on the named integration branch and obtain explicit owner approval; keep this PR in draft until then.
-- [ ] Review B1–B3 together; confirm each change is in scope and no ATS core is modified.
-- [ ] Pass the existing browser regression and other required CI/security gates on the final candidate. A gate requiring owner approval is pending, not passed.
-- [ ] Verify EN/FR page pairs, language switching, canonical/hreflang and sitemap behavior, accessibility, and intake-disabled defaults.
+- [x] Integrate the named baseline and PRs #11–14 into this candidate, without a main merge or production deployment.
+- [x] Run the combined candidate's static, browser, intake and IndexNow PR-only tests; CodeQL found no alerts.
+- [x] Verify EN/FR page pairs, language switching, canonical/hreflang and sitemap behavior, accessibility, and intake-disabled defaults.
+- [ ] Obtain explicit owner review and release approval; keep this PR in draft until then.
+- [ ] Confirm no ATS core changes and identify any further release gates.
 - [ ] Reconcile every public product statement with the evidence mapping below and `evidence/latest.json`; retain its limitations and attribution.
 - [ ] Confirm no credentials, customer data, or unauthorized production actions were introduced.
 - [ ] Record the final commit SHA, workflow run links, gate outcomes, approver, and decision before any separately authorized release.
@@ -37,21 +46,30 @@ No production deployment is authorized by this work. If an approved integration 
 
 ## B4 — préparation de la version et preuves
 
-État vérifié le 2026-12-04 : **PAUSE — intégration et publication non approuvées.** Ce document planifie la livraison; il n'autorise ni fusion ni déploiement. La branche d'intégration cible est `sprint/seo-founding-five-20261204` (PR no 6); ne pas fusionner dans `main` ni déployer en production. Les brouillons de PR B1 à B4 indiquent actuellement `main` comme branche de base; le propriétaire doit les cibler sur la branche d’intégration demandée avant leur examen ou intégration.
+État vérifié le 2026-12-04 : **PAUSE — le candidat d’intégration a été testé, mais n’est pas approuvé pour `main` ni pour publication.** Ce document n’autorise ni fusion dans `main` ni déploiement en production. Le candidat utilise `sprint/seo-founding-five-20261204` (PR no 6) comme base et regroupe les changements réels des PR no 11 à 14. Ces PR sources restent ouvertes en brouillon.
 
 ## Ordre d’intégration
 
 1. Utiliser la PR no 6 (`sprint/seo-founding-five-20261204`, commit `1cd2068260ee2026439c6af75ad91b24518b1b17`) comme base. Les workflows de régression navigateur et IndexNow ont réussi pour ce commit ([régression navigateur](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774435), [IndexNow](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774728)). Ces résultats ne valident pas les changements ultérieurs.
-2. Après approbation du propriétaire, intégrer B1 (PR no 12) et B2 (PR no 11) à cette base; examiner ensemble les modifications de pages qui se chevauchent. Garder le formulaire B2 désactivé jusqu’à confirmation des protections et de l’approbation du propriétaire.
-3. Exécuter les contrôles de régression B3 (PR no 13) sur le candidat combiné : navigation bilingue, métadonnées, plan du site, ressources, accessibilité et formulaire désactivé par défaut. Corriger tout échec avant de poursuivre.
-4. Mettre à jour l’état de ce document et la correspondance des affirmations seulement après vérification des preuves finales. Ne fusionner ni publier qu’après approbation du propriétaire et réussite de tous les contrôles requis. Au moment de cette vérification, B1–B3 sont des brouillons ouverts : l’intégration est bloquée.
+2. Le candidat actuel intègre B1 (PR no 12) et B2 (PR no 11), après rapprochement des modifications qui se chevauchent dans l’accueil, la navigation et les métadonnées. L’intake reste désactivé; aucun formulaire ni point d’entrée actif n’est disponible.
+3. Les contrôles B3 (PR no 13) et la documentation de préparation et de preuves B4 (PR no 14) sont inclus. Les résultats du candidat combiné sont consignés ci-dessous; les contrôles individuels des PR ne valident pas à eux seuls le candidat combiné.
+4. Maintenir la publication en pause jusqu’à l’examen du propriétaire et à son approbation explicite. Aucune fusion dans `main` ni aucun déploiement en production n’est autorisé.
+
+## Validation du candidat (2026-12-04)
+
+- `python3 -m unittest discover -s tests -v` : **26 réussis** (6 tests de régression statique, 11 tests d’intake fermé, 9 tests unitaires IndexNow). Aucune notification externe IndexNow n’a été exécutée.
+- `npx playwright test tests/site-navigation.spec.js --workers=2 --reporter=list` : **161 réussis** sur le candidat combiné, incluant les paires EN/FR, les contrôles responsive et les vérifications SEO/images.
+- CodeQL : **0 alerte** dans Actions, Python et JavaScript.
+- Les contrôles navigateur individuels des PR no 11 à 14 ont également réussi; ils ont été exécutés sur les têtes de PR séparées avant l’intégration.
+- Blocages restants : examen et approbation explicite du propriétaire ainsi que tout contrôle de publication exigé séparément. Garder cette PR en brouillon; ne pas fusionner dans `main` ni déployer en production.
 
 ## Liste de contrôle de livraison
 
-- [ ] Confirmer que le candidat est basé sur la branche d’intégration indiquée et obtenir l’approbation explicite du propriétaire; conserver cette PR en brouillon jusque-là.
-- [ ] Examiner B1–B3 ensemble; confirmer que chaque changement respecte le périmètre et qu’aucun cœur ATS n’est modifié.
-- [ ] Réussir la régression navigateur et les autres contrôles CI/de sécurité requis sur le candidat final. Un contrôle en attente d’approbation n’est pas réussi.
-- [ ] Vérifier les paires de pages EN/FR, le changement de langue, canonical/hreflang, le plan du site, l’accessibilité et la désactivation initiale du formulaire.
+- [x] Intégrer la base indiquée et les PR no 11 à 14 dans ce candidat, sans fusion dans `main` ni déploiement en production.
+- [x] Exécuter les tests statiques, navigateur, intake et IndexNow PR-only du candidat combiné; CodeQL n’a signalé aucune alerte.
+- [x] Vérifier les paires de pages EN/FR, le changement de langue, canonical/hreflang, le plan du site, l’accessibilité et la désactivation initiale de l’intake.
+- [ ] Obtenir l’examen et l’approbation explicite du propriétaire; conserver cette PR en brouillon jusque-là.
+- [ ] Confirmer l’absence de modifications au cœur ATS et identifier tout contrôle de publication supplémentaire.
 - [ ] Vérifier chaque affirmation publique par rapport au tableau de preuves ci-dessus et à `evidence/latest.json`; conserver ses limites et son attribution.
 - [ ] Confirmer qu’aucun identifiant, aucune donnée client ni action de production non autorisée n’a été ajouté.
 - [ ] Consigner le SHA final, les liens des workflows, les résultats des contrôles, l’approbateur et la décision avant toute publication autorisée séparément.
