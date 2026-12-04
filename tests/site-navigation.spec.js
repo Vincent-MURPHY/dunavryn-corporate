@@ -53,6 +53,47 @@ for(const file of pages())for(const width of [390,1440])test('Responsive '+file+
  }
 });
 
+for(const file of ['index.html','index-fr.html'])for(const width of [320,360,390,430])test('Compact sticky homepage header '+file+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto(base+'/'+file);
+ const header=page.locator('body > header');
+ const toggle=header.locator('.mobile-toggle');
+ const links=header.locator('.links');
+ await expect(header).toBeVisible();
+ expect(await header.evaluate(element=>element.getBoundingClientRect().height)).toBeLessThanOrEqual(80);
+ await expect(header.locator('.lang-current')).toBeVisible();
+ await expect(header.locator('.lang-switch')).toBeVisible();
+ await expect(toggle).toHaveAttribute('aria-expanded','false');
+ await expect(toggle).toHaveAttribute('aria-controls','primary-navigation');
+ await expect(links).toBeHidden();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
+ const headerBottom=await header.evaluate(element=>element.getBoundingClientRect().bottom);
+ const heroTop=await page.locator('main .hero').evaluate(element=>element.getBoundingClientRect().top);
+ expect(heroTop).toBeGreaterThanOrEqual(headerBottom);
+ await page.evaluate(()=>window.scrollTo(0,200));
+ await expect.poll(()=>header.evaluate(element=>element.getBoundingClientRect().top)).toBe(0);
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-expanded','true');
+ await expect(links).toBeVisible();
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-expanded','false');
+ await expect(links).toBeHidden();
+});
+
+test('Homepage mobile language switch and desktop header',async({page})=>{
+ await page.setViewportSize({width:390,height:900});
+ await page.goto(base+'/index.html');
+ await expect(page.locator('header .lang-switch')).toHaveAttribute('href','index-fr.html');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/index-fr.html');
+ await expect(page.locator('html')).toHaveAttribute('lang','fr');
+ await page.setViewportSize({width:1440,height:900});
+ await page.reload();
+ await expect(page.locator('header .mobile-toggle')).toBeHidden();
+ await expect(page.locator('header .links')).toBeVisible();
+ await expect(page.locator('header .brand')).toBeVisible();
+});
+
 function canonicalPath(file){
  if(file==='index.html')return '/';
  if(file.endsWith('/index.html'))return '/'+file.slice(0,-'index.html'.length);
