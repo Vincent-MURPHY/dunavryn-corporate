@@ -9,6 +9,10 @@ Agent Trust Signal (ATS) helps enterprises assess security risks and collect ver
 - [ATS platform](https://dunavryn.com/signal.html): Security intelligence capabilities.
 - [French homepage](https://dunavryn.com/index-fr.html): Présentation en français.
 
+## MCP and AI supply chain security
+- [MCP security FAQ (English)](https://dunavryn.com/signal.html#mcp-security-faq): Tool poisoning, MCP rug pull, MCP scanner assessment practices, schema drift and prompt injection. Definition inspection does not prove remote runtime behaviour.
+- [FAQ sécurité MCP (français)](https://dunavryn.com/signal-fr.html#mcp-security-faq): Empoisonnement des outils, dérive des schémas et injection de prompt.
+
 ## Developer resources
 - [Documentation](https://dunavryn.com/docs/): Public developer portal.
 - [OpenAPI](https://dunavryn.com/docs/openapi.json): API specification.
