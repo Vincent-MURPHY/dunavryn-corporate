@@ -254,8 +254,8 @@ class SiteRegressionTests(unittest.TestCase):
 
     def test_founding_five_intake_is_disabled_by_default(self):
         for relative, expected_text in (
-            ("founding-five.html", "applications not open"),
-            ("founding-five-fr.html", "candidatures non ouvertes"),
+            ("founding-five.html", "applications are not open"),
+            ("founding-five-fr.html", "les candidatures ne sont pas ouvertes"),
         ):
             document = self.documents[ROOT / relative]
             with self.subTest(page=relative):
