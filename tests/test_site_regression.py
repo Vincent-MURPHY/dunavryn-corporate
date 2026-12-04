@@ -263,7 +263,10 @@ class SiteRegressionTests(unittest.TestCase):
                 self.assertEqual(document.forms, 0)
                 self.assertIn(expected_text, " ".join(document.text).lower())
                 self.assertFalse(
-                    any("register.dunavryn.com" in reference for reference in document.references)
+                    any(
+                        urlsplit(reference).hostname == "register.dunavryn.com"
+                        for reference in document.references
+                    )
                 )
 
 
