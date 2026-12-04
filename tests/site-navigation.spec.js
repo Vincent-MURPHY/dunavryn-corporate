@@ -143,6 +143,45 @@ test('French homepage mobile API access menu opens French registration',async({p
  await expect(page.locator('#registration-heading')).toContainText('Créez votre clé API sandbox');
 });
 
+for(const width of [390,1440])for(const fr of [false,true])for(const entry of ['index','docs/index']){
+ test('ATS product navigation '+entry+' '+(fr?'fr':'en')+' '+width,async({page})=>{
+  const suffix=fr?'-fr':'';
+  await page.setViewportSize({width,height:900});
+  await page.goto(base+'/'+entry+suffix+'.html');
+  if(width<1051)await page.locator('header .mobile-toggle').click();
+  const platform=page.locator('header .links > details').filter({has:page.locator('summary').getByText(fr?'Plateforme':'Platform',{exact:true})});
+  await platform.locator('summary').click();
+  for(const [label,target] of [['Agent Trust Signal','signal'],[fr?'Comment ça marche':'How it works','how-it-works'],['Architecture','technology'],[fr?'Intégrations':'Integrations','developers']])
+   await expect(platform.getByRole('link',{name:label,exact:true})).toHaveAttribute('href',new RegExp('/?'+target+suffix+'\\.html$'));
+  const solutions=page.locator('header .links > details').filter({has:page.locator('summary').getByText('Solutions',{exact:true})});
+  await solutions.locator('summary').click();
+  for(const [label,target] of [['ATS Signal','ats-signal'],['ATS Semantic Engine','ats-semantic-engine'],['ATS Intelligence','ats-intelligence']]){
+   const link=solutions.getByRole('link',{name:label,exact:true});
+   await expect(link).toBeVisible();
+   await expect(link).toHaveAttribute('href','/'+target+suffix+'.html');
+  }
+  await expect(solutions.locator('a[href$="solutions'+suffix+'.html"]')).toBeVisible();
+  await expect(solutions.locator('a[href$="business-value'+suffix+'.html"]')).toBeVisible();
+  await solutions.getByRole('link',{name:'ATS Signal',exact:true}).click();
+  await expect(page).toHaveURL(base+'/ats-signal'+suffix+'.html');
+  await expect(page.locator('h1')).toHaveText('ATS Signal');
+ });
+}
+
+for(const width of [390,1440])for(const fr of [false,true])test('ATS platform cards '+(fr?'fr':'en')+' '+width,async({page})=>{
+ const suffix=fr?'-fr':'';
+ await page.setViewportSize({width,height:900});await page.goto(base+'/signal'+suffix+'.html');
+ const cards=page.locator('#ats-components article');
+ await expect(cards).toHaveCount(3);
+ for(const [i,target] of ['ats-signal','ats-semantic-engine','ats-intelligence'].entries())
+  await expect(cards.nth(i).locator('a')).toHaveAttribute('href',target+suffix+'.html');
+ const boxes=await cards.evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
+ if(width===1440){expect(Math.max(...boxes.map(b=>b.y))-Math.min(...boxes.map(b=>b.y))).toBeLessThan(2);expect(Math.max(...boxes.map(b=>b.width))-Math.min(...boxes.map(b=>b.width))).toBeLessThan(2)}
+ else {expect(boxes[0].y).toBeLessThan(boxes[1].y);expect(boxes[1].y).toBeLessThan(boxes[2].y)}
+ await expect(cards.nth(1)).toContainText(fr?'En développement':'In development');
+ await expect(cards.nth(2)).toContainText(fr?'En développement':'In development');
+});
+
 const seoPages=[
  'business-value.html','business-value-fr.html','company.html','company-fr.html',
  'developers.html','developers-fr.html','how-it-works.html','how-it-works-fr.html',
