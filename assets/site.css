@@ -69,3 +69,21 @@ body > header nav .brand{flex-shrink:0}
 body > header nav .links{gap:12px}
 @media(min-width:1051px){body > header nav.wrap{flex-wrap:nowrap}body > header nav .links{flex-wrap:wrap;row-gap:0}}
 @media(max-width:1050px){body > header nav.wrap{flex-wrap:wrap;gap:6px;min-height:64px;padding:8px 0}body > header nav .brand{flex:1 1 0;min-width:0;font-size:clamp(16px,5vw,22px);letter-spacing:.04em}body > header nav .brand img{width:clamp(26px,8vw,34px);height:clamp(26px,8vw,34px);margin-right:5px}body > header nav .lang-current,body > header nav .lang-switch{width:32px;height:32px}body > header nav .mobile-toggle{gap:5px;padding:0 7px;min-height:32px;font-size:12px;white-space:nowrap;flex-shrink:0}body > header nav .links[hidden]{display:none!important}html{scroll-padding-top:80px}}
+
+/* Compact corporate content — deliberately exclude masthead, footer and labs. */
+body:not(.lab) > :is(main,section,.hero,.subhero) :is(h1,h2,h3,p){margin-bottom:12px}
+body:not(.lab) > :is(main,section,.hero,.subhero) h1{font-size:clamp(34px,4.4vw,56px);line-height:1.1}
+body:not(.lab) > :is(main,section,.hero,.subhero) h2{font-size:clamp(26px,3vw,32px);line-height:1.2}
+body:not(.lab) > :is(main,section,.hero,.subhero) .eyebrow{margin-bottom:12px}
+body:not(.lab) > .section,body:not(.lab) > main .section{padding-block:24px}
+body:not(.lab) > .subhero > .wrap,body:not(.lab) > main .subhero > .wrap{padding-block:32px}
+body:not(.lab) > .hero .hero-grid,body:not(.lab) > main .hero-grid{min-height:0;padding-block:32px;gap:32px}
+body:not(.lab) > :is(main,section,.hero) .cards{margin-top:24px}
+body:not(.lab) > :is(main,section,.hero) .actions{margin-top:20px}
+body:not(.lab) > :is(main,section) .detail article,body:not(.lab) > section.detail article{padding-block:16px}
+body:not(.lab) > :is(main,section,.hero,.subhero) .cards article > *{margin-bottom:0}
+@media(max-width:900px){
+ body:not(.lab) > .section,body:not(.lab) > main .section{padding-block:16px}
+ body:not(.lab) > .subhero > .wrap,body:not(.lab) > main .subhero > .wrap{padding-block:24px}
+ body:not(.lab) > .hero .hero-grid,body:not(.lab) > main .hero-grid{padding-block:24px;gap:24px}
+}
