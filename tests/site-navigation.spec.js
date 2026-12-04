@@ -35,6 +35,62 @@ for(const file of pages())for(const width of [390,1440])test('Responsive '+file+
   }
  }
 });
+
+function canonicalPath(file){
+ if(file==='index.html')return '/';
+ if(file.endsWith('/index.html'))return '/'+file.slice(0,-'index.html'.length);
+ return '/'+file;
+}
+test('Canonical URLs and language alternates are complete',async({page})=>{
+ const files=pages();
+ for(const file of files){
+  await page.goto(base+'/'+file);
+  const canonical='https://dunavryn.com'+canonicalPath(file);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',canonical);
+  if(file==='preview/index.html')
+   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');
+  const french=file.endsWith('-fr.html')?file:file.endsWith('/index.html')?file.replace('index.html','index-fr.html'):file.replace('.html','-fr.html');
+  const english=file.endsWith('-fr.html')?file.replace('-fr.html','.html'):file;
+  if(files.includes(french)&&files.includes(english)){
+   for(const [lang,target] of [['en',english],['fr',french],['x-default',english]]){
+    await expect(page.locator('link[rel="alternate"][hreflang="'+lang+'"]')).toHaveAttribute('href','https://dunavryn.com'+canonicalPath(target));
+   }
+  }
+ }
+ const sitemap=fs.readFileSync('sitemap.xml','utf8');
+ const sitemapUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]));
+ for(const file of files){
+  if(file==='preview/index.html')continue;
+  expect(sitemapUrls,'Missing sitemap URL for '+file).toContain('https://dunavryn.com'+canonicalPath(file));
+ }
+ expect(sitemap).not.toContain('https://dunavryn.com/preview/');
+});
+
+for(const width of [390,768,1024,1440])test('Founding Five bilingual onboarding '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ for(const [file,lang,heading,switchHref] of [
+  ['index.html','en','Five design partners. One focused pilot.','index-fr.html'],
+  ['index-fr.html','fr','Cinq partenaires de conception. Un pilote ciblé.','index.html']
+ ]){
+  await page.goto(base+'/'+file);
+  const section=page.locator('#founding-five');
+  await expect(page.locator('html')).toHaveAttribute('lang',lang);
+  await expect(section.locator('h2')).toHaveText(heading);
+  await expect(section.locator('article')).toHaveCount(3);
+  await expect(section).toContainText(lang==='en'?'read-only MCP tool-integrity pilot':'pilote ciblé, en lecture seule');
+  await expect(section.locator('a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('header .lang-switch')).toHaveAttribute('href',switchHref);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
+ }
+ await page.goto(base+'/index.html');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/index-fr.html');
+ await expect(page.locator('#founding-five h2')).toHaveText('Cinq partenaires de conception. Un pilote ciblé.');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/index.html');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
+});
 for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
  await page.goto(base+'/'+file);
  await expect(page.locator('#production-milestone-20261201')).toBeVisible();
