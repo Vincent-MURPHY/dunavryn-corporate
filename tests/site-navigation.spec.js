@@ -21,6 +21,23 @@ for(const lab of labs)for(const width of [390,1440])test(lab+' language round tr
  await page.locator('header .lang-switch').click();
  await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
+for(const french of pages().filter(file=>file.endsWith('-fr.html'))){
+ const english=french.replace(/-fr\.html$/,'.html');
+ if(!fs.existsSync(english))continue;
+ const route=file=>file==='index.html'?'/':file.endsWith('/index.html')?'/'+file.slice(0,-'index.html'.length):'/'+file;
+ const normalized=file=>route(file).replace(/\/index\.html$/,'/').replace(/^\/index\.html$/,'/');
+ test('Bilingual link '+english+' ↔ '+french,async({page})=>{
+  const currentRoute=()=>new URL(page.url()).pathname.replace(/\/index\.html$/,'/').replace(/^\/index\.html$/,'/');
+  await page.goto(base+'/'+english);
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await page.locator('header a[lang="fr"],header .lang-switch').first().click();
+  await expect(page.locator('html')).toHaveAttribute('lang','fr');
+  await expect.poll(currentRoute).toBe(normalized(french));
+  await page.locator('header a[lang="en"],header .lang-switch').first().click();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect.poll(currentRoute).toBe(normalized(english));
+ });
+}
 
 for(const file of pages())for(const width of [390,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
  await page.setViewportSize({width,height:900});
