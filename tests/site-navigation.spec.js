@@ -65,3 +65,55 @@ test('French homepage mobile API access menu opens French registration',async({p
  await expect(page.locator('html')).toHaveAttribute('lang','fr');
  await expect(page.locator('#registration-heading')).toContainText('Créez votre clé API sandbox');
 });
+
+const seoPages=[
+ 'business-value.html','business-value-fr.html','company.html','company-fr.html',
+ 'developers.html','developers-fr.html','how-it-works.html','how-it-works-fr.html',
+ 'observatory.html','observatory-fr.html','research.html','research-fr.html',
+ 'solutions.html','solutions-fr.html','technology.html','technology-fr.html'
+];
+test('Bilingual corporate pages have unique, paired SEO metadata and static navigation',async()=>{
+ const titles=new Set(),descriptions=new Set();
+ for(const file of seoPages){
+  const source=fs.readFileSync(file,'utf8');
+  const title=source.match(/<title>(.*?)<\/title>/i)?.[1];
+  const description=source.match(/<meta name="description" content="(.*?)">/i)?.[1];
+  const canonical=source.match(/<link rel="canonical" href="(.*?)">/i)?.[1];
+  const isFrench=file.endsWith('-fr.html');
+  const english=file.replace('-fr.html','.html');
+  const french=english.replace('.html','-fr.html');
+  const expectedCanonical='https://dunavryn.com/'+(isFrench?french:english);
+  expect(title,file+' title').toBeTruthy();
+  expect(description,file+' description').toBeTruthy();
+  expect(title.length,file+' title length').toBeLessThanOrEqual(60);
+  expect(description.length,file+' description length').toBeLessThanOrEqual(160);
+  expect(titles.has(title),file+' title must be unique').toBeFalsy();
+  expect(descriptions.has(description),file+' description must be unique').toBeFalsy();
+  titles.add(title);descriptions.add(description);
+  expect(canonical,file+' canonical').toBe(expectedCanonical);
+  expect(source).toContain('<link rel="alternate" hreflang="en" href="https://dunavryn.com/'+english+'">');
+  expect(source).toContain('<link rel="alternate" hreflang="fr" href="https://dunavryn.com/'+french+'">');
+  expect(source).toContain('<link rel="alternate" hreflang="x-default" href="https://dunavryn.com/'+english+'">');
+  const header=source.match(/<header\b[\s\S]*?<\/header>/i)?.[0]||'';
+  expect(header,file+' static navigation').toContain('<nav');
+  expect(header,file+' static navigation links').toContain('class="links"');
+  expect(header,file+' static language switch').toContain('class="lang-switch"');
+ }
+});
+
+test('Corporate content images use optimized formats, dimensions and lazy loading',async()=>{
+ const imagePages=['company.html','company-fr.html','how-it-works.html','how-it-works-fr.html','index.html','index-fr.html','signal.html','signal-fr.html','solutions.html','solutions-fr.html','technology.html','technology-fr.html'];
+ for(const file of imagePages){
+  const source=fs.readFileSync(file,'utf8');
+  const pictures=[...source.matchAll(/<picture>(.*?)<\/picture>/gi)];
+  for(const [,picture] of pictures){
+   expect(picture).toContain('type="image/avif"');
+   expect(picture).toContain('type="image/webp"');
+   expect(picture).toMatch(/<img\b[^>]*\bwidth="\d+"/i);
+   expect(picture).toMatch(/<img\b[^>]*\bheight="\d+"/i);
+   expect(picture).toMatch(/<img\b[^>]*\balt="[^"]+"/i);
+   if(!picture.includes('ats-network-approved.png'))expect(picture).toContain('loading="lazy"');
+   for(const [,src] of picture.matchAll(/srcset="([^"]+)"/gi))expect(fs.existsSync(src),file+' -> '+src).toBeTruthy();
+  }
+ }
+});
