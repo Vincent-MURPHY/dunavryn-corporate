@@ -78,8 +78,10 @@ test('Canonical URLs and language alternates are complete',async({page})=>{
  const sitemap=fs.readFileSync('sitemap.xml','utf8');
  const sitemapUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]));
  for(const file of files){
-  if(file==='preview/index.html')continue;
-  expect(sitemapUrls,'Missing sitemap URL for '+file).toContain('https://dunavryn.com'+canonicalPath(file));
+  const url='https://dunavryn.com'+canonicalPath(file);
+  const noindex=/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(fs.readFileSync(file,'utf8'));
+  if(noindex)expect(sitemapUrls,'Noindex page in sitemap: '+file).not.toContain(url);
+  else expect(sitemapUrls,'Missing sitemap URL for '+file).toContain(url);
  }
  expect(sitemap).not.toContain('https://dunavryn.com/preview/');
 });
@@ -87,23 +89,25 @@ test('Canonical URLs and language alternates are complete',async({page})=>{
 for(const width of [390,768,1024,1440])test('Founding Five bilingual onboarding '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
  for(const [file,lang,heading,switchHref] of [
-  ['index.html','en','Five design partners. One focused pilot.','index-fr.html'],
-  ['index-fr.html','fr','Cinq partenaires de conception. Un pilote ciblé.','index.html']
+  ['index.html','en','Five proposed design partners. One focused pilot.','index-fr.html'],
+  ['index-fr.html','fr','Cinq partenaires de conception potentiels. Un pilote ciblé.','index.html']
  ]){
   await page.goto(base+'/'+file);
   const section=page.locator('#founding-five');
   await expect(page.locator('html')).toHaveAttribute('lang',lang);
   await expect(section.locator('h2')).toHaveText(heading);
   await expect(section.locator('article')).toHaveCount(3);
-  await expect(section).toContainText(lang==='en'?'read-only MCP tool-integrity pilot':'pilote ciblé, en lecture seule');
-  await expect(section.locator('a[href^="mailto:"]')).toHaveCount(1);
+  await expect(section).toContainText(lang==='en'?'read-only MCP tool-integrity pilot':'pilote proposé, ciblé et en lecture seule');
+  await expect(section).toContainText(lang==='en'?'applications are not open':'les candidatures ne sont pas ouvertes');
+  await expect(section.locator('a[href="founding-five'+(lang==='fr'?'-fr':'')+'.html"]')).toBeVisible();
+  await expect(section.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.locator('header .lang-switch')).toHaveAttribute('href',switchHref);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
  }
  await page.goto(base+'/index.html');
  await page.locator('header .lang-switch').click();
  await expect(page).toHaveURL(base+'/index-fr.html');
- await expect(page.locator('#founding-five h2')).toHaveText('Cinq partenaires de conception. Un pilote ciblé.');
+ await expect(page.locator('#founding-five h2')).toHaveText('Cinq partenaires de conception potentiels. Un pilote ciblé.');
  await page.locator('header .lang-switch').click();
  await expect(page).toHaveURL(base+'/index.html');
  await expect(page.locator('html')).toHaveAttribute('lang','en');
