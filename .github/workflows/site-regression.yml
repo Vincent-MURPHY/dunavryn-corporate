@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Run static website regression checks
+        run: python3 -m unittest discover -s tests -p test_site_regression.py -v
       - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
       - run: npx playwright install --with-deps chromium
       - name: Start local website
