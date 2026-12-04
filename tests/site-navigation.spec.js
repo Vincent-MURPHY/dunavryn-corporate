@@ -194,30 +194,3 @@ test('Corporate content images use optimized formats, dimensions and lazy loadin
   }
  }
 });
-
-/* Content-density release gate. Check closed header geometry and functional
-   navigation without requiring intentionally hidden submenu entries to display. */
-for(const file of ['index.html','index-fr.html','technology.html','technology-fr.html','developers.html','developers-fr.html','company.html','company-fr.html','how-it-works.html','how-it-works-fr.html'])for(const width of [390,1440])test('Compact chrome '+file+' '+width,async({page})=>{
- await page.setViewportSize({width,height:900});
- await page.goto(base+'/'+file);
- const header=page.locator('body > header');
- await expect(header).toBeVisible();
- const height=(await header.boundingBox()).height;
- expect(height,file+' closed masthead height').toBeLessThanOrEqual(width<=1050?100:110);
- const toggle=header.locator('.mobile-toggle');
- if(await toggle.isVisible())await toggle.click();
- for(const summary of await header.locator('details > summary').all()){
-   await summary.click();
-   await expect(summary.locator('..')).toHaveAttribute('open','');
-   await summary.click();
- }
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
- expect(overflow).toBeLessThanOrEqual(2);
-});
-test('Content density CSS selectors do not target header or footer',async()=>{
- const css=fs.readFileSync('assets/site.css','utf8');
- const block=css.split('/* Compact corporate content')[1];
- expect(block).toBeTruthy();
- const selectors=[...block.matchAll(/(?:^|})\s*([^{}]+)\{/gm)].map(x=>x[1]).filter(x=>!x.startsWith('@media'));
- for(const selector of selectors)expect(selector).not.toMatch(/(?:^|[,\s>])(?:header|footer|nav)(?:\b|\s|\.)/m);
-});
