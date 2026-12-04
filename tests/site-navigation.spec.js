@@ -21,6 +21,23 @@ for(const lab of labs)for(const width of [390,1440])test(lab+' language round tr
  await page.locator('header .lang-switch').click();
  await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
+for(const french of pages().filter(file=>file.endsWith('-fr.html'))){
+ const english=french.replace(/-fr\.html$/,'.html');
+ if(!fs.existsSync(english))continue;
+ const route=file=>file==='index.html'?'/':file.endsWith('/index.html')?'/'+file.slice(0,-'index.html'.length):'/'+file;
+ const normalized=file=>route(file).replace(/\/index\.html$/,'/').replace(/^\/index\.html$/,'/');
+ test('Bilingual link '+english+' ↔ '+french,async({page})=>{
+  const currentRoute=()=>new URL(page.url()).pathname.replace(/\/index\.html$/,'/').replace(/^\/index\.html$/,'/');
+  await page.goto(base+'/'+english);
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await page.locator('header a[lang="fr"],header .lang-switch').first().click();
+  await expect(page.locator('html')).toHaveAttribute('lang','fr');
+  await expect.poll(currentRoute).toBe(normalized(french));
+  await page.locator('header a[lang="en"],header .lang-switch').first().click();
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect.poll(currentRoute).toBe(normalized(english));
+ });
+}
 
 for(const file of pages())for(const width of [390,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
  await page.setViewportSize({width,height:900});
@@ -34,6 +51,66 @@ for(const file of pages())for(const width of [390,1440])test('Responsive '+file+
    console.warn('Non-blocking screenshot artifact failure for '+file+' '+width+': '+String(error));
   }
  }
+});
+
+function canonicalPath(file){
+ if(file==='index.html')return '/';
+ if(file.endsWith('/index.html'))return '/'+file.slice(0,-'index.html'.length);
+ return '/'+file;
+}
+test('Canonical URLs and language alternates are complete',async({page})=>{
+ const files=pages();
+ for(const file of files){
+  await page.goto(base+'/'+file);
+  const canonical='https://dunavryn.com'+canonicalPath(file);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',canonical);
+  if(file==='preview/index.html')
+   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');
+  const french=file.endsWith('-fr.html')?file:file.endsWith('/index.html')?file.replace('index.html','index-fr.html'):file.replace('.html','-fr.html');
+  const english=file.endsWith('-fr.html')?file.replace('-fr.html','.html'):file;
+  if(files.includes(french)&&files.includes(english)){
+   for(const [lang,target] of [['en',english],['fr',french],['x-default',english]]){
+    await expect(page.locator('link[rel="alternate"][hreflang="'+lang+'"]')).toHaveAttribute('href','https://dunavryn.com'+canonicalPath(target));
+   }
+  }
+ }
+ const sitemap=fs.readFileSync('sitemap.xml','utf8');
+ const sitemapUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>match[1]));
+ for(const file of files){
+  const url='https://dunavryn.com'+canonicalPath(file);
+  const noindex=/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(fs.readFileSync(file,'utf8'));
+  if(noindex)expect(sitemapUrls,'Noindex page in sitemap: '+file).not.toContain(url);
+  else expect(sitemapUrls,'Missing sitemap URL for '+file).toContain(url);
+ }
+ expect(sitemap).not.toContain('https://dunavryn.com/preview/');
+});
+
+for(const width of [390,768,1024,1440])test('Founding Five bilingual onboarding '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ for(const [file,lang,heading,switchHref] of [
+  ['index.html','en','Five proposed design partners. One focused pilot.','index-fr.html'],
+  ['index-fr.html','fr','Cinq partenaires de conception potentiels. Un pilote ciblé.','index.html']
+ ]){
+  await page.goto(base+'/'+file);
+  const section=page.locator('#founding-five');
+  await expect(page.locator('html')).toHaveAttribute('lang',lang);
+  await expect(section.locator('h2')).toHaveText(heading);
+  await expect(section.locator('article')).toHaveCount(3);
+  await expect(section).toContainText(lang==='en'?'read-only MCP tool-integrity pilot':'pilote proposé, ciblé et en lecture seule');
+  await expect(section).toContainText(lang==='en'?'applications are not open':'les candidatures ne sont pas ouvertes');
+  await expect(section.locator('a[href="founding-five'+(lang==='fr'?'-fr':'')+'.html"]')).toBeVisible();
+  await expect(section.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('header .lang-switch')).toHaveAttribute('href',switchHref);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
+ }
+ await page.goto(base+'/index.html');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/index-fr.html');
+ await expect(page.locator('#founding-five h2')).toHaveText('Cinq partenaires de conception potentiels. Un pilote ciblé.');
+ await page.locator('header .lang-switch').click();
+ await expect(page).toHaveURL(base+'/index.html');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
 for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
  await page.goto(base+'/'+file);
@@ -64,4 +141,56 @@ test('French homepage mobile API access menu opens French registration',async({p
  await access.click();await expect(page).toHaveURL(base+'/docs/access-fr.html');
  await expect(page.locator('html')).toHaveAttribute('lang','fr');
  await expect(page.locator('#registration-heading')).toContainText('Créez votre clé API sandbox');
+});
+
+const seoPages=[
+ 'business-value.html','business-value-fr.html','company.html','company-fr.html',
+ 'developers.html','developers-fr.html','how-it-works.html','how-it-works-fr.html',
+ 'observatory.html','observatory-fr.html','research.html','research-fr.html',
+ 'solutions.html','solutions-fr.html','technology.html','technology-fr.html'
+];
+test('Bilingual corporate pages have unique, paired SEO metadata and static navigation',async()=>{
+ const titles=new Set(),descriptions=new Set();
+ for(const file of seoPages){
+  const source=fs.readFileSync(file,'utf8');
+  const title=source.match(/<title>(.*?)<\/title>/i)?.[1];
+  const description=source.match(/<meta name="description" content="(.*?)">/i)?.[1];
+  const canonical=source.match(/<link rel="canonical" href="(.*?)">/i)?.[1];
+  const isFrench=file.endsWith('-fr.html');
+  const english=file.replace('-fr.html','.html');
+  const french=english.replace('.html','-fr.html');
+  const expectedCanonical='https://dunavryn.com/'+(isFrench?french:english);
+  expect(title,file+' title').toBeTruthy();
+  expect(description,file+' description').toBeTruthy();
+  expect(title.length,file+' title length').toBeLessThanOrEqual(60);
+  expect(description.length,file+' description length').toBeLessThanOrEqual(160);
+  expect(titles.has(title),file+' title must be unique').toBeFalsy();
+  expect(descriptions.has(description),file+' description must be unique').toBeFalsy();
+  titles.add(title);descriptions.add(description);
+  expect(canonical,file+' canonical').toBe(expectedCanonical);
+  expect(source).toContain('<link rel="alternate" hreflang="en" href="https://dunavryn.com/'+english+'">');
+  expect(source).toContain('<link rel="alternate" hreflang="fr" href="https://dunavryn.com/'+french+'">');
+  expect(source).toContain('<link rel="alternate" hreflang="x-default" href="https://dunavryn.com/'+english+'">');
+  const header=source.match(/<header\b[\s\S]*?<\/header>/i)?.[0]||'';
+  expect(header,file+' static navigation').toContain('<nav');
+  expect(header,file+' static navigation links').toContain('class="links"');
+  expect(header,file+' static language switch').toContain('class="lang-switch"');
+ }
+});
+
+test('Corporate content images use optimized formats, dimensions and lazy loading',async()=>{
+ const imagePages=['company.html','company-fr.html','how-it-works.html','how-it-works-fr.html','index.html','index-fr.html','signal.html','signal-fr.html','solutions.html','solutions-fr.html','technology.html','technology-fr.html'];
+ for(const file of imagePages){
+  const source=fs.readFileSync(file,'utf8');
+  const pictures=[...source.matchAll(/<picture>(.*?)<\/picture>/gi)];
+  for(const [,picture] of pictures){
+   expect(picture).toContain('type="image/avif"');
+   expect(picture).toContain('type="image/webp"');
+   expect(picture).toMatch(/<img\b[^>]*\bwidth="\d+"/i);
+   expect(picture).toMatch(/<img\b[^>]*\bheight="\d+"/i);
+   expect(picture).toMatch(/<img\b[^>]*\balt="[^"]+"/i);
+   if(!picture.includes('ats-network-approved.png'))expect(picture).toContain('loading="lazy"');
+   for(const [,src] of picture.matchAll(/srcset="([^"]+)"/gi))expect(fs.existsSync(src),file+' -> '+src).toBeTruthy();
+  }
+ }
 });
