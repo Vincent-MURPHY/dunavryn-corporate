@@ -62,5 +62,10 @@ body.lab .forest .split>*{min-width:0;max-width:100%;overflow-wrap:break-word}
 @media(max-width:900px){body.lab .forest .split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1050px){body > header{max-height:100dvh;overflow-y:auto}html{scroll-padding-top:120px}}
 
-body>header nav .brand img{height:44px;object-fit:contain;flex-shrink:0}
-@media(max-width:1050px){body>header nav.wrap{flex-wrap:nowrap;gap:clamp(4px,1.25vw,10px);min-height:64px;padding:8px 0}body>header nav .brand{flex:1 1 auto;min-width:0;font-size:clamp(16px,5vw,22px);letter-spacing:.04em}body>header nav .brand img{width:clamp(26px,8vw,34px);height:clamp(26px,8vw,34px);object-fit:contain;margin-right:5px;flex-shrink:0}body>header nav .lang-current,body>header nav .lang-switch{width:32px;height:32px}body>header nav .mobile-toggle{gap:5px;padding:0 7px;min-height:32px;font-size:12px;white-space:nowrap;flex-shrink:0}}
+/* P0: compact shared masthead at every viewport; constrain intrinsic logo height. */
+body > header nav.wrap{min-height:72px;padding:8px 0;gap:12px;align-items:center}
+body > header nav .brand img{width:44px;height:44px;object-fit:contain;flex-shrink:0}
+body > header nav .brand{flex-shrink:0}
+body > header nav .links{gap:12px}
+@media(min-width:1051px){body > header nav.wrap{flex-wrap:nowrap}body > header nav .links{flex-wrap:wrap;row-gap:0}}
+@media(max-width:1050px){body > header nav.wrap{flex-wrap:wrap;gap:6px;min-height:64px;padding:8px 0}body > header nav .brand{flex:1 1 0;min-width:0;font-size:clamp(16px,5vw,22px);letter-spacing:.04em}body > header nav .brand img{width:clamp(26px,8vw,34px);height:clamp(26px,8vw,34px);margin-right:5px}body > header nav .lang-current,body > header nav .lang-switch{width:32px;height:32px}body > header nav .mobile-toggle{gap:5px;padding:0 7px;min-height:32px;font-size:12px;white-space:nowrap;flex-shrink:0}body > header nav .links[hidden]{display:none!important}html{scroll-padding-top:80px}}
