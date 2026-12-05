@@ -54,6 +54,49 @@ for(const file of pages())for(const width of [390,1440])test('Responsive '+file+
  }
 });
 
+for(const width of [390,1440])test('Customer registration navigation on all shared corporate headers '+width,async({page})=>{
+ test.setTimeout(120000);
+ await page.setViewportSize({width,height:900});
+ const files=pages().filter(file=>fs.readFileSync(file,'utf8').includes('assets/navigation.js'));
+ for(const file of files){
+  await page.goto(base+'/'+file);
+  const fr=await page.locator('html').getAttribute('lang')==='fr';
+  if(width<1051)await page.locator('header .mobile-toggle').click();
+  const resources=page.locator('header .links > details').filter({has:page.locator('summary').getByText(fr?'Ressources':'Resources',{exact:true})});
+  await resources.locator('summary').click();
+  const link=resources.getByRole('link',{name:fr?'Inscription client':'Customer registration',exact:true});
+  await expect(link,file).toBeVisible();
+  await expect(link,file).toHaveAttribute('href',fr?'/register/?lang=fr':'/register/');
+  await link.click();
+  await expect(page,file).toHaveURL(base+'/register/'+(fr?'?lang=fr':''));
+  await expect(page.locator('html'),file).toHaveAttribute('lang',fr?'fr':'en');
+ }
+});
+
+for(const fr of [false,true])test('Customer registration verification and approval '+(fr?'fr':'en'),async({page})=>{
+ const requests=[];
+ await page.route('**/v1/customers/*',async route=>{
+  const request=route.request();
+  requests.push({url:new URL(request.url()).pathname,body:request.postDataJSON()});
+  await route.fulfill({headers:{'access-control-allow-origin':'*'},json:requests.length===1?{challenge:'a'.repeat(64)}:{status:'pending_approval'}});
+ });
+ await page.goto(base+'/register/'+(fr?'?lang=fr':''));
+ await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
+ await page.locator('#first').fill('Test');
+ await page.locator('#last').fill('User');
+ await page.locator('#company').fill('Example');
+ await page.locator('#email').fill('test@example.com');
+ await page.locator('#product-ase').check();
+ await page.locator('#register-submit').click();
+ await expect(page.locator('#verify-form')).toBeVisible();
+ expect(requests[0]).toEqual({url:'/v1/customers/register',body:{first_name:'Test',last_name:'User',organisation_name:'Example',email:'test@example.com',products:['ATS','ASE']}});
+ await page.locator('#otp').fill('123456');
+ await page.locator('#verify-submit').click();
+ await expect(page.locator('#status')).toContainText(fr?'en attente de validation':'awaiting approval');
+ await expect(page.locator('#status')).toContainText(fr?'Aucun accès API':'No API access');
+ expect(requests[1]).toEqual({url:'/v1/customers/verify-email',body:{challenge:'a'.repeat(64),code:'123456'}});
+});
+
 function canonicalPath(file){
  if(file==='index.html')return '/';
  if(file.endsWith('/index.html'))return '/'+file.slice(0,-'index.html'.length);
