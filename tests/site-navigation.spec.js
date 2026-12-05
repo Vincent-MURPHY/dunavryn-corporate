@@ -173,13 +173,15 @@ for(const width of [390,1440])for(const fr of [false,true])test('ATS platform ca
  await page.setViewportSize({width,height:900});await page.goto(base+'/signal'+suffix+'.html');
  const cards=page.locator('#ats-components article');
  await expect(cards).toHaveCount(3);
- for(const [i,target] of ['ats-signal','ats-semantic-engine','ats-intelligence'].entries())
-  await expect(cards.nth(i).locator('a')).toHaveAttribute('href',target+suffix+'.html');
+ const components=[['ats-signal','ATS Signal'],['ats-semantic-engine','ASE'],['ats-intelligence','ATS Intelligence']];
+ for(const [i,[target,name]] of components.entries()){
+  const link=cards.nth(i).getByRole('link',{name:(fr?'Découvrir ':'Explore ')+name+' ↗',exact:true});
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href',target+suffix+'.html');
+ }
  const boxes=await cards.evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
  if(width===1440){expect(Math.max(...boxes.map(b=>b.y))-Math.min(...boxes.map(b=>b.y))).toBeLessThan(2);expect(Math.max(...boxes.map(b=>b.width))-Math.min(...boxes.map(b=>b.width))).toBeLessThan(2)}
  else {expect(boxes[0].y).toBeLessThan(boxes[1].y);expect(boxes[1].y).toBeLessThan(boxes[2].y)}
- await expect(cards.nth(1)).toContainText(fr?'En développement':'In development');
- await expect(cards.nth(2)).toContainText(fr?'En développement':'In development');
 });
 
 const seoPages=[
