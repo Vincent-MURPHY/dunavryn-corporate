@@ -42,9 +42,9 @@
 <label for="email" data-en="Email address" data-fr="Adresse e-mail">Email address</label>
 <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
 <fieldset><legend data-en="Interested in" data-fr="Fonctionnalités souhaitées">Interested in</legend>
-<label class="option"><input type="checkbox" name="products" value="ATS" checked><span><b>ATS Signal</b> — <span data-en="agent and tool trust assessment" data-fr="évaluation de confiance des agents et outils">agent and tool trust assessment</span></span></label>
-<label class="option"><input type="checkbox" name="products" value="ASE"><span><b>ATS Semantic Engine</b> — <span data-en="semantic assessment interest" data-fr="intérêt pour l’analyse sémantique">semantic assessment interest</span></span></label>
-<label class="option"><input type="checkbox" name="products" value="ATSI"><span><b>ATS Intelligence</b> — <span data-en="threat and vulnerability intelligence" data-fr="renseignement sur les menaces et vulnérabilités">threat and vulnerability intelligence</span></span></label>
+<label class="option" for="product-ats"><input id="product-ats" type="checkbox" name="products" value="ATS" checked><span><b>ATS Signal</b> — <span data-en="agent and tool trust assessment" data-fr="évaluation de confiance des agents et outils">agent and tool trust assessment</span></span></label>
+<label class="option" for="product-ase"><input id="product-ase" type="checkbox" name="products" value="ASE"><span><b>ATS Semantic Engine</b> — <span data-en="semantic assessment interest" data-fr="intérêt pour l’analyse sémantique">semantic assessment interest</span></span></label>
+<label class="option" for="product-atsi"><input id="product-atsi" type="checkbox" name="products" value="ATSI"><span><b>ATS Intelligence</b> — <span data-en="threat and vulnerability intelligence" data-fr="renseignement sur les menaces et vulnérabilités">threat and vulnerability intelligence</span></span></label>
 </fieldset>
 <button id="register-submit" type="submit" data-en="Send verification code" data-fr="Envoyer le code de vérification">Send verification code</button>
 <p class="small" data-en="A six-digit code will be emailed to you. Registration does not grant API keys or a subscription." data-fr="Un code à six chiffres vous sera envoyé. L’inscription ne délivre ni clé API ni abonnement.">A six-digit code will be emailed to you. Registration does not grant API keys or a subscription.</p>
