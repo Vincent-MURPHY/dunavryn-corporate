@@ -63,7 +63,7 @@ for(const width of [390,1440])test('Customer registration navigation on all shar
   const fr=await page.locator('html').getAttribute('lang')==='fr';
   if(width<1051)await page.locator('header .mobile-toggle').click();
   const resources=page.locator('header .links > details').filter({has:page.locator('summary').getByText(fr?'Ressources':'Resources',{exact:true})});
-  await resources.locator('summary').click();
+  await resources.locator(':scope > summary').click();
   const link=resources.getByRole('link',{name:fr?'Inscription client':'Customer registration',exact:true});
   await expect(link,file).toBeVisible();
   await expect(link,file).toHaveAttribute('href',fr?'/register/?lang=fr':'/register/');
