@@ -169,11 +169,14 @@ for(const width of [390,1440])test('Sandbox registration language round trip '+w
  await page.locator('header .lang-switch').click();
  await expect(page).toHaveURL(base+'/docs/access-fr.html');
  await expect(page.locator('html')).toHaveAttribute('lang','fr');
- await expect(page.getByRole('link',{name:/Inscription client/})).toHaveAttribute('href',/register\/\?lang=fr$/);
+ await expect(page.locator('#approved-sandbox-heading')).toContainText('Demander une clé sandbox');
  await expect(page.locator('header .lang-switch')).toHaveAttribute('href','/docs/access.html');
  await page.locator('header .lang-switch').click();
  await expect(page).toHaveURL(base+'/docs/access.html');
- await expect(page.getByRole('link',{name:/Customer registration/})).toHaveAttribute('href',/register\/$/);
+ await expect(page.locator('#approved-sandbox-heading')).toContainText('Request a sandbox key');
+ await expect(page.locator('#sandbox-request')).toBeVisible();
+ await expect(page.locator('#sandbox-verify')).toBeHidden();
+ await expect(page.locator('#sandbox-result')).toBeHidden();
 });
 
 test('French homepage mobile API access menu opens French registration',async({page})=>{
@@ -184,7 +187,7 @@ test('French homepage mobile API access menu opens French registration',async({p
  await expect(access).toHaveAttribute('href',/\/docs\/access-fr\.html$/);
  await access.click();await expect(page).toHaveURL(base+'/docs/access-fr.html');
  await expect(page.locator('html')).toHaveAttribute('lang','fr');
- await expect(page.getByRole('link',{name:/Inscription client/})).toHaveAttribute('href',/register\/\?lang=fr$/);
+ await expect(page.locator('#approved-sandbox-heading')).toContainText('Demander une clé sandbox');
 });
 
 for(const width of [390,1440])for(const fr of [false,true])for(const entry of ['index','docs/index']){
