@@ -17,7 +17,7 @@ jobs:
           test -f console/index.html
           test -f console/assets/dunavryn-mark.svg
           grep -q 'noindex,nofollow' console/index.html
-          grep -q 'no live API' console/index.html
+          grep -q 'backend pending' console/index.html
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
@@ -25,12 +25,12 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v2
       - name: Build remotely and deploy static frontend
         run: |
-          gcloud run deploy dunavryn-console-preview \\
-            --source ./console \\
-            --project dunavryn-ats-prod \\
-            --region europe-west1 \\
-            --allow-unauthenticated \\
-            --port 8080 \\
+          gcloud run deploy dunavryn-console-preview \
+            --source ./console \
+            --project dunavryn-ats-prod \
+            --region europe-west1 \
+            --allow-unauthenticated \
+            --port 8080 \
             --quiet
       - name: Verify live revision
         run: |
