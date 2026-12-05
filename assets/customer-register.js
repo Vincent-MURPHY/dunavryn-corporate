@@ -1,0 +1,90 @@
+"use strict";
+(() => {
+  const API = "https://ats-customer-registration-308629595069.europe-west1.run.app";
+  const fr = new URLSearchParams(location.search).get("lang") === "fr";
+  if (fr) {
+    document.documentElement.lang = "fr";
+    document.title = "Inscription | DUNAVRYN";
+    document.querySelectorAll("[data-fr]").forEach(node => { node.textContent = node.dataset.fr; });
+  }
+  const register = document.getElementById("register-form");
+  const verify = document.getElementById("verify-form");
+  const status = document.getElementById("status");
+  const regButton = document.getElementById("register-submit");
+  const verifyButton = document.getElementById("verify-submit");
+  let challenge = null;
+  let expireAt = 0;
+  const message = (text, error = false) => {
+    status.textContent = text;
+    status.className = "status " + (error ? "error" : "success");
+  };
+  const submit = async (path, body) => {
+    const response = await fetch(API + path, {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000)
+    });
+    let result;
+    try { result = await response.json(); } catch { result = {}; }
+    if (!response.ok) {
+      if (response.status === 429) throw Error(fr ? "Trop de tentatives. Réessayez plus tard." : "Too many attempts. Please try again later.");
+      if (response.status === 503) throw Error(fr ? "Inscription momentanément indisponible." : "Registration is currently unavailable.");
+      if (response.status === 400) throw Error(fr ? "Code invalide ou expiré." : "Invalid or expired code.");
+      throw Error(fr ? "Demande non aboutie. Vérifiez les champs ou réessayez." : "Request not completed. Check the fields and retry.");
+    }
+    return result;
+  };
+  register.addEventListener("submit", async event => {
+    event.preventDefault();
+    const products = [...register.querySelectorAll('input[name="products"]:checked')].map(node => node.value);
+    if (!products.length) {
+      message(fr ? "Sélectionnez au moins une fonctionnalité." : "Select at least one capability.", true);
+      return;
+    }
+    regButton.disabled = true;
+    message(fr ? "Envoi du code en cours…" : "Sending verification code…");
+    try {
+      const result = await submit("/v1/customers/register", {
+        first_name: document.getElementById("first").value.trim(),
+        last_name: document.getElementById("last").value.trim(),
+        organisation_name: document.getElementById("company").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        products
+      });
+      if (!/^[a-f0-9]{64}$/.test(result.challenge || "")) throw Error(fr ? "Réponse du serveur invalide." : "Unexpected server response.");
+      challenge = result.challenge;
+      expireAt = Date.now() + 600000;
+      register.hidden = true;
+      verify.hidden = false;
+      document.getElementById("otp").focus();
+      message(fr ? "Code envoyé. Vérifiez votre messagerie." : "Code sent. Check your email.");
+    } catch (error) {
+      message(error.message || (fr ? "Connexion impossible." : "Could not connect."), true);
+    } finally { regButton.disabled = false; }
+  });
+  verify.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!challenge || Date.now() >= expireAt) {
+      message(fr ? "Code expiré. Actualisez la page." : "Code expired. Refresh the page.", true);
+      return;
+    }
+    verifyButton.disabled = true;
+    try {
+      const result = await submit("/v1/customers/verify-email", {
+        challenge, code: document.getElementById("otp").value.trim()
+      });
+      if (result.status !== "pending_approval") throw Error(fr ? "Réponse du serveur invalide." : "Unexpected server response.");
+      challenge = null;
+      verify.hidden = true;
+      message(fr ? "Adresse vérifiée. Votre demande est enregistrée et en attente de validation. Aucun accès API n’a été activé." :
+        "Email verified. Your request is recorded and awaiting approval. No API access has been activated.");
+    } catch (error) {
+      message(error.message || (fr ? "Vérification impossible." : "Verification failed."), true);
+    } finally { verifyButton.disabled = false; }
+  });
+})();
