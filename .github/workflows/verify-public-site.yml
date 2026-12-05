@@ -51,11 +51,19 @@ jobs:
             fi
             sleep 10
           done
-          for url in "https://dunavryn.com/register/" "https://dunavryn.com/register/?lang=fr"; do
-            echo "Checking $url"
-            curl --fail --show-error --silent --location --retry 4 --retry-delay 10 --retry-all-errors --max-time 25 "$url" -o /tmp/live-registration
-            cmp register/index.html /tmp/live-registration
-          done
-          curl --fail --show-error --silent --location --retry 4 --retry-delay 10 --retry-all-errors --max-time 25 "https://dunavryn.com/assets/customer-register.js" -o /tmp/live-registration-script
-          cmp assets/customer-register.js /tmp/live-registration-script
-          echo "Both registration URLs and their script match the release commit."
+          verify_release_file() {
+            local expected=$1 url=$2
+            for attempt in {1..18}; do
+              if curl -fsSL --max-time 15 "$url" -o /tmp/live-registration \
+                && cmp -s "$expected" /tmp/live-registration; then
+                echo "Published content matches ${GITHUB_SHA}: $url"
+                return 0
+              fi
+              if [ "$attempt" -lt 18 ]; then sleep 5; fi
+            done
+            echo "Published content did not match ${GITHUB_SHA}: $url" >&2
+            return 1
+          }
+          verify_release_file register/index.html "https://dunavryn.com/register/?release=${GITHUB_SHA}"
+          verify_release_file register/index.html "https://dunavryn.com/register/?lang=fr&release=${GITHUB_SHA}"
+          verify_release_file assets/customer-register.js "https://dunavryn.com/assets/customer-register.js?release=${GITHUB_SHA}"
