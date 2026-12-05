@@ -1,0 +1,41 @@
+name: Deploy disconnected customer console
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: console-preview
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static preview
+        run: |
+          test -f console/Dockerfile
+          test -f console/nginx.conf
+          test -f console/index.html
+          test -f console/assets/dunavryn-mark.svg
+          grep -q 'noindex,nofollow' console/index.html
+          grep -q 'backend pending' console/index.html
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build remotely and deploy static frontend
+        run: |
+          gcloud run deploy dunavryn-console-preview \
+            --source ./console \
+            --project dunavryn-ats-prod \
+            --region europe-west1 \
+            --allow-unauthenticated \
+            --port 8080 \
+            --quiet
+      - name: Verify live revision
+        run: |
+          URL="$(gcloud run services describe dunavryn-console-preview --project dunavryn-ats-prod --region europe-west1 --format='value(status.url)')"
+          test -n "$URL"
+          curl --fail --show-error --silent --retry 5 --retry-delay 3 --max-time 30 "$URL/health"
+          curl --fail --show-error --silent --head --max-time 30 "$URL/"
+          echo "Preview: $URL"

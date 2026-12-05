@@ -7,7 +7,8 @@ function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flat
 for(const file of pages())test('Page '+file,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const response=await page.goto(base+'/'+file);expect(response.status()).toBe(200);
- await expect(page.locator('body > header')).toBeVisible();
+ if(file.startsWith('console/')||file.startsWith('prototypes/customer-console.html')) await expect(page.locator('aside nav')).toBeVisible();
+ else await expect(page.locator('body > header')).toBeVisible();
  expect(errors).toEqual([]);
  const missing=await page.locator('a[href],link[rel=stylesheet],script[src],img[src]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')||n.getAttribute('src')).filter(Boolean).map(s=>new URL(s,location.href)).filter(u=>u.origin===location.origin).map(u=>u.pathname));
  for(const p of new Set(missing)){const local=decodeURIComponent(p).replace(/^\//,'');expect(fs.existsSync(local||'index.html'),file+' -> '+p).toBeTruthy();}
@@ -59,7 +60,7 @@ function canonicalPath(file){
  return '/'+file;
 }
 test('Canonical URLs and language alternates are complete',async({page})=>{
- const files=pages();
+ const files=pages().filter(file=>!file.startsWith('console/')&&!file.startsWith('prototypes/customer-console.html'));
  for(const file of files){
   await page.goto(base+'/'+file);
   const canonical='https://dunavryn.com'+canonicalPath(file);
@@ -178,8 +179,8 @@ for(const width of [390,1440])for(const fr of [false,true])test('ATS platform ca
  const boxes=await cards.evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
  if(width===1440){expect(Math.max(...boxes.map(b=>b.y))-Math.min(...boxes.map(b=>b.y))).toBeLessThan(2);expect(Math.max(...boxes.map(b=>b.width))-Math.min(...boxes.map(b=>b.width))).toBeLessThan(2)}
  else {expect(boxes[0].y).toBeLessThan(boxes[1].y);expect(boxes[1].y).toBeLessThan(boxes[2].y)}
- await expect(cards.nth(1)).toContainText(fr?'En développement':'In development');
- await expect(cards.nth(2)).toContainText(fr?'En développement':'In development');
+ await expect(cards.nth(1)).toContainText('ATS Semantic Engine');
+ await expect(cards.nth(2)).toContainText('ATS Intelligence');
 });
 
 const seoPages=[
