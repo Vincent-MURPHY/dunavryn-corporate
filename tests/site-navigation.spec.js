@@ -213,7 +213,8 @@ for(const width of [390,768,1024,1440])test('Bilingual enterprise onboarding '+w
   await page.goto(base+'/index'+suffix+'.html');
   const section=page.locator('#enterprise-access');
   await expect(page.locator('html')).toHaveAttribute('lang',french?'fr':'en');
-  await expect(section.getByRole('link',{name:french?'Demander un accès entreprise':'Request enterprise access'})).toHaveAttribute('href','/docs/access'+suffix+'.html');
+  const access=section.getByRole('link',{name:french?'Demander un accès entreprise':'Request enterprise access'});
+  expect(await access.evaluate(link=>link.href)).toBe(base+'/docs/access'+suffix+'.html');
   await expect(section.getByRole('link',{name:french?'Inscrire votre organisation':'Register your organisation'})).toHaveAttribute('href','/register/'+(french?'?lang=fr':''));
   await expect(section.getByRole('link',{name:french?'Échanger sur vos besoins':'Discuss your requirements'})).toHaveAttribute('href',/^mailto:/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
