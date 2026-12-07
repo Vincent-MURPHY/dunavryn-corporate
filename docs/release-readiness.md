@@ -1,13 +1,13 @@
 # B4 — release readiness and evidence
 
-Status reviewed 2026-12-07: **RELEASE AUTHORIZED; PUBLICATION PENDING SANDBOX ACCEPTANCE.** The founder authorized immediate production release. The current candidate remains a draft pending sandbox acceptance; no main merge or production deployment has occurred. It uses the approved SEO baseline (PR #6) and combines the changes from PRs #11–14.
+Status reviewed 2026-12-07: **RELEASE AUTHORIZED AFTER CI.** The founder authorized publication of the independent English/French corporate pages after the existing website checks pass. This does not authorize ATS backend changes, customer approval, or API credential activation. The candidate uses the approved SEO baseline (PR #6) and combines the changes from PRs #11–14.
 
 ## Integration order
 
 1. Use PR #6 (head `1cd2068260ee2026439c6af75ad91b24518b1b17`) as the integration baseline. Its browser regression and IndexNow workflows passed for that commit ([browser run](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774435), [IndexNow run](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774728)). Those results do not validate later changes.
 2. The current candidate integrates B1 (PR #12) and B2 (PR #11), with overlapping homepage, navigation and metadata changes reconciled. The intake remains disabled; no application form or live intake is enabled.
 3. B3 (PR #13) regression gates and B4 (PR #14) release/evidence documentation are included. The combined-candidate validation results are recorded below; individual PR checks alone are not evidence for the combined candidate.
-4. Keep publication on hold pending sandbox acceptance. The founder's release authorization does not replace that acceptance gate.
+4. Publish the independent static corporate pages after successful website CI. Keep backend-dependent registration functionality on its separate release gate.
 
 ## Candidate validation (2026-12-04)
 
@@ -16,7 +16,8 @@ Status reviewed 2026-12-07: **RELEASE AUTHORIZED; PUBLICATION PENDING SANDBOX AC
 - CodeQL: **0 alerts** across Actions, Python and JavaScript.
 - The individual browser checks for PRs #11–14 also completed successfully; they were run on the separate PR heads before integration.
 - The latest responsive/navigation regression passed on candidate `cb5d141530b67389165aa916e2e234a9a2579660` ([run 47777776614](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47777776614)). This is candidate CI evidence, not live sandbox acceptance or a production deployment.
-- Remaining blocker: sandbox acceptance. Keep this PR in draft until that gate passes.
+- The retired intake implementation was removed. Website static/browser regression and IndexNow checks passed on updated candidate `586aaae34599712873032dbe66045dfaf0fa220a` ([browser run 47815032593](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032593), [IndexNow run 47815032478](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032478)).
+- Cloud Run sandbox visual acceptance was not performed. The founder authorized publication of the independent static pages after CI; this does not qualify dependent ATS registration or customer workspace behavior.
 
 ## Release checklist
 
@@ -24,7 +25,9 @@ Status reviewed 2026-12-07: **RELEASE AUTHORIZED; PUBLICATION PENDING SANDBOX AC
 - [x] Run the combined candidate's static, browser, intake and IndexNow PR-only tests; CodeQL found no alerts.
 - [x] Verify EN/FR page pairs, language switching, canonical/hreflang and sitemap behavior, accessibility, and intake-disabled defaults.
 - [x] Record founder release authorization.
-- [ ] Complete sandbox acceptance; keep this PR in draft until then.
+- [x] Pass static, responsive/navigation, SEO, and IndexNow CI on the updated candidate.
+- [ ] Publish independent static corporate pages under the founder's release authorization.
+- [ ] Keep ATS-dependent registration and customer workspace functionality gated on backend acceptance.
 - [ ] Confirm no ATS core changes and identify any further release gates.
 - [ ] Reconcile every public product statement with the evidence mapping below and `evidence/latest.json`; retain its limitations and attribution.
 - [ ] Confirm no credentials, customer data, or unauthorized production actions were introduced.
@@ -32,7 +35,7 @@ Status reviewed 2026-12-07: **RELEASE AUTHORIZED; PUBLICATION PENDING SANDBOX AC
 
 ## Rollback boundary
 
-No production deployment is authorized by this work. If an approved integration candidate fails a gate, stop before merge and revert only the offending candidate commit on the integration branch; preserve history, record the reason, and rerun affected checks. Do not roll back unrelated changes, merge to `main`, or dispatch a production/deployment workflow as part of B4. Any future production rollback requires separate owner authorization and the deployment operator's verified procedure.
+If CI fails, stop before merge and correct only the release-blocking defect. The static corporate publication uses the existing Pages pipeline and must retain its normal revert path. Do not include ATS backend or customer-workspace changes in this publication; those remain subject to the separate production qualification and rollback controls.
 
 ## Verified claim mapping
 
@@ -48,14 +51,14 @@ No production deployment is authorized by this work. If an approved integration 
 
 ## B4 — préparation de la version et preuves
 
-État vérifié le 2026-12-07 : **LIVRAISON AUTORISÉE; PUBLICATION EN ATTENTE DE L'ACCEPTATION DU SANDBOX.** Le fondateur a autorisé la mise en production immédiate. Le candidat reste un brouillon en attente de l'acceptation du sandbox; aucune fusion dans `main` ni aucun déploiement de production n'a eu lieu. Il utilise la base SEO approuvée (PR no 6) et regroupe les changements des PR no 11 à 14.
+État vérifié le 2026-12-07 : **LIVRAISON AUTORISÉE APRÈS LES CONTRÔLES CI.** Le fondateur a autorisé la publication des pages d'entreprise indépendantes en anglais et en français après la réussite des contrôles du site. Cette autorisation ne couvre ni les changements du backend ATS, ni l'approbation de clients, ni l'activation d'identifiants API. Le candidat utilise la base SEO approuvée (PR no 6) et regroupe les changements des PR no 11 à 14.
 
 ## Ordre d’intégration
 
 1. Utiliser la PR no 6 (commit `1cd2068260ee2026439c6af75ad91b24518b1b17`) comme base. Les workflows de régression navigateur et IndexNow ont réussi pour ce commit ([régression navigateur](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774435), [IndexNow](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774728)). Ces résultats ne valident pas les changements ultérieurs.
 2. Le candidat actuel intègre B1 (PR no 12) et B2 (PR no 11), après rapprochement des modifications qui se chevauchent dans l’accueil, la navigation et les métadonnées. L’intake reste désactivé; aucun formulaire ni point d’entrée actif n’est disponible.
 3. Les contrôles B3 (PR no 13) et la documentation de préparation et de preuves B4 (PR no 14) sont inclus. Les résultats du candidat combiné sont consignés ci-dessous; les contrôles individuels des PR ne valident pas à eux seuls le candidat combiné.
-4. Maintenir la publication en pause jusqu'à l'acceptation du sandbox. L'autorisation du fondateur ne remplace pas cette étape.
+4. Publier les pages statiques indépendantes après la réussite de la CI du site. Garder les fonctions d'inscription dépendantes du backend sur leur contrôle de livraison séparé.
 
 ## Validation du candidat (2026-12-04)
 
@@ -64,7 +67,8 @@ No production deployment is authorized by this work. If an approved integration 
 - CodeQL : **0 alerte** dans Actions, Python et JavaScript.
 - Les contrôles navigateur individuels des PR no 11 à 14 ont également réussi; ils ont été exécutés sur les têtes de PR séparées avant l’intégration.
 - La dernière régression responsive/navigation a réussi sur le candidat `cb5d141530b67389165aa916e2e234a9a2579660` ([exécution 47777776614](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47777776614)). Il s'agit d'une preuve CI du candidat, et non d'une acceptation du sandbox en direct ou d'un déploiement de production.
-- Blocage restant : l'acceptation du sandbox. Garder cette PR en brouillon jusqu'à la réussite de cette étape.
+- L'implémentation d'inscription retirée a été supprimée. Les contrôles statiques/navigateur et IndexNow ont réussi sur le candidat mis à jour `586aaae34599712873032dbe66045dfaf0fa220a` ([navigateur 47815032593](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032593), [IndexNow 47815032478](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032478)).
+- L'acceptation visuelle du sandbox Cloud Run n'a pas été effectuée. Le fondateur a autorisé la publication des pages statiques indépendantes après la CI; cela ne qualifie pas l'inscription ATS ni l'espace client dépendant du backend.
 
 ## Liste de contrôle de livraison
 
@@ -72,7 +76,9 @@ No production deployment is authorized by this work. If an approved integration 
 - [x] Exécuter les tests statiques, navigateur, intake et IndexNow PR-only du candidat combiné; CodeQL n’a signalé aucune alerte.
 - [x] Vérifier les paires de pages EN/FR, le changement de langue, canonical/hreflang, le plan du site, l’accessibilité et la désactivation initiale de l’intake.
 - [x] Consigner l'autorisation de livraison du fondateur.
-- [ ] Réussir l'acceptation du sandbox; conserver cette PR en brouillon jusque-là.
+- [x] Réussir les contrôles CI statiques, responsive/navigation, SEO et IndexNow sur le candidat mis à jour.
+- [ ] Publier les pages statiques indépendantes avec l'autorisation de livraison du fondateur.
+- [ ] Garder l'inscription ATS et l'espace client soumis à l'acceptation du backend.
 - [ ] Confirmer l’absence de modifications au cœur ATS et identifier tout contrôle de publication supplémentaire.
 - [ ] Vérifier chaque affirmation publique par rapport au tableau de preuves ci-dessus et à `evidence/latest.json`; conserver ses limites et son attribution.
 - [ ] Confirmer qu’aucun identifiant, aucune donnée client ni action de production non autorisée n’a été ajouté.
@@ -80,7 +86,7 @@ No production deployment is authorized by this work. If an approved integration 
 
 ## Limites de retour arrière
 
-Aucun déploiement en production n’est autorisé par ce travail. Si un candidat d’intégration approuvé échoue à un contrôle, arrêter avant la fusion et annuler uniquement le commit candidat fautif sur la branche d’intégration; préserver l’historique, consigner le motif et relancer les contrôles touchés. Ne pas annuler des changements sans rapport, fusionner dans `main` ni déclencher un workflow de production/déploiement dans le cadre de B4. Tout retour arrière ultérieur en production exige une autorisation distincte du propriétaire et la procédure vérifiée de l’opérateur.
+Si la CI échoue, arrêter avant la fusion et corriger uniquement le défaut qui bloque la livraison. La publication statique de l'entreprise utilise le pipeline Pages existant et doit conserver sa procédure normale de retour arrière. Ne pas inclure les changements du backend ATS ou de l'espace client dans cette publication; ils restent soumis à leur qualification de production et aux contrôles de retour arrière distincts.
 
 ## Correspondance des affirmations vérifiées
 
