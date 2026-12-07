@@ -1,0 +1,72 @@
+.ats-explorer .ats-explorer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: 1.15rem .8rem;
+}
+
+.ats-explorer .ats-explorer-controls button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .55rem .85rem;
+  border: 1px solid #6c8279;
+  border-radius: .45rem;
+  background: #fff;
+  color: #17382f;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.ats-explorer .ats-explorer-controls button[aria-pressed="true"] {
+  border-color: #17382f;
+  background: #17382f;
+  color: #fff;
+}
+
+.ats-explorer .ats-explorer-controls button:focus-visible {
+  outline: 2px solid #17382f;
+  outline-offset: 3px;
+}
+
+.ats-explorer .ats-explorer-result {
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  border: 1px solid #d5e0da;
+  border-radius: .75rem;
+  background: #f7faf8;
+  color: #17382f;
+  overflow-wrap: anywhere;
+}
+
+.ats-explorer .ats-explorer-result > :first-child { margin-block-start: 0; }
+.ats-explorer .ats-explorer-result > :last-child { margin-block-end: 0; }
+
+.ats-explorer .ats-explorer-facts,
+.ats-explorer .ats-explorer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .9rem 1.25rem;
+  margin-block: .6rem 1rem;
+}
+
+.ats-explorer .ats-explorer-facts dt { font-weight: 700; }
+.ats-explorer .ats-explorer-facts dd { margin: .25rem 0 0; }
+.ats-explorer .ats-explorer-table { overflow-x: auto; }
+.ats-explorer .ats-explorer-table table { width: 100%; border-collapse: collapse; }
+.ats-explorer .ats-explorer-table caption { font-weight: 700; text-align: left; }
+.ats-explorer .ats-explorer-table td,
+.ats-explorer .ats-explorer-table th {
+  padding: .55rem .3rem;
+  border-bottom: 1px solid #d5e0da;
+  text-align: left;
+}
+
+.ats-explorer .ats-explorer-fingerprint { min-width: 0; }
+.ats-explorer .ats-explorer-fingerprint code { display: block; word-break: break-all; }
+.ats-explorer .ats-explorer-fingerprint pre {
+  padding: .8rem;
+  margin-top: .75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -7,7 +7,7 @@ Registration: https://dunavryn.com/docs/access.html
 
 ## Service access
 
-A personal sandbox API key is issued following successful email-code verification when registration is available. The access page and service URL are distinct; obtain the currently confirmed assessment base URL before sending any assessment requests. Hosted assessments require a personal Bearer API key in the HTTP Authorization header. Never put this key into browser-side JavaScript, query strings or public logs. External production access is reviewed individually.
+Email-code verification completes registration. Personal Sandbox API keys are handled separately after approval. The access page and service URL are distinct; obtain the currently confirmed assessment base URL before sending any assessment requests. Hosted assessments require a personal Bearer API key in the HTTP Authorization header. Never put this key into browser-side JavaScript, query strings or public logs. External production access is reviewed individually.
 
 ## Endpoints
 

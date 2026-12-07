@@ -233,7 +233,7 @@
       "SandboxBearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Personal sandbox API key obtained through email verification. Never expose keys in client-side code."
+        "description": "Personal Sandbox API key issued for an approved evaluation. Never expose keys in client-side code."
       }
     }
   }

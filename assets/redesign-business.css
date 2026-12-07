@@ -1,0 +1,97 @@
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.portfolio-grid article {
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+}
+
+.portfolio-grid article h3 {
+  margin: 0 0 8px;
+}
+
+.portfolio-grid article p {
+  margin: 0;
+}
+
+.portfolio-faq details {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.portfolio-faq summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.roi-calculator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+  padding: 20px;
+  border: 1px solid var(--rule);
+}
+
+.roi-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem;
+  gap: 14px;
+  align-items: center;
+}
+
+.roi-fields small {
+  display: block;
+  font-size: .82em;
+}
+
+.roi-fields input {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 8px;
+  font: inherit;
+}
+
+.roi-results {
+  margin: 0;
+}
+
+.roi-results div {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.roi-results dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#roi-status {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .roi-calculator {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .roi-fields {
+    grid-template-columns: minmax(0, 1fr) 6em;
+  }
+}
