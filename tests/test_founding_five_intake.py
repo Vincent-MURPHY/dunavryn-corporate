@@ -53,20 +53,6 @@ class FoundingFiveIntakeTests(unittest.TestCase):
         self.assertEqual(submitted, [])
         self.assertEqual(response["headers"]["Cache-Control"], "no-store")
 
-    def test_bilingual_pages_remain_unpublished_and_have_no_live_form(self):
-        for filename, closed_notice in (
-            ("founding-five.html", "applications are not open"),
-            ("founding-five-fr.html", "les candidatures ne sont pas ouvertes"),
-        ):
-            with self.subTest(filename=filename):
-                page = (ROOT / filename).read_text(encoding="utf-8").lower()
-                self.assertIn('name="robots" content="noindex,follow"', page)
-                self.assertIn(closed_notice, page)
-                self.assertNotIn("<form", page)
-                self.assertNotIn("<script", page)
-                self.assertIn("/docs/founding-five-privacy-draft.md", page)
-                self.assertIn("/docs/founding-five-terms-draft.md", page)
-
     def test_owner_approval_is_a_separate_required_gate(self):
         submitted = []
         app = create_app(enabled=True, submit=submitted.append)

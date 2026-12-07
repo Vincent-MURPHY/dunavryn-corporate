@@ -10,6 +10,7 @@ for(const file of pages())test('Page '+file,async({page})=>{
  if(file.startsWith('console/')||file.startsWith('prototypes/customer-console.html')) await expect(page.locator('aside nav')).toBeVisible();
  else await expect(page.locator('body > header')).toBeVisible();
  expect(errors).toEqual([]);
+ expect(await page.content(),file).not.toMatch(/founding[\s_-]*(?:five|5)|one focused pilot|cinq partenaires de conception|design partner programme|programme de partenariat/i);
  const missing=await page.locator('a[href],link[rel=stylesheet],script[src],img[src]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')||n.getAttribute('src')).filter(Boolean).map(s=>new URL(s,location.href)).filter(u=>u.origin===location.origin).map(u=>u.pathname));
  for(const p of new Set(missing)){const local=decodeURIComponent(p).replace(/^\//,'');expect(fs.existsSync(local||'index.html'),file+' -> '+p).toBeTruthy();}
 });
@@ -205,31 +206,18 @@ test('Canonical URLs and language alternates are complete',async({page})=>{
  expect(sitemap).not.toContain('https://dunavryn.com/preview/');
 });
 
-for(const width of [390,768,1024,1440])test('Founding Five bilingual onboarding '+width,async({page})=>{
+for(const width of [390,768,1024,1440])test('Bilingual enterprise onboarding '+width,async({page})=>{
  await page.setViewportSize({width,height:900});
- for(const [file,lang,heading,switchHref] of [
-  ['index.html','en','Five proposed design partners. One focused pilot.','index-fr.html'],
-  ['index-fr.html','fr','Cinq partenaires de conception potentiels. Un pilote ciblé.','index.html']
- ]){
-  await page.goto(base+'/'+file);
-  const section=page.locator('#founding-five');
-  await expect(page.locator('html')).toHaveAttribute('lang',lang);
-  await expect(section.locator('h2')).toHaveText(heading);
-  await expect(section.locator('article')).toHaveCount(3);
-  await expect(section).toContainText(lang==='en'?'read-only MCP tool-integrity pilot':'pilote proposé, ciblé et en lecture seule');
-  await expect(section).toContainText(lang==='en'?'applications are not open':'les candidatures ne sont pas ouvertes');
-  await expect(section.locator('a[href="founding-five'+(lang==='fr'?'-fr':'')+'.html"]')).toBeVisible();
-  await expect(section.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.locator('header .lang-switch')).toHaveAttribute('href',switchHref);
+ for(const french of [false,true]){
+  const suffix=french?'-fr':'';
+  await page.goto(base+'/index'+suffix+'.html');
+  const section=page.locator('#enterprise-access');
+  await expect(page.locator('html')).toHaveAttribute('lang',french?'fr':'en');
+  await expect(section.getByRole('link',{name:french?'Demander un accès entreprise':'Request enterprise access'})).toHaveAttribute('href','/docs/access'+suffix+'.html');
+  await expect(section.getByRole('link',{name:french?'Inscrire votre organisation':'Register your organisation'})).toHaveAttribute('href','/register/'+(french?'?lang=fr':''));
+  await expect(section.getByRole('link',{name:french?'Échanger sur vos besoins':'Discuss your requirements'})).toHaveAttribute('href',/^mailto:/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
  }
- await page.goto(base+'/index.html');
- await page.locator('header .lang-switch').click();
- await expect(page).toHaveURL(base+'/index-fr.html');
- await expect(page.locator('#founding-five h2')).toHaveText('Cinq partenaires de conception potentiels. Un pilote ciblé.');
- await page.locator('header .lang-switch').click();
- await expect(page).toHaveURL(base+'/index.html');
- await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
 for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
  await page.goto(base+'/'+file);

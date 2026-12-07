@@ -13,8 +13,6 @@ SEO_REQUIRED = (
     "index-fr.html",
     "signal.html",
     "signal-fr.html",
-    "founding-five.html",
-    "founding-five-fr.html",
 )
 
 
@@ -252,21 +250,16 @@ class SiteRegressionTests(unittest.TestCase):
                         target = target / "index.html"
                     self.assertTrue(target.is_file(), "local link or asset does not exist")
 
-    def test_founding_five_intake_is_disabled_by_default(self):
-        for relative, expected_text in (
-            ("founding-five.html", "applications are not open"),
-            ("founding-five-fr.html", "les candidatures ne sont pas ouvertes"),
-        ):
-            document = self.documents[ROOT / relative]
-            with self.subTest(page=relative):
-                self.assertIn("noindex", document.robots.lower())
-                self.assertEqual(document.forms, 0)
-                self.assertIn(expected_text, " ".join(document.text).lower())
-                self.assertFalse(
-                    any(
-                        urlsplit(reference).hostname == "register.dunavryn.com"
-                        for reference in document.references
-                    )
+    def test_retired_programme_has_no_public_content_or_metadata(self):
+        for relative in ("founding-five.html", "founding-five-fr.html"):
+            self.assertFalse((ROOT / relative).exists())
+        public_sources = [*self.pages, ROOT / "sitemap.xml", ROOT / "llms.txt", ROOT / "llms-full.txt"]
+        for path in public_sources:
+            with self.subTest(page=path.relative_to(ROOT)):
+                self.assertNotRegex(
+                    path.read_text().lower(),
+                    r"founding[\s_-]*(?:five|5)|one focused pilot|cinq partenaires de conception"
+                    r"|design partner programme|programme de partenariat",
                 )
 
 
