@@ -23,33 +23,19 @@
 .reg-card .status{font-weight:600;min-height:28px;margin-top:18px;overflow-wrap:anywhere}
 .reg-card .error{color:#a12032}.reg-card .success{color:#00734e}
 .reg-card [hidden]{display:none}
-.reg-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:20px 0}
-.reg-progress li{padding:10px 4px;border-top:3px solid #dfe7df;color:#496257;font-size:.86rem}
-.reg-progress [aria-current=step]{border-color:#00865a;color:#17382d;font-weight:700}
-.reg-card h2{margin-top:0}
-.reg-card .secondary{background:#fff;border:1px solid #b2c2b9;color:#17382d;margin:8px 0}
-.reg-lifecycle{margin:24px 0 0;padding-left:1.2rem}
-.reg-lifecycle li{margin-bottom:6px}
 .reg-languages{display:flex;justify-content:flex-end;gap:18px;margin:0 0 22px}
 .reg-languages a{font-weight:700}
 @media(max-width:500px){.name-fields{grid-template-columns:1fr;gap:0}.reg-layout{margin-top:32px}.reg-card{padding:22px}}
 </style>
-<script defer src="/assets/customer-register.js?v=sandbox-redesign"></script><script defer src="/assets/navigation.js?v=header20261204b"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
-<body><header><nav class="wrap"><a class="brand" href="/" id="registration-home"><img src="/assets/dunavryn-mark.svg" width="37" height="37" alt="">DUNAVRYN</a><div class="links"><a href="/technology.html">Technology</a><a href="/developers.html">Developers</a><a href="/company.html">Company</a></div><a class="lang-switch" href="/register/?lang=fr" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
+<script defer src="/assets/customer-register.js?v=prod20261205"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
+<body><header><nav class="wrap"><a class="brand" href="/"><img src="/assets/dunavryn-mark.svg" width="37" height="37" alt="">DUNAVRYN</a><div class="links"><a href="/technology.html">Technology</a><a href="/developers.html">Developers</a><a href="/company.html">Company</a></div></nav></header>
 <main class="reg-layout">
 <div class="reg-languages"><a href="/register/" id="en-lang" lang="en">English</a><a href="/register/?lang=fr" id="fr-lang" lang="fr">Français</a></div>
-<p class="eyebrow" data-fr="DUNAVRYN / INSCRIPTION CLIENT">DUNAVRYN / CUSTOMER ACCESS</p>
-<h1 data-fr="Commencez votre parcours avec DUNAVRYN">Start your journey with DUNAVRYN</h1>
+<p class="eyebrow">DUNAVRYN / CUSTOMER ACCESS</p>
+<h1 data-en="Register your organisation" data-fr="Enregistrer votre organisation">Register your organisation</h1>
 <p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
-<ol class="reg-progress">
-<li id="step-details" aria-current="step" data-fr="Votre organisation">Organisation details</li>
-<li id="step-verify" data-fr="Vérification de l’e-mail">Email verification</li>
-<li id="step-approval" data-fr="Examen de la demande">Approval review</li>
-</ol>
 <div class="reg-card">
-<noscript><p>JavaScript is required for Sandbox registration. / JavaScript est requis pour l’inscription.</p></noscript>
-<form id="register-form" method="post" hidden>
-<h2 data-fr="Enregistrez votre organisation">Register your organisation</h2>
+<form id="register-form">
 <div class="name-fields"><div><label for="first" data-en="First name" data-fr="Prénom">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" minlength="1" maxlength="80" required></div>
 <div><label for="last" data-en="Last name" data-fr="Nom">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" minlength="1" maxlength="80" required></div></div>
 <label for="company" data-en="Organisation" data-fr="Organisation">Organisation</label>
@@ -64,25 +50,13 @@
 <button id="register-submit" type="submit" data-en="Send verification code" data-fr="Envoyer le code de vérification">Send verification code</button>
 <p class="small" data-en="A six-digit code will be emailed to you. Registration does not grant API keys or a subscription." data-fr="Un code à six chiffres vous sera envoyé. L’inscription ne délivre ni clé API ni abonnement.">A six-digit code will be emailed to you. Registration does not grant API keys or a subscription.</p>
 </form>
-<form id="verify-form" method="post" hidden>
-<h2 data-fr="Vérifiez votre adresse e-mail">Verify your email address</h2>
-<p id="otp-recipient"></p>
+<form id="verify-form" hidden>
 <label for="otp" data-en="Six-digit email code" data-fr="Code e-mail à six chiffres">Six-digit email code</label>
 <input id="otp" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
 <button id="verify-submit" type="submit" data-en="Verify email" data-fr="Vérifier l’e-mail">Verify email</button>
-<button class="secondary" id="start-over" type="button" data-fr="Revenir aux coordonnées">Back to organisation details</button>
-<p class="small" data-fr="Le code expire après 10 minutes. Revenez aux coordonnées pour en demander un nouveau.">The code expires after 10 minutes. Return to your organisation details to request another code.</p>
+<p class="small" data-en="The code expires after 10 minutes. Reopen this page to request a new code." data-fr="Le code expire après 10 minutes. Rouvrez cette page pour en demander un nouveau.">The code expires after 10 minutes. Reopen this page to request a new code.</p>
 </form>
-<section id="approval-panel" hidden aria-labelledby="approval-title">
-<h2 id="approval-title" tabindex="-1" data-fr="Demande en cours d’examen">Request awaiting review</h2>
-<p data-fr="L’équipe DUNAVRYN vous contactera après examen de votre demande.">The DUNAVRYN team will contact you after reviewing your request.</p>
-</section>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 </div>
-<h2 data-fr="Après votre inscription">After registration</h2>
-<ol class="reg-lifecycle">
-<li data-fr="Confirmez votre adresse avec le code envoyé par e-mail.">Confirm your address with the code sent by email.</li>
-<li data-fr="DUNAVRYN examine votre demande et confirme votre périmètre d’évaluation par e-mail.">DUNAVRYN reviews your request and confirms your evaluation scope by email.</li>
-<li data-fr="La délivrance des identifiants et l’activation du service nécessitent des autorisations distinctes.">Credential issuance and service activation require separate authorisations.</li>
-</ol>
+<p style="font-size:14px;margin-top:22px" data-en="Customer console access is provided separately after approval." data-fr="L’accès à la console client est fourni séparément après validation.">Customer console access is provided separately after approval.</p>
 </main></body></html>

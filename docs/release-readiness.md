@@ -1,11 +1,11 @@
 # B4 — release readiness and evidence
 
-Status reviewed 2026-12-07: **RELEASE AUTHORIZED AFTER CI.** The founder authorized publication of the independent English/French corporate pages after the existing website checks pass. This does not authorize ATS backend changes, customer approval, or API credential activation. The candidate uses the approved SEO baseline (PR #6) and combines the changes from PRs #11–14.
+Status reviewed 2026-12-07: **PUBLISHED; ATS RELEASE REMAINS GATED.** The founder authorized publication of the independent English/French corporate pages after website CI passed. PR #31 was merged to `main` as `c2b498d2232dd33c9ccf728047ffe73ff781d33b`; the Pages build and post-merge public-site verification passed. This does not authorize ATS backend changes, customer approval, approval emails, or API credential activation. The candidate uses the approved SEO baseline (PR #6) and combines the changes from PRs #11–14.
 
 ## Integration order
 
 1. Use PR #6 (head `1cd2068260ee2026439c6af75ad91b24518b1b17`) as the integration baseline. Its browser regression and IndexNow workflows passed for that commit ([browser run](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774435), [IndexNow run](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774728)). Those results do not validate later changes.
-2. The current candidate integrates B1 (PR #12) and B2 (PR #11), with overlapping homepage, navigation and metadata changes reconciled. The intake remains disabled; no application form or live intake is enabled.
+2. The published candidate integrates B1 (PR #12) and B2 (PR #11), with overlapping homepage, navigation and metadata changes reconciled. Retired Founding Five pages and intake artifacts are removed; only negative regression assertions retain the retired name. The existing customer OTP registration implementation is preserved, and enhanced ATS-dependent registration and customer-workspace changes remain gated on backend acceptance.
 3. B3 (PR #13) regression gates and B4 (PR #14) release/evidence documentation are included. The combined-candidate validation results are recorded below; individual PR checks alone are not evidence for the combined candidate.
 4. Publish the independent static corporate pages after successful website CI. Keep backend-dependent registration functionality on its separate release gate.
 
@@ -18,6 +18,8 @@ Status reviewed 2026-12-07: **RELEASE AUTHORIZED AFTER CI.** The founder authori
 - The latest responsive/navigation regression passed on candidate `cb5d141530b67389165aa916e2e234a9a2579660` ([run 47777776614](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47777776614)). This is candidate CI evidence, not live sandbox acceptance or a production deployment.
 - The retired intake implementation was removed. Website static/browser regression and IndexNow checks passed on updated candidate `586aaae34599712873032dbe66045dfaf0fa220a` ([browser run 47815032593](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032593), [IndexNow run 47815032478](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032478)).
 - Cloud Run sandbox visual acceptance was not performed. The founder authorized publication of the independent static pages after CI; this does not qualify dependent ATS registration or customer workspace behavior.
+- PR #31's responsive/navigation/SEO/browser regression passed on exact head `013ff4795cbc9304ef6e4375318ceab33c124e97` (run 47815649372); IndexNow passed on the same head (run 47815649732).
+- The Pages build completed for main commit `c2b498d2232dd33c9ccf728047ffe73ff781d33b`. Post-merge verification run 47816479880 successfully fetched the English/French pages, product pages, sitemap, navigation, and registration assets over HTTPS and matched the deployed files to that commit.
 
 ## Release checklist
 
@@ -26,12 +28,12 @@ Status reviewed 2026-12-07: **RELEASE AUTHORIZED AFTER CI.** The founder authori
 - [x] Verify EN/FR page pairs, language switching, canonical/hreflang and sitemap behavior, accessibility, and intake-disabled defaults.
 - [x] Record founder release authorization.
 - [x] Pass static, responsive/navigation, SEO, and IndexNow CI on the updated candidate.
-- [ ] Publish independent static corporate pages under the founder's release authorization.
-- [ ] Keep ATS-dependent registration and customer workspace functionality gated on backend acceptance.
-- [ ] Confirm no ATS core changes and identify any further release gates.
+- [x] Publish independent static corporate pages under the founder's release authorization after successful CI; post-merge Pages and public-site verification passed.
+- [x] Keep enhanced ATS-dependent registration and customer workspace functionality gated on backend acceptance; preserve the existing OTP implementation.
+- [x] Confirm no ATS Core changes were included in the corporate publication; ATS qualification and customer-workspace gates remain separate.
 - [ ] Reconcile every public product statement with the evidence mapping below and `evidence/latest.json`; retain its limitations and attribution.
-- [ ] Confirm no credentials, customer data, or unauthorized production actions were introduced.
-- [ ] Record the final commit SHA, workflow run links, gate outcomes, approver, and decision before any separately authorized release.
+- [x] Confirm no ATS credentials or customer data were introduced and no ATS production actions were taken.
+- [x] Record the corporate release commit `c2b498d2232dd33c9ccf728047ffe73ff781d33b`, CI runs 47815649372/47815649732, public-site run 47816479880, and founder authorization.
 
 ## Rollback boundary
 
@@ -51,12 +53,12 @@ If CI fails, stop before merge and correct only the release-blocking defect. The
 
 ## B4 — préparation de la version et preuves
 
-État vérifié le 2026-12-07 : **LIVRAISON AUTORISÉE APRÈS LES CONTRÔLES CI.** Le fondateur a autorisé la publication des pages d'entreprise indépendantes en anglais et en français après la réussite des contrôles du site. Cette autorisation ne couvre ni les changements du backend ATS, ni l'approbation de clients, ni l'activation d'identifiants API. Le candidat utilise la base SEO approuvée (PR no 6) et regroupe les changements des PR no 11 à 14.
+État vérifié le 2026-12-07 : **PUBLIÉ; LA LIVRAISON ATS RESTE SOUMISE AUX CONTRÔLES.** Le fondateur a autorisé la publication des pages indépendantes en anglais et en français après la réussite de la CI du site. La PR no 31 a été fusionnée dans `main` sous le commit `c2b498d2232dd33c9ccf728047ffe73ff781d33b`; la génération Pages et la vérification publique après fusion ont réussi. Cette autorisation ne couvre ni les changements du backend ATS, ni l'approbation de clients, ni les e-mails d'approbation, ni l'activation d'identifiants API. Le candidat utilise la base SEO approuvée (PR no 6) et regroupe les changements des PR no 11 à 14.
 
 ## Ordre d’intégration
 
 1. Utiliser la PR no 6 (commit `1cd2068260ee2026439c6af75ad91b24518b1b17`) comme base. Les workflows de régression navigateur et IndexNow ont réussi pour ce commit ([régression navigateur](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774435), [IndexNow](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47320774728)). Ces résultats ne valident pas les changements ultérieurs.
-2. Le candidat actuel intègre B1 (PR no 12) et B2 (PR no 11), après rapprochement des modifications qui se chevauchent dans l’accueil, la navigation et les métadonnées. L’intake reste désactivé; aucun formulaire ni point d’entrée actif n’est disponible.
+2. Le candidat publié intègre B1 (PR no 12) et B2 (PR no 11), après rapprochement des modifications qui se chevauchent dans l’accueil, la navigation et les métadonnées. Les pages et artefacts d’inscription Founding Five retirés ont été supprimés; seuls les tests de régression négatifs conservent ce nom. L’implémentation OTP client existante est préservée; les améliorations d’inscription ATS et d’espace client dépendantes du backend restent soumises à l’acceptation du backend.
 3. Les contrôles B3 (PR no 13) et la documentation de préparation et de preuves B4 (PR no 14) sont inclus. Les résultats du candidat combiné sont consignés ci-dessous; les contrôles individuels des PR ne valident pas à eux seuls le candidat combiné.
 4. Publier les pages statiques indépendantes après la réussite de la CI du site. Garder les fonctions d'inscription dépendantes du backend sur leur contrôle de livraison séparé.
 
@@ -69,6 +71,8 @@ If CI fails, stop before merge and correct only the release-blocking defect. The
 - La dernière régression responsive/navigation a réussi sur le candidat `cb5d141530b67389165aa916e2e234a9a2579660` ([exécution 47777776614](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47777776614)). Il s'agit d'une preuve CI du candidat, et non d'une acceptation du sandbox en direct ou d'un déploiement de production.
 - L'implémentation d'inscription retirée a été supprimée. Les contrôles statiques/navigateur et IndexNow ont réussi sur le candidat mis à jour `586aaae34599712873032dbe66045dfaf0fa220a` ([navigateur 47815032593](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032593), [IndexNow 47815032478](https://github.com/Vincent-MURPHY/dunavryn-corporate/actions/runs/47815032478)).
 - L'acceptation visuelle du sandbox Cloud Run n'a pas été effectuée. Le fondateur a autorisé la publication des pages statiques indépendantes après la CI; cela ne qualifie pas l'inscription ATS ni l'espace client dépendant du backend.
+- La régression responsive/navigation/SEO/navigateur de la PR no 31 a réussi sur la tête exacte `013ff4795cbc9304ef6e4375318ceab33c124e97` (exécution 47815649372); IndexNow a réussi sur la même tête (exécution 47815649732).
+- La génération Pages a réussi pour le commit `main` `c2b498d2232dd33c9ccf728047ffe73ff781d33b`. La vérification après fusion 47816479880 a récupéré avec succès les pages EN/FR, les pages produit, le sitemap, la navigation et les ressources d’inscription via HTTPS, puis a confirmé leur correspondance avec ce commit.
 
 ## Liste de contrôle de livraison
 
@@ -77,12 +81,12 @@ If CI fails, stop before merge and correct only the release-blocking defect. The
 - [x] Vérifier les paires de pages EN/FR, le changement de langue, canonical/hreflang, le plan du site, l’accessibilité et la désactivation initiale de l’intake.
 - [x] Consigner l'autorisation de livraison du fondateur.
 - [x] Réussir les contrôles CI statiques, responsive/navigation, SEO et IndexNow sur le candidat mis à jour.
-- [ ] Publier les pages statiques indépendantes avec l'autorisation de livraison du fondateur.
-- [ ] Garder l'inscription ATS et l'espace client soumis à l'acceptation du backend.
-- [ ] Confirmer l’absence de modifications au cœur ATS et identifier tout contrôle de publication supplémentaire.
+- [x] Publier les pages statiques indépendantes avec l'autorisation du fondateur après la réussite de la CI; la génération Pages et la vérification publique après fusion ont réussi.
+- [x] Garder les améliorations d'inscription ATS et d'espace client soumises à l'acceptation du backend; préserver l'implémentation OTP existante.
+- [x] Confirmer l’absence de modifications au cœur ATS dans la publication de l'entreprise; les contrôles de qualification et d'espace client ATS restent distincts.
 - [ ] Vérifier chaque affirmation publique par rapport au tableau de preuves ci-dessus et à `evidence/latest.json`; conserver ses limites et son attribution.
-- [ ] Confirmer qu’aucun identifiant, aucune donnée client ni action de production non autorisée n’a été ajouté.
-- [ ] Consigner le SHA final, les liens des workflows, les résultats des contrôles, l’approbateur et la décision avant toute publication autorisée séparément.
+- [x] Confirmer qu’aucun identifiant ATS ni donnée client n’a été ajouté et qu’aucune action de production ATS n’a été exécutée.
+- [x] Consigner le commit de publication `c2b498d2232dd33c9ccf728047ffe73ff781d33b`, les exécutions CI 47815649372/47815649732, la vérification publique 47816479880 et l'autorisation du fondateur.
 
 ## Limites de retour arrière
 
