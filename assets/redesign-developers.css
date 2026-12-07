@@ -1,0 +1,22 @@
+.dev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.dev-panel { border: 1px solid #d5e0dc; border-radius: 12px; background: #fff; padding: clamp(16px, 3vw, 30px); }
+.dev-panel label { display: block; font-weight: 650; margin-bottom: .35rem; }
+.dev-panel :is(button, select) { min-height: 44px; font: inherit; background: #fff; color: #102b38; border: 1px solid #829c94; border-radius: 6px; padding: .5rem .75rem; max-width: 100%; }
+.dev-panel button { cursor: pointer; }
+.dev-panel button:hover { background: #e8f4ef; }
+.dev-panel :focus-visible { outline: 2px solid #007b73; outline-offset: 3px; }
+.dev-panel pre { margin-block: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.dev-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.dev-grid > * { min-width: 0; }
+.dev-panel [role="status"] { min-height: 1.5em; }
+.api-layout { display: grid; grid-template-columns: minmax(145px, .75fr) minmax(0, 2.2fr) minmax(200px, 1.35fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
+.api-layout aside { min-width: 0; }
+.api-layout article section { margin-bottom: 2rem; scroll-margin-top: 110px; }
+.api-layout details ul { list-style: none; padding: 0; }
+.api-layout details li { margin: .55rem 0; }
+.api-layout details summary { cursor: pointer; font-weight: 700; }
+.api-layout code { overflow-wrap: anywhere; }
+.dev-faq details { border-bottom: 1px solid #d5e0dc; padding: .8rem 0; }
+.dev-faq summary { cursor: pointer; font-weight: 650; }
+@media (max-width: 920px) { .api-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .api-layout .api-index { grid-column: 1 / -1; } }
+@media (max-width: 660px) { .api-layout, .dev-grid { grid-template-columns: minmax(0, 1fr); } }
