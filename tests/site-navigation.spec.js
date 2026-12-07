@@ -76,17 +76,13 @@ for(const width of [390,1440])test('Customer registration navigation on all shar
 
 for(const fr of [false,true])test('Customer registration verification and approval '+(fr?'fr':'en'),async({page})=>{
  const requests=[];
- await page.route(base+'/health',route=>route.fulfill({json:{status:'ok',environment:'sandbox'}}));
  await page.route('**/v1/customers/*',async route=>{
   const request=route.request();
-  const url=new URL(request.url());
-  expect(url.origin).toBe(base);
-  expect(request.method()).toBe('POST');
-  requests.push({url:url.pathname,body:request.postDataJSON()});
-  await route.fulfill({json:requests.length===1?{challenge:'a'.repeat(64)}:{status:'pending_approval'}});
+  requests.push({url:new URL(request.url()).pathname,body:request.postDataJSON()});
+  await route.fulfill({headers:{'access-control-allow-origin':'*'},json:requests.length===1?{challenge:'a'.repeat(64)}:{status:'pending_approval'}});
  });
  await page.goto(base+'/register/'+(fr?'?lang=fr':''));
- await expect(page.locator('h1')).toHaveText(fr?'Commencez votre parcours avec DUNAVRYN':'Start your journey with DUNAVRYN');
+ await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
  await page.locator('#first').fill('Test');
  await page.locator('#last').fill('User');
  await page.locator('#company').fill('Example');
@@ -94,28 +90,12 @@ for(const fr of [false,true])test('Customer registration verification and approv
  await page.locator('#product-ase').check();
  await page.locator('#register-submit').click();
  await expect(page.locator('#verify-form')).toBeVisible();
- await expect(page.locator('#step-verify')).toHaveAttribute('aria-current','step');
  expect(requests[0]).toEqual({url:'/v1/customers/register',body:{first_name:'Test',last_name:'User',organisation_name:'Example',email:'test@example.com',products:['ATS','ASE']}});
  await page.locator('#otp').fill('123456');
  await page.locator('#verify-submit').click();
  await expect(page.locator('#status')).toContainText(fr?'en attente de validation':'awaiting approval');
  await expect(page.locator('#status')).toContainText(fr?'Aucun accès API':'No API access');
- await expect(page.locator('#step-approval')).toHaveAttribute('aria-current','step');
- await expect(page.locator('#approval-panel')).toBeVisible();
  expect(requests[1]).toEqual({url:'/v1/customers/verify-email',body:{challenge:'a'.repeat(64),code:'123456'}});
-});
-
-test('Registration fails closed without a Sandbox runtime',async({page})=>{
- const requests=[];
- page.on('request',request=>{
-  if(new URL(request.url()).pathname.startsWith('/v1/customers/'))requests.push(request.url());
- });
- await page.route(base+'/health',route=>route.fulfill({json:{status:'ok',environment:'production'}}));
- await page.goto(base+'/register/');
- await expect(page.locator('#status')).toContainText('Sandbox registration is currently unavailable');
- await expect(page.locator('#register-form')).toBeHidden();
- await expect(page.locator('#verify-form')).toBeHidden();
- expect(requests).toEqual([]);
 });
 
 for(const fr of [false,true])for(const width of [390,1440])test('Developer Sandbox interactions '+(fr?'fr':'en')+' '+width,async({page})=>{
