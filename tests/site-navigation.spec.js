@@ -321,3 +321,32 @@ test('Corporate content images use optimized formats, dimensions and lazy loadin
   }
  }
 });
+
+/* Customer and developer authentication routing contract. */
+for(const french of [false,true]){
+  for(const viewportWidth of [390,1440]){
+    test('P0 sign-in routing '+(french?'FR':'EN')+' '+viewportWidth,async({page})=>{
+      await page.setViewportSize({width:viewportWidth,height:900});
+      await page.goto('http://127.0.0.1:8000/'+(french?'index-fr.html':'index.html'));
+
+      const menu=page.locator('header nav [data-signin-menu]');
+      await expect(menu).toHaveCount(1);
+
+      if(viewportWidth<=1050){
+        await page.locator('header nav .mobile-toggle').click();
+      }
+
+      await expect(menu.locator('summary')).toHaveText(french?'Connexion':'Sign in');
+      await menu.locator('summary').click();
+
+      const customer=menu.getByRole('link',{name:french?'Espace client':'Customer console',exact:true});
+      const developer=menu.getByRole('link',{name:french?'Espace développeur':'Developer console',exact:true});
+
+      await expect(customer).toBeVisible();
+      await expect(developer).toBeVisible();
+
+      await expect(customer).toHaveAttribute('href','https://customers.dunavryn.com/');
+      await expect(developer).toHaveAttribute('href','https://developers.dunavryn.com/developer-login?lang='+(french?'fr':'en'));
+    });
+  }
+}

@@ -47,6 +47,34 @@
   if(solutions){for(const a of [...solutions.querySelectorAll('a')]){if(/^\/enterprise-iam(?:-fr)?\.html$/.test(a.pathname))a.remove()}const business=[...solutions.querySelectorAll('a')].find(a=>/^\/business-value(?:-fr)?\.html$/.test(a.pathname));add(solutions,'/enterprise-iam'+suffix+'.html',fr?'IAM & SSO entreprise':'Enterprise IAM & SSO',business||null);const first=solutions.firstChild;for(const [path,label] of [['ats-signal','ATS Signal'],['ats-semantic-engine','ATS Semantic Engine'],['ats-intelligence','ATS Intelligence']])add(solutions,'/'+path+suffix+'.html',label,first)}
 })();
 (()=>{const fr=document.documentElement.lang==='fr';const resource=[...document.querySelectorAll('header nav .links > details')].find(d=>/^(Resources|Ressources)$/.test(d.querySelector('summary')?.textContent.trim()));if(!resource)return;const panel=resource.querySelector('div');if(!panel)return;panel.replaceChildren();const add=(parent,href,label)=>{const a=document.createElement('a');a.href=href;a.textContent=label;parent.append(a)};add(panel,fr?'/developers-fr.html':'/developers.html',fr?'Portail développeurs':'Developer portal');add(panel,fr?'/docs/index-fr.html':'/docs/swagger.html',fr?'Documentation API':'API reference');add(panel,fr?'/docs/access-fr.html':'/docs/access.html',fr?'Accès API':'API access');add(panel,fr?'/register/?lang=fr':'/register/',fr?'Inscription client':'Customer registration');const hr=document.createElement('hr');hr.style.cssText='border:0;border-top:1px solid #ccc;margin:8px 0';panel.append(hr);add(panel,fr?'/observatory-fr.html':'/observatory.html',fr?'Observatoire de sécurité':'Security Observatory');add(panel,fr?'/research-fr.html':'/research.html',fr?'Recherche':'Research');const labs=document.createElement('details');labs.className='resource-labs';const summary=document.createElement('summary');summary.textContent=fr?'Laboratoires':'Experimental labs';summary.style.cssText='padding:12px 0;cursor:pointer';const group=document.createElement('section');group.style.cssText='padding-left:12px;border-left:1px solid #ccc';for(const [href,label] of [['/telecom-lab/','Orange CAMARA Playground'],['/stripe-mcp/','Stripe MCP'],['/murphy-rentals/','Murphy Rentals MCP'],['/adversarial-lab/',fr?'Laboratoire MCP adversarial':'Adversarial MCP Security Lab']])add(group,href,label);labs.append(summary,group);panel.append(labs)})();
+
+/* Separate customer and developer authentication journeys. */
+(()=>{
+  const links=document.querySelector('header nav .links');
+  if(!links || links.querySelector('[data-signin-menu]'))return;
+
+  const fr=document.documentElement.lang==='fr';
+  const menu=document.createElement('details');
+  menu.setAttribute('data-signin-menu','true');
+
+  const summary=document.createElement('summary');
+  summary.textContent=fr?'Connexion':'Sign in';
+
+  const panel=document.createElement('div');
+
+  const customer=document.createElement('a');
+  customer.href='https://customers.dunavryn.com/';
+  customer.textContent=fr?'Espace client':'Customer console';
+
+  const developer=document.createElement('a');
+  developer.href='https://developers.dunavryn.com/developer-login?lang='+(fr?'fr':'en');
+  developer.textContent=fr?'Espace développeur':'Developer console';
+
+  panel.append(customer,developer);
+  menu.append(summary,panel);
+  links.append(menu);
+})();
+
 (()=>{const nav=document.querySelector('header nav'),links=nav?.querySelector('.links');if(!links)return;const fr=document.documentElement.lang==='fr',mq=matchMedia('(max-width:1050px)'),b=document.createElement('button');b.type='button';b.className='mobile-toggle';b.textContent='☰ '+(fr?'Menu':'Menu');links.id='primary-navigation';b.setAttribute('aria-controls',links.id);nav.append(b);function reset(){links.hidden=mq.matches;b.setAttribute('aria-expanded',String(!links.hidden));links.querySelectorAll('details').forEach(d=>d.open=false)}b.addEventListener('click',()=>{links.hidden=!links.hidden;b.setAttribute('aria-expanded',String(!links.hidden));b.textContent=(links.hidden?'☰ ':'× ')+'Menu'});links.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)links.querySelectorAll('details').forEach(x=>{if(x!==d&&!x.contains(d)&&!d.contains(x))x.open=false})}));mq.addEventListener('change',reset);reset()})();
 (()=>{const utility=document.querySelector('.utility .wrap'),foot=document.querySelector('footer .foot');const fr=document.documentElement.lang==='fr';function link(label){const a=document.createElement('a');a.href='mailto:vincent@dunavryn.com';a.textContent=label;return a}if(foot){const d=document.createElement('div');const h=document.createElement('h4');h.textContent='Contact';const a=link('vincent@dunavryn.com');a.style.cssText='white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:clamp(12px,3.5vw,14px)';d.style.gridColumn='1 / -1';const p=document.createElement('p');p.textContent=fr?'Partenariats, intégrations et demandes commerciales.':'Partnerships, integrations and business enquiries.';d.append(h,a,p);foot.append(d)}})();
 
