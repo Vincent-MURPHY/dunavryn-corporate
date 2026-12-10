@@ -1,7 +1,7 @@
 """Execute the website matrix against local Production and Sandbox serving modes."""
 import os
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -14,6 +14,20 @@ from sandbox import serve
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWPORTS = {"mobile": 390, "tablet": 768, "desktop": 1440}
+SANDBOX_CONFIG = serve.RuntimeConfig.from_environment({
+    "DUNAVRYN_ENVIRONMENT": "sandbox",
+    "DUNAVRYN_SITE_ORIGIN": "https://sandbox.example.invalid",
+    "DUNAVRYN_REGISTRATION_ORIGIN": "https://registration.sandbox.example.invalid",
+    "DUNAVRYN_DEVELOPER_ORIGIN": "https://developers.sandbox.example.invalid",
+    "DUNAVRYN_API_ORIGIN": "https://api.sandbox.example.invalid",
+})
+PUBLIC_CONFIG = serve.RuntimeConfig.from_environment({
+    "DUNAVRYN_ENVIRONMENT": "public-production",
+    "DUNAVRYN_SITE_ORIGIN": "https://dunavryn.com",
+    "DUNAVRYN_REGISTRATION_ORIGIN": "https://registration.example.invalid",
+    "DUNAVRYN_DEVELOPER_ORIGIN": "https://developers.dunavryn.com",
+    "DUNAVRYN_API_ORIGIN": "https://developer-api.dunavryn.com",
+})
 APPROVED = tuple(page for page in CorporateWebsiteMatrix.APPROVED_PAGES
                  if page.status == PageStatus.APPROVED)
 SWAGGER_PATH = "/npm/swagger-ui-dist@5.17.14/"
@@ -22,8 +36,11 @@ SWAGGER_PATH = "/npm/swagger-ui-dist@5.17.14/"
 @pytest.fixture(scope="module")
 def websites():
     servers = [
-        ThreadingHTTPServer(("127.0.0.1", 0), partial(handler, directory=ROOT))
-        for handler in (SimpleHTTPRequestHandler, serve.SandboxHandler)
+        ThreadingHTTPServer(
+            ("127.0.0.1", 0),
+            partial(serve.SandboxHandler, directory=ROOT, runtime_config=config),
+        )
+        for config in (PUBLIC_CONFIG, SANDBOX_CONFIG)
     ]
     threads = [Thread(target=server.serve_forever, daemon=True) for server in servers]
     for thread in threads:
@@ -131,7 +148,7 @@ def test_approved_pages(site_page, websites, browser):
 def test_registration_uses_only_intended_origin(locale, environment, websites, browser):
     production, sandbox = websites
     origin = sandbox if environment == "sandbox" else production
-    expected = sandbox if environment == "sandbox" else "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app"
+    expected = sandbox if environment == "sandbox" else PUBLIC_CONFIG.registration_origin
     context = browser.new_context(service_workers="block")
     attempted, locales = [], []
 
@@ -163,7 +180,13 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
     context.route("**/*", lambda route: restrict_network(route, websites, attempted))
     try:
         page = context.new_page()
-        for origin, expected_host in zip(websites, ("developers.dunavryn.com", urlsplit(serve.DEV_DEVELOPER_ORIGIN).hostname)):
+        for origin, expected_host in zip(
+            websites,
+            (
+                urlsplit(PUBLIC_CONFIG.developer_origin).hostname,
+                urlsplit(SANDBOX_CONFIG.developer_origin).hostname,
+            ),
+        ):
             for path in ("/developers.html", "/developers-fr.html", "/docs/access.html", "/docs/access-fr.html"):
                 page.goto(origin + path)
                 for action in ("developer-login", "developer-register"):

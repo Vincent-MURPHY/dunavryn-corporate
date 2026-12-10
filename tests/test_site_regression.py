@@ -1,4 +1,5 @@
 import unittest
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -8,14 +9,6 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://dunavryn.com"
 SITEMAP_NAMESPACE = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-SEO_REQUIRED = (
-    "index.html",
-    "index-fr.html",
-    "signal.html",
-    "signal-fr.html",
-)
-
-
 class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -176,19 +169,13 @@ class SiteRegressionTests(unittest.TestCase):
                     self.assertEqual(actual, normalize_route(urljoin(SITE + route_for_file(source), target)))
 
     def test_metadata_canonical_and_hreflang_are_consistent(self):
-        for relative in SEO_REQUIRED:
-            path = ROOT / relative
-            document = self.documents[path]
-            with self.subTest(page=relative):
-                self.assertTrue("".join(document.title).strip())
-                self.assertTrue(document.description.strip(), "missing meta description")
-                self.assertEqual(len(document.canonicals), 1)
-                alternate_languages = {language for language, _ in document.alternates}
-                self.assertTrue({"en", "fr"}.issubset(alternate_languages))
-
         for path, document in self.documents.items():
             with self.subTest(page=path.relative_to(ROOT)):
                 route = route_for_file(path)
+                self.assertTrue("".join(document.title).strip())
+                if "noindex" not in document.robots.lower():
+                    self.assertTrue(document.description.strip(), "missing meta description")
+                    self.assertEqual(len(document.canonicals), 1)
                 if document.canonicals:
                     self.assertEqual(len(document.canonicals), 1)
                     canonical = urlsplit(document.canonicals[0])
@@ -206,6 +193,12 @@ class SiteRegressionTests(unittest.TestCase):
                         self.assertTrue(target.is_file(), f"missing hreflang target: {href}")
                         expected_language = "en" if language == "x-default" else language
                         self.assertEqual(self.documents[target].lang, expected_language)
+
+                english = path.with_name(path.stem.removesuffix("-fr") + path.suffix)
+                french = path.with_name(path.stem.removesuffix("-fr") + "-fr" + path.suffix)
+                if english in self.documents and french in self.documents:
+                    alternate_languages = {language for language, _ in document.alternates}
+                    self.assertTrue({"en", "fr", "x-default"}.issubset(alternate_languages))
 
     def test_sitemap_covers_every_indexable_page_and_robots_declares_it(self):
         sitemap = ElementTree.parse(ROOT / "sitemap.xml").getroot()
@@ -261,6 +254,28 @@ class SiteRegressionTests(unittest.TestCase):
                     r"founding[\s_-]*(?:five|5)|one focused pilot|cinq partenaires de conception"
                     r"|design partner programme|programme de partenariat",
                 )
+
+    def test_environment_destinations_are_not_embedded_in_public_sources(self):
+        sources = [
+            path
+            for path in ROOT.rglob("*")
+            if path.is_file()
+            and path.suffix in {".html", ".js", ".py", ".md", ".json", ".xml", ".txt", ".yml", ".yaml", ".sh"}
+            and ".git" not in path.parts
+            and "tests" not in path.parts
+        ]
+        forbidden_destination = re.compile(
+            r"https://(?:ats-(?:customer-registration|developer-onboarding)-[a-z0-9-]+"
+            r"\.(?:europe-west1\.)?run\.app|[a-z0-9-]*sandbox[a-z0-9.-]*\.a\.run\.app)",
+            re.IGNORECASE,
+        )
+        for path in sources:
+            with self.subTest(path=path.relative_to(ROOT)):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, forbidden_destination)
+                self.assertNotIn("DEV_PROJECT_NUMBER", text)
+                self.assertNotIn("DEV_REGISTRATION_HOST", text)
+                self.assertNotIn("DEV_DEVELOPER_ORIGIN", text)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const API = "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app";
+  const API = window.__DUNAVRYN_RUNTIME__?.registrationOrigin || "";
   const fr = new URLSearchParams(location.search).get("lang") === "fr";
   if (fr) {
     document.documentElement.lang = "fr";
