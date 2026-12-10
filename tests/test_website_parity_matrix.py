@@ -1,7 +1,7 @@
 """Execute the website matrix against local Production and Sandbox serving modes."""
 import os
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
@@ -10,6 +10,7 @@ import pytest
 
 from qualification.website_parity_matrix import CorporateWebsiteMatrix, PageStatus
 from sandbox import serve
+from test_sandbox_gateway import config
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +23,8 @@ SWAGGER_PATH = "/npm/swagger-ui-dist@5.17.14/"
 @pytest.fixture(scope="module")
 def websites():
     servers = [
-        ThreadingHTTPServer(("127.0.0.1", 0), partial(handler, directory=ROOT))
-        for handler in (SimpleHTTPRequestHandler, serve.SandboxHandler)
+        ThreadingHTTPServer(("127.0.0.1", 0), partial(serve.SiteHandler, directory=ROOT, config=config(mode)))
+        for mode in ("production", "dev")
     ]
     threads = [Thread(target=server.serve_forever, daemon=True) for server in servers]
     for thread in threads:
@@ -131,7 +132,7 @@ def test_approved_pages(site_page, websites, browser):
 def test_registration_uses_only_intended_origin(locale, environment, websites, browser):
     production, sandbox = websites
     origin = sandbox if environment == "sandbox" else production
-    expected = sandbox if environment == "sandbox" else "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app"
+    expected = origin
     context = browser.new_context(service_workers="block")
     attempted, locales = [], []
 
@@ -163,7 +164,7 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
     context.route("**/*", lambda route: restrict_network(route, websites, attempted))
     try:
         page = context.new_page()
-        for origin, expected_host in zip(websites, ("developers.dunavryn.com", urlsplit(serve.DEV_DEVELOPER_ORIGIN).hostname)):
+        for origin, expected_host in zip(websites, ("developers.dunavryn.com", urlsplit(config("dev").developers).hostname)):
             for path in ("/developers.html", "/developers-fr.html", "/docs/access.html", "/docs/access-fr.html"):
                 page.goto(origin + path)
                 for action in ("developer-login", "developer-register"):
@@ -180,5 +181,48 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
             page.locator("#swagger-ui .opblock").first.wait_for()
             assert not page.get_by_role("button", name="Try it out").count()
         assert attempted == []
+    finally:
+        context.close()
+
+
+def test_github_pages_registration_fallback_uses_only_the_current_public_endpoint(websites, browser):
+    public_host = "https://dunavryn.com"
+    registration_endpoint = "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app"
+    root = Path(__file__).resolve().parents[1]
+    context = browser.new_context(service_workers="block")
+    attempted = []
+
+    def fixture_route(route):
+        address = urlsplit(route.request.url)
+        origin = f"{address.scheme}://{address.netloc}"
+        if route.request.method == "POST":
+            attempted.append((origin, address.path))
+            if origin == registration_endpoint and address.path == "/v1/customers/register":
+                route.fulfill(headers={"access-control-allow-origin": public_host},
+                              json={"challenge": "a" * 64})
+                return
+        if origin == registration_endpoint and route.request.method == "OPTIONS":
+            route.fulfill(status=204, headers={"access-control-allow-origin": public_host,
+                          "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type"})
+            return
+        if origin == public_host:
+            asset = root / address.path.lstrip("/")
+            if asset.is_dir():
+                asset /= "index.html"
+            if asset.is_file():
+                route.fulfill(path=asset)
+                return
+        route.abort()
+
+    context.route("**/*", fixture_route)
+    try:
+        page = context.new_page()
+        page.goto(public_host + "/register/")
+        for name, value in (("first", "Synthetic"), ("last", "Customer"), ("company", "Example"),
+                            ("email", "test@example.invalid")):
+            page.locator("#" + name).fill(value)
+        page.locator("#register-submit").click()
+        page.locator("#verify-form").wait_for(state="visible")
+        assert attempted == [(registration_endpoint, "/v1/customers/register")]
     finally:
         context.close()

@@ -1,7 +1,12 @@
 "use strict";
 (() => {
-  const API = "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app";
   const fr = new URLSearchParams(location.search).get("lang") === "fr";
+  const config = window.__DUNAVRYN_RUNTIME__;
+  const legacyProductionHost = "ats-customer-registration-l45uyg7y7a-ew.a.run.app";
+  const staticProduction = config?.environment === "public-production-pages"
+    && ["https://dunavryn.com", "https://www.dunavryn.com"].includes(location.origin)
+    && config.registrationOrigin === "https://" + legacyProductionHost;
+  const registrationOrigin = staticProduction ? config.registrationOrigin : "";
   if (fr) {
     document.documentElement.lang = "fr";
     document.title = "Inscription | DUNAVRYN";
@@ -19,10 +24,10 @@
     status.className = "status " + (error ? "error" : "success");
   };
   const submit = async (path, body) => {
-    const response = await fetch(API + path, {
+    const response = await fetch(registrationOrigin + path, {
       method: "POST",
-      mode: "cors",
-      credentials: "omit",
+      mode: staticProduction ? "cors" : "same-origin",
+      credentials: staticProduction ? "omit" : "same-origin",
       cache: "no-store",
       redirect: "error",
       headers: { "Content-Type": "application/json" },
