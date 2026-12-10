@@ -12,6 +12,7 @@ permissions:
   contents: read
 jobs:
   package:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Build the reconciled R2 corporate candidate')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -92,3 +93,20 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 1
+
+  gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SITE_SHA: bfd61533bc0f68cea4571243e410650059552f57
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SITE_SHA }}
+          persist-credentials: false
+      - name: Verify the exact reconciled corporate gateway and site
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SITE_SHA"
+          python3 -m unittest discover -s tests -p test_sandbox_gateway.py -v
+          python3 -m unittest discover -s tests -p test_site_regression.py -v
