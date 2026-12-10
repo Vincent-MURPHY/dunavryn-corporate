@@ -1,4 +1,4 @@
 window.__DUNAVRYN_RUNTIME__ = Object.freeze({
-  environment: "static",
-  registrationOrigin: ""
+  environment: "public-production",
+  registrationOrigin: "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app"
 });

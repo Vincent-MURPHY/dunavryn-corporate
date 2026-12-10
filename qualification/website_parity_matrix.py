@@ -1,7 +1,8 @@
 """
-Corporate Website Sandbox/Production Parity Verification
+Corporate Website Sandbox/Private Production/Public Production Parity Verification
 
-Verifies complete bilingual website functionality across Sandbox and Production:
+Verifies complete bilingual website functionality across Sandbox, Private
+Production and Public Production:
 - All approved pages (English and French)
 - Responsive layouts (desktop and mobile)
 - Navigation consistency
@@ -71,6 +72,7 @@ class ParityCheckResult:
     status: str  # 'pass', 'fail', 'skip'
     details: Optional[str] = None
     sandbox_value: Optional[str] = None
+    private_production_value: Optional[str] = None
     production_value: Optional[str] = None
 
 
@@ -139,7 +141,7 @@ class CorporateWebsiteMatrix:
     def print_verification_plan(self):
         """Print website verification plan."""
         print("=" * 120)
-        print("CORPORATE WEBSITE SANDBOX/PRODUCTION PARITY VERIFICATION PLAN")
+        print("CORPORATE WEBSITE THREE-ENVIRONMENT PARITY VERIFICATION PLAN")
         print("=" * 120)
 
         print(f"\nTotal Approved Pages: {len(self.pages)}")
@@ -209,7 +211,8 @@ STRUCTURAL VERIFICATION
 ├── [ ] English index page (/) loads without errors
 ├── [ ] French index page (/index-fr.html) loads without errors
 ├── [ ] All 20+ approved pages accessible in Sandbox
-├── [ ] All 20+ approved pages accessible in Production
+├── [ ] All 20+ approved pages accessible in Private Production
+├── [ ] All 20+ approved pages accessible in Public Production
 ├── [ ] Page titles correct for each language
 ├── [ ] Navigation menu consistent English/French
 └── [ ] No missing or broken internal links
@@ -217,6 +220,7 @@ STRUCTURAL VERIFICATION
 FUNCTIONALITY VERIFICATION
 ├── [ ] Customer registration link on homepage
 │   ├── [ ] Sandbox: Directs to Sandbox registration
+│   ├── [ ] Private Production: Directs to the private registration service
 │   ├── [ ] Production: Directs to Production registration
 │   └── [ ] Never cross-environment during signup
 ├── [ ] Developer sign-in link on /developers.html

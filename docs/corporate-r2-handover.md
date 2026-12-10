@@ -24,6 +24,12 @@ unset so the browser uses the same-origin gateway. Private and Public
 Production default to the configured registration origin. If set, it must
 match `DUNAVRYN_REGISTRATION_ORIGIN`.
 
+The checked-in `assets/runtime-config.js` fallback is for the public
+GitHub Pages host (`CNAME` is `dunavryn.com` and `.nojekyll` is present).
+It contains only the approved public registration service origin. The
+Cloud Run handler replaces it at request time for Sandbox, Private
+Production, and other configured Public Production instances.
+
 The process validates every origin before serving requests. Origins must be
 HTTPS origins without paths, queries or fragments. Public Production also
 requires the canonical Production site, developer and API origins. Sandbox
@@ -43,6 +49,12 @@ cannot use those Production developer/API origins.
   remains enabled. Canonical and hreflang metadata always points to the
   Production `dunavryn.com` URLs; runtime rewrites never alter SEO metadata.
 
+GitHub Pages serves the static fallback directly, so public registration
+requests use the approved public registration service rather than a Pages
+`/v1` route. The runtime server remains the deployment mechanism for
+environment-isolated modes; do not use the static fallback for Sandbox or
+Private Production.
+
 ## Handover checks
 
 Run these checks from the repository root before an integration promotion:
@@ -51,6 +63,10 @@ Run these checks from the repository root before an integration promotion:
 python3 -m unittest tests.test_site_regression tests.test_sandbox_gateway -v
 python3 -m unittest tests.test_indexnow -v
 ```
+
+With the approved browser dependencies, run the three-mode browser matrix
+with `ATS_BROWSER_CHROMIUM` set to the supplied Chromium executable and
+`ATS_BROWSER_SITE_DIR` set to the pinned local Swagger assets directory.
 
 The browser workflow additionally runs the desktop/mobile Playwright
 regression. It verifies bilingual navigation, customer registration,

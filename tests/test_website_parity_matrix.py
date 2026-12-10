@@ -1,4 +1,4 @@
-"""Execute the website matrix against local Production and Sandbox serving modes."""
+"""Execute the website matrix against all corporate serving modes."""
 import os
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -21,6 +21,13 @@ SANDBOX_CONFIG = serve.RuntimeConfig.from_environment({
     "DUNAVRYN_DEVELOPER_ORIGIN": "https://developers.sandbox.example.invalid",
     "DUNAVRYN_API_ORIGIN": "https://api.sandbox.example.invalid",
 })
+PRIVATE_CONFIG = serve.RuntimeConfig.from_environment({
+    "DUNAVRYN_ENVIRONMENT": "private-production",
+    "DUNAVRYN_SITE_ORIGIN": "https://private.example.invalid",
+    "DUNAVRYN_REGISTRATION_ORIGIN": "https://registration.private.example.invalid",
+    "DUNAVRYN_DEVELOPER_ORIGIN": "https://developers.private.example.invalid",
+    "DUNAVRYN_API_ORIGIN": "https://api.private.example.invalid",
+})
 PUBLIC_CONFIG = serve.RuntimeConfig.from_environment({
     "DUNAVRYN_ENVIRONMENT": "public-production",
     "DUNAVRYN_SITE_ORIGIN": "https://dunavryn.com",
@@ -40,7 +47,7 @@ def websites():
             ("127.0.0.1", 0),
             partial(serve.SandboxHandler, directory=ROOT, runtime_config=config),
         )
-        for config in (PUBLIC_CONFIG, SANDBOX_CONFIG)
+        for config in (PUBLIC_CONFIG, PRIVATE_CONFIG, SANDBOX_CONFIG)
     ]
     threads = [Thread(target=server.serve_forever, daemon=True) for server in servers]
     for thread in threads:
@@ -100,9 +107,15 @@ def page_paths(site_page):
     return ((path, None),)
 
 
+def normalize_runtime_text(text):
+    for config in (PRIVATE_CONFIG, SANDBOX_CONFIG):
+        text = text.replace(config.api_origin, PUBLIC_CONFIG.api_origin)
+    return text
+
+
 @pytest.mark.parametrize("site_page", APPROVED, ids=[page.path for page in APPROVED])
 def test_approved_pages(site_page, websites, browser):
-    production, sandbox = websites
+    production, private, sandbox = websites
     context = browser.new_context(service_workers="block")
     attempted = []
     context.route("**/*", lambda route: restrict_network(route, websites, attempted))
@@ -114,7 +127,7 @@ def test_approved_pages(site_page, websites, browser):
             for origin in websites:
                 response = page.goto(origin + path, wait_until="load", timeout=10000)
                 assert response.status == 200 and page.url == origin + path
-                if origin == sandbox:
+                if origin in (private, sandbox):
                     assert response.headers["x-robots-tag"] == "noindex, nofollow"
                 if lang is None:
                     rendered.append(response.body())
@@ -124,7 +137,10 @@ def test_approved_pages(site_page, websites, browser):
                 assert page.locator('meta[name="description"]').get_attribute("content")
                 canonical = page.locator('link[rel="canonical"]').get_attribute("href")
                 assert urlsplit(canonical).hostname == "dunavryn.com"
-                rendered.append((page.title(), page.locator("main, article").first.inner_text()))
+                rendered.append((
+                    page.title(),
+                    normalize_runtime_text(page.locator("main, article").first.inner_text()),
+                ))
                 assert page.locator("header a.brand").count() == 1
                 if page.locator("header img").count():
                     assert page.locator("header img").first.evaluate("(image) => image.complete && image.naturalWidth > 0")
@@ -137,18 +153,22 @@ def test_approved_pages(site_page, websites, browser):
                 if language_switch.count():
                     destination = urlsplit(language_switch.get_attribute("href"))
                     assert not destination.netloc or destination.netloc == urlsplit(origin).netloc
-            assert rendered[0] == rendered[1]
+            assert rendered[0] == rendered[1] == rendered[2]
         assert attempted == []
     finally:
         context.close()
 
 
 @pytest.mark.parametrize("locale", ["en", "fr"])
-@pytest.mark.parametrize("environment", ["production", "sandbox"])
+@pytest.mark.parametrize("environment", ["production", "private-production", "sandbox"])
 def test_registration_uses_only_intended_origin(locale, environment, websites, browser):
-    production, sandbox = websites
-    origin = sandbox if environment == "sandbox" else production
-    expected = sandbox if environment == "sandbox" else PUBLIC_CONFIG.registration_origin
+    production, private, sandbox = websites
+    origins = {
+        "production": (production, PUBLIC_CONFIG.registration_origin),
+        "private-production": (private, PRIVATE_CONFIG.registration_origin),
+        "sandbox": (sandbox, sandbox),
+    }
+    origin, expected = origins[environment]
     context = browser.new_context(service_workers="block")
     attempted, locales = [], []
 
@@ -180,11 +200,17 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
     context.route("**/*", lambda route: restrict_network(route, websites, attempted))
     try:
         page = context.new_page()
-        for origin, expected_host in zip(
+        for origin, expected_host, expected_api in zip(
             websites,
             (
                 urlsplit(PUBLIC_CONFIG.developer_origin).hostname,
+                urlsplit(PRIVATE_CONFIG.developer_origin).hostname,
                 urlsplit(SANDBOX_CONFIG.developer_origin).hostname,
+            ),
+            (
+                PUBLIC_CONFIG.api_origin,
+                PRIVATE_CONFIG.api_origin,
+                SANDBOX_CONFIG.api_origin,
             ),
         ):
             for path in ("/developers.html", "/developers-fr.html", "/docs/access.html", "/docs/access-fr.html"):
@@ -194,6 +220,7 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
                     assert links.count()
                     assert all(urlsplit(href).hostname == expected_host for href in links.evaluate_all("a => a.map(x => x.href)"))
             page.goto(origin + "/developers.html")
+            assert expected_api in page.locator("main").inner_text()
             playground = page.locator("[data-playground]")
             playground.locator("button").click()
             assert "no_observed_indicators" in playground.locator("[data-example-response]").inner_text()
