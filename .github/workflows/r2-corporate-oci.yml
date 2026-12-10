@@ -2,7 +2,12 @@ name: R2 corporate OCI qualification
 on:
   push:
     branches: [r2-qualification-corporate-oci]
-    paths: [.github/workflows/r2-corporate-oci.yml]
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact reviewed corporate source SHA
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -10,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      SITE_SHA: 6b7707a460279a19aaf886c7b360efbb2bdea620
+      SITE_SHA: bfd61533bc0f68cea4571243e410650059552f57
       IMAGE: r2-corporate-site:qualified
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -21,6 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$SITE_SHA" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$SITE_SHA"
           test -z "$(git status --porcelain --untracked-files=all)"
           mkdir -p "$RUNNER_TEMP/r2-corporate"
@@ -36,13 +42,42 @@ jobs:
           set -euo pipefail
           test "$(docker image inspect --format '{{.Config.User}}' "$IMAGE")" = 65532:65532
           test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$SITE_SHA"
-          docker run -d --name r2-site --read-only --cap-drop=ALL --security-opt=no-new-privileges \
-            -p 127.0.0.1:8080:8080 "$IMAGE"
-          trap 'docker logs --tail 20 r2-site; docker rm -f r2-site >/dev/null' EXIT
-          curl --retry 10 --retry-all-errors --retry-delay 1 --retry-max-time 30 --max-time 2 -fsS \
-            http://127.0.0.1:8080/health | jq -e '.status == "ok" and .environment == "sandbox"'
-          test "$(docker exec r2-site id -u)" = 65532
-          curl --max-time 3 -fsSI http://127.0.0.1:8080/register/ | tr -d '\r' | grep -Fx 'X-Robots-Tag: noindex, nofollow'
+          trap 'docker rm -f r2-site >/dev/null 2>&1 || true' EXIT
+          for mode in dev private-production production; do
+            suffix=567919253115.europe-west1.run.app
+            site=https://dunavryn.com
+            developers=https://developers.dunavryn.com
+            customers=https://customers.dunavryn.com
+            api=https://developer-api.dunavryn.com
+            registration="https://ats-customer-registration-$suffix"
+            if [[ "$mode" == dev ]]; then
+              suffix=308629595069.europe-west1.run.app
+              site="https://dunavryn-corporate-sandbox-$suffix"
+              developers="https://ats-developer-onboarding-$suffix"
+              customers="https://ats-customer-portal-$suffix"
+              api="https://ats-developer-api-$suffix"
+              registration="https://ats-customer-registration-$suffix"
+            elif [[ "$mode" == private-production ]]; then
+              registration="https://ats-customer-registration-ppat-$suffix"
+            fi
+            docker run -d --name r2-site --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+              -e DUNAVRYN_SITE_ENVIRONMENT="$mode" -e DUNAVRYN_SITE_ORIGIN="$site" \
+              -e DUNAVRYN_REGISTRATION_UPSTREAM="$registration" -e DUNAVRYN_DEVELOPER_ORIGIN="$developers" \
+              -e DUNAVRYN_CUSTOMER_ORIGIN="$customers" -e DUNAVRYN_DEVELOPER_API_ORIGIN="$api" \
+              -p 127.0.0.1:8080:8080 "$IMAGE"
+            curl --retry 10 --retry-all-errors --retry-delay 1 --retry-max-time 30 --max-time 2 -fsS \
+              http://127.0.0.1:8080/health | jq -e --arg mode "$mode" '.status == "ok" and .environment == $mode'
+            test "$(docker exec r2-site id -u)" = 65532
+            curl --max-time 3 -fsS http://127.0.0.1:8080/developers-fr.html > "$RUNNER_TEMP/r2-preview.html"
+            grep -F "$developers/developer-login?lang=fr" "$RUNNER_TEMP/r2-preview.html"
+            curl --max-time 3 -fsSI http://127.0.0.1:8080/register/ | tr -d '\r' > "$RUNNER_TEMP/r2-headers"
+            if [[ "$mode" == production ]]; then
+              ! grep -Fi 'X-Robots-Tag' "$RUNNER_TEMP/r2-headers"
+            else
+              grep -Fx 'X-Robots-Tag: noindex, nofollow' "$RUNNER_TEMP/r2-headers"
+            fi
+            docker rm -f r2-site >/dev/null
+          done
           config_id="$(docker image inspect --format '{{.Id}}' "$IMAGE")"
           archive_sha="$(sha256sum "$RUNNER_TEMP/r2-corporate/site.oci.tar" | cut -d' ' -f1)"
           jq -n --arg candidate_sha "$SITE_SHA" --arg config_digest "$config_id" --arg archive_sha256 "$archive_sha" \
