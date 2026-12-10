@@ -38,8 +38,8 @@ jobs:
           test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$SITE_SHA"
           docker run -d --name r2-site --read-only --cap-drop=ALL --security-opt=no-new-privileges \
             -p 127.0.0.1:8080:8080 "$IMAGE"
-          trap 'docker rm -f r2-site >/dev/null' EXIT
-          curl --retry 10 --retry-connrefused --retry-max-time 30 --max-time 2 -fsS \
+          trap 'docker logs --tail 20 r2-site; docker rm -f r2-site >/dev/null' EXIT
+          curl --retry 10 --retry-all-errors --retry-delay 1 --retry-max-time 30 --max-time 2 -fsS \
             http://127.0.0.1:8080/health | jq -e '.status == "ok" and .environment == "sandbox"'
           test "$(docker exec r2-site id -u)" = 65532
           curl --max-time 3 -fsSI http://127.0.0.1:8080/register/ | tr -d '\r' | grep -Fx 'X-Robots-Tag: noindex, nofollow'
