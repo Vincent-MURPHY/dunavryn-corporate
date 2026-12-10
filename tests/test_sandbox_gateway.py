@@ -22,8 +22,8 @@ class SandboxGatewayTests(unittest.TestCase):
         self.addCleanup(self.server.shutdown)
         self.addCleanup(self.browser.close)
 
-    def request(self, method, path, *, origin=None, body=None, content_type="application/json"):
-        host = "corporate-sandbox.europe-west1.run.app"
+    def request(self, method, path, *, origin=None, body=None, content_type="application/json",
+                host="dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app"):
         headers = {"Host": host, "Content-Type": content_type}
         if origin is not None:
             headers["Origin"] = f"https://{host}" if origin == "same" else origin
@@ -42,6 +42,8 @@ class SandboxGatewayTests(unittest.TestCase):
     @patch.object(serve.http.client, "HTTPSConnection")
     def test_rejects_foreign_origins_and_other_post_routes(self, upstream):
         self.assertEqual(self.request("POST", "/v1/customers/register", origin="https://example.net", body="{}")[0], 403)
+        self.assertEqual(self.request("POST", "/v1/customers/register", origin="same", body="{}",
+                                      host="another-service.europe-west1.run.app")[0], 403)
         self.assertEqual(self.request("POST", "/v1/keys", origin="same", body="{}")[0], 404)
         self.assertEqual(self.request("POST", "/v1/customers/register", origin="same", body="[]")[0], 400)
         self.assertEqual(self.request("POST", "/v1/customers/register", origin="same", body="{}", content_type="text/plain")[0], 415)
@@ -61,6 +63,8 @@ class SandboxGatewayTests(unittest.TestCase):
         self.assertEqual(json.loads(body), {"challenge": "synthetic"})
         upstream.assert_called_once_with(serve.DEV_REGISTRATION_HOST, timeout=15)
         self.assertEqual(connection.request.call_args.args[:2], ("POST", "/v1/customers/register"))
+        self.assertEqual(connection.request.call_args.args[3]["Origin"],
+                         "https://dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app")
 
         response.status = 302
         self.assertEqual(self.request("POST", "/v1/customers/verify-email", origin="same", body="{}")[0], 502)

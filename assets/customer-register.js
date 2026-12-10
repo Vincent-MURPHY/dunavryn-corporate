@@ -54,7 +54,8 @@
         last_name: document.getElementById("last").value.trim(),
         organisation_name: document.getElementById("company").value.trim(),
         email: document.getElementById("email").value.trim(),
-        products
+        products,
+        locale: fr ? "fr" : "en"
       });
       if (!/^[a-f0-9]{64}$/.test(result.challenge || "")) throw Error(fr ? "Réponse du serveur invalide." : "Unexpected server response.");
       challenge = result.challenge;

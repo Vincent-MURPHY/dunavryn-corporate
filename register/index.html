@@ -35,7 +35,7 @@
 <h1 data-en="Register your organisation" data-fr="Enregistrer votre organisation">Register your organisation</h1>
 <p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
 <div class="reg-card">
-<form id="register-form">
+<form id="register-form" method="post">
 <div class="name-fields"><div><label for="first" data-en="First name" data-fr="Prénom">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" minlength="1" maxlength="80" required></div>
 <div><label for="last" data-en="Last name" data-fr="Nom">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" minlength="1" maxlength="80" required></div></div>
 <label for="company" data-en="Organisation" data-fr="Organisation">Organisation</label>
@@ -50,7 +50,7 @@
 <button id="register-submit" type="submit" data-en="Send verification code" data-fr="Envoyer le code de vérification">Send verification code</button>
 <p class="small" data-en="A six-digit code will be emailed to you. Registration does not grant API keys or a subscription." data-fr="Un code à six chiffres vous sera envoyé. L’inscription ne délivre ni clé API ni abonnement.">A six-digit code will be emailed to you. Registration does not grant API keys or a subscription.</p>
 </form>
-<form id="verify-form" hidden>
+<form id="verify-form" method="post" hidden>
 <label for="otp" data-en="Six-digit email code" data-fr="Code e-mail à six chiffres">Six-digit email code</label>
 <input id="otp" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
 <button id="verify-submit" type="submit" data-en="Verify email" data-fr="Vérifier l’e-mail">Verify email</button>

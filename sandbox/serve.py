@@ -1,6 +1,7 @@
 """Cloud Run static site and same-origin DEV registration gateway."""
 
 import http.client
+import io
 import json
 import os
 import re
@@ -14,9 +15,14 @@ DEV_PROJECT_NUMBER = "308629595069"
 DEV_REGISTRATION_HOST = (
     f"ats-customer-registration-{DEV_PROJECT_NUMBER}.europe-west1.run.app"
 )
+DEV_DEVELOPER_ORIGIN = f"https://ats-developer-onboarding-{DEV_PROJECT_NUMBER}.europe-west1.run.app"
+SANDBOX_HOSTS = {
+    "dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+    f"dunavryn-corporate-sandbox-{DEV_PROJECT_NUMBER}.europe-west1.run.app",
+}
 SITE_ROOT = Path(os.environ.get("SANDBOX_SITE_ROOT", Path(__file__).parent / "site"))
 ROUTES = {"/v1/customers/register", "/v1/customers/verify-email"}
-MAX_REQUEST_BYTES = 16_384
+MAX_REQUEST_BYTES = 8_192
 MAX_RESPONSE_BYTES = 65_536
 
 
@@ -29,8 +35,40 @@ class SandboxHandler(SimpleHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'")
         super().end_headers()
+
+    def send_head(self):
+        path = Path(self.translate_path(self.path))
+        if path.is_dir() and urlsplit(self.path).path.endswith("/"):
+            path = path / "index.html"
+        content_type = "text/html; charset=utf-8"
+        if path.suffix == ".html" and path.is_file():
+            content = path.read_text(encoding="utf-8")
+            for public, sandbox in (
+                ("https://developers.dunavryn.com/", DEV_DEVELOPER_ORIGIN + "/"),
+                ("https://developer-api.dunavryn.com/developer/docs", "/docs/swagger.html"),
+                ("https://developer-api.dunavryn.com/developer/openapi.json", "/docs/openapi-r2.json"),
+            ):
+                content = content.replace(public, sandbox)
+            content = re.sub(r'(href=["\'])https://(?:www\.)?dunavryn\.com(/register/)', r"\1\2", content)
+        elif urlsplit(self.path).path == "/assets/customer-register.js" and path.is_file():
+            content = path.read_text(encoding="utf-8")
+            source = 'const API = "https://ats-customer-registration-l45uyg7y7a-ew.a.run.app";'
+            if content.count(source) != 1:
+                self.send_error(503, "Unknown registration client")
+                return None
+            content = content.replace(source, 'const API = "";')
+            content_type = "text/javascript; charset=utf-8"
+        else:
+            return super().send_head()
+        payload = content.encode()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        return io.BytesIO(payload)
 
     def list_directory(self, path):
         self.send_error(404)
@@ -76,7 +114,7 @@ class SandboxHandler(SimpleHTTPRequestHandler):
         host = self.headers.get("Host", "")
         origin = self.headers.get("Origin", "")
         if (
-            not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.run\.app", host)
+            host not in SANDBOX_HOSTS
             or origin != f"https://{host}"
             or self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin"
         ):
