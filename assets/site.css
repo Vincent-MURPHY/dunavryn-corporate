@@ -92,3 +92,6 @@ body:not(.lab) > :is(main,section,.hero,.subhero) .cards article > *{margin-bott
  body:not(.lab) > .subhero > .wrap,body:not(.lab) > main .subhero > .wrap{padding-block:24px}
  body:not(.lab) > .hero .hero-grid,body:not(.lab) > main .hero-grid{padding-block:24px;gap:24px}
 }
+
+footer #contact a{color:var(--ivory);text-decoration:underline}
+.forest pre{white-space:pre-wrap;overflow-wrap:anywhere}
