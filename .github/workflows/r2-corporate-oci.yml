@@ -1,0 +1,59 @@
+name: R2 corporate OCI qualification
+on:
+  push:
+    branches: [r2-qualification-corporate-oci]
+    paths: [.github/workflows/r2-corporate-oci.yml]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SITE_SHA: 3b0ad4a8a4eb208a04071c048d0137533d010e5c
+      IMAGE: r2-corporate-site:qualified
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SITE_SHA }}
+          persist-credentials: false
+      - name: Build exact source and export a single immutable image
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SITE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          mkdir -p "$RUNNER_TEMP/r2-corporate"
+          docker buildx create --use --driver docker-container
+          docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+            --label "org.opencontainers.image.revision=$SITE_SHA" --tag "$IMAGE" \
+            --output "type=oci,dest=$RUNNER_TEMP/r2-corporate/site.oci.tar" \
+            --output "type=docker,dest=$RUNNER_TEMP/site.docker.tar" .
+          docker load -i "$RUNNER_TEMP/site.docker.tar"
+      - name: Qualify exported runtime and record receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(docker image inspect --format '{{.Config.User}}' "$IMAGE")" = 65532:65532
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$SITE_SHA"
+          docker run -d --name r2-site --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+            -p 127.0.0.1:8080:8080 "$IMAGE"
+          trap 'docker rm -f r2-site >/dev/null' EXIT
+          curl --retry 10 --retry-connrefused --retry-max-time 30 --max-time 2 -fsS \
+            http://127.0.0.1:8080/health | jq -e '.status == "ok" and .environment == "sandbox"'
+          test "$(docker exec r2-site id -u)" = 65532
+          curl --max-time 3 -fsSI http://127.0.0.1:8080/register/ | tr -d '\r' | grep -Fx 'X-Robots-Tag: noindex, nofollow'
+          config_id="$(docker image inspect --format '{{.Id}}' "$IMAGE")"
+          archive_sha="$(sha256sum "$RUNNER_TEMP/r2-corporate/site.oci.tar" | cut -d' ' -f1)"
+          jq -n --arg candidate_sha "$SITE_SHA" --arg config_digest "$config_id" --arg archive_sha256 "$archive_sha" \
+            --arg run_id "$GITHUB_RUN_ID" --arg run_attempt "$GITHUB_RUN_ATTEMPT" \
+            '{candidate_sha:$candidate_sha,config_digest:$config_digest,archive_sha256:$archive_sha256,
+              run_id:$run_id,run_attempt:$run_attempt,platform:"linux/amd64",runtime_smoke:"pass"}' \
+            > "$RUNNER_TEMP/r2-corporate/receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r2-corporate-oci-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r2-corporate
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
