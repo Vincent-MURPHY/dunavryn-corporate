@@ -86,11 +86,11 @@ for(const fr of [false,true])test('Customer registration verification and approv
  await page.locator('#first').fill('Test');
  await page.locator('#last').fill('User');
  await page.locator('#company').fill('Example');
- await page.locator('#email').fill('test@example.com');
+ await page.locator('#email').fill('test@example.invalid');
  await page.locator('#product-ase').check();
  await page.locator('#register-submit').click();
  await expect(page.locator('#verify-form')).toBeVisible();
- expect(requests[0]).toEqual({url:'/v1/customers/register',body:{first_name:'Test',last_name:'User',organisation_name:'Example',email:'test@example.com',products:['ATS','ASE']}});
+ expect(requests[0]).toEqual({url:'/v1/customers/register',body:{first_name:'Test',last_name:'User',organisation_name:'Example',email:'test@example.invalid',products:['ATS','ASE'],locale:fr?'fr':'en'}});
  await page.locator('#otp').fill('123456');
  await page.locator('#verify-submit').click();
  await expect(page.locator('#status')).toContainText(fr?'en attente de validation':'awaiting approval');
