@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      SITE_SHA: 3b0ad4a8a4eb208a04071c048d0137533d010e5c
+      SITE_SHA: 6b7707a460279a19aaf886c7b360efbb2bdea620
       IMAGE: r2-corporate-site:qualified
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
