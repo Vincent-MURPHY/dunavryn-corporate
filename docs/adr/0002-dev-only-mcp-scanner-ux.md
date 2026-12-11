@@ -11,7 +11,9 @@ browser-local fixtures by default. A host may inject
 `window.__DUNAVRYN_MCP_CONFIG__` at runtime to opt into a private DEV/SANDBOX
 backend. The adapter sends only the accepted `{ "target": "..." }` shape by
 HTTPS POST to the configured endpoint after exact origin allowlisting, with a
-bounded timeout. No endpoint or destination is supplied by the site.
+bounded timeout. The configured URL must use the single adapter path
+`/v1/mcp/scanner`; no other endpoint path is accepted. No endpoint or
+destination is supplied by the site.
 
 The report keeps the verdict, evidence provenance, source freshness,
 limitations and expandable findings together, and offers JSON and CSV

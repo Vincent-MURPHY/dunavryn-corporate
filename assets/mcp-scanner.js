@@ -1,6 +1,7 @@
 /* DEV/SANDBOX-only MCP scanner presentation and opt-in private adapter. */
 (() => {
   const generatedAt = "2026-12-11T12:00:00Z";
+  const PRIVATE_ADAPTER_PATH = "/v1/mcp/scanner";
   const locale = document.body.dataset.locale === "fr" ? "fr" : "en";
   const text = {
     en: {
@@ -171,7 +172,8 @@
     const sameOrigin = currentOrigin && currentOrigin !== "null" && currentOrigin === origin;
     const privateOrigin = privateDevOrigins.includes(origin);
     if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password
-      || endpoint.search || endpoint.hash || !allowedOrigins.includes(origin)
+      || endpoint.search || endpoint.hash || endpoint.pathname !== PRIVATE_ADAPTER_PATH
+      || !allowedOrigins.includes(origin)
       || (!sameOrigin && !privateOrigin)) {
       return { configured: true, backend: null };
     }

@@ -124,6 +124,8 @@ class McpScannerSiteTests(unittest.TestCase):
         self.assertIn("backendEndpoint", script)
         self.assertIn("allowedOrigins", script)
         self.assertIn("privateDevOrigins", script)
+        self.assertIn('PRIVATE_ADAPTER_PATH = "/v1/mcp/scanner"', script)
+        self.assertIn("endpoint.pathname !== PRIVATE_ADAPTER_PATH", script)
         self.assertIn('method: "POST"', script)
         self.assertIn("AbortController", script)
         self.assertIn("Math.min(Math.max(requestedTimeout, 250), 10000)", script)
