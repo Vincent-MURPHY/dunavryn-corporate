@@ -27,7 +27,7 @@
 .reg-languages a{font-weight:700}
 @media(max-width:500px){.name-fields{grid-template-columns:1fr;gap:0}.reg-layout{margin-top:32px}.reg-card{padding:22px}}
 </style>
-<script defer src="/assets/customer-register.js?v=prod20261205"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
+<script defer src="/assets/runtime-config.js?v=r2-runtime"></script><script defer src="/assets/customer-register.js?v=r2-runtime"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
 <body><header><nav class="wrap"><a class="brand" href="/"><img src="/assets/dunavryn-mark.svg" width="37" height="37" alt="">DUNAVRYN</a><div class="links"><a href="/technology.html">Technology</a><a href="/developers.html">Developers</a><a href="/company.html">Company</a></div></nav></header>
 <main class="reg-layout">
 <div class="reg-languages"><a href="/register/" id="en-lang" lang="en">English</a><a href="/register/?lang=fr" id="fr-lang" lang="fr">Français</a></div>
@@ -35,7 +35,7 @@
 <h1 data-en="Register your organisation" data-fr="Enregistrer votre organisation">Register your organisation</h1>
 <p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
 <div class="reg-card">
-<form id="register-form">
+<form id="register-form" method="post">
 <div class="name-fields"><div><label for="first" data-en="First name" data-fr="Prénom">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" minlength="1" maxlength="80" required></div>
 <div><label for="last" data-en="Last name" data-fr="Nom">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" minlength="1" maxlength="80" required></div></div>
 <label for="company" data-en="Organisation" data-fr="Organisation">Organisation</label>
@@ -50,7 +50,7 @@
 <button id="register-submit" type="submit" data-en="Send verification code" data-fr="Envoyer le code de vérification">Send verification code</button>
 <p class="small" data-en="A six-digit code will be emailed to you. Registration does not grant API keys or a subscription." data-fr="Un code à six chiffres vous sera envoyé. L’inscription ne délivre ni clé API ni abonnement.">A six-digit code will be emailed to you. Registration does not grant API keys or a subscription.</p>
 </form>
-<form id="verify-form" hidden>
+<form id="verify-form" method="post" hidden>
 <label for="otp" data-en="Six-digit email code" data-fr="Code e-mail à six chiffres">Six-digit email code</label>
 <input id="otp" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
 <button id="verify-submit" type="submit" data-en="Verify email" data-fr="Vérifier l’e-mail">Verify email</button>
@@ -59,4 +59,5 @@
 <p id="status" class="status" role="status" aria-live="polite"></p>
 </div>
 <p style="font-size:14px;margin-top:22px" data-en="Customer console access is provided separately after approval." data-fr="L’accès à la console client est fourni séparément après validation.">Customer console access is provided separately after approval.</p>
+<p><a href="https://customers.dunavryn.com/" data-en="Sign in to customer administration" data-fr="Accéder à l’administration client">Sign in to customer administration</a></p>
 </main></body></html>

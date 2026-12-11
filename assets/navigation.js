@@ -60,3 +60,11 @@
 
 /* Global header brand signature; keep footer and favicon unchanged. */
 (()=>{const brand=document.querySelector('body > header nav .brand');if(!brand||brand.querySelector('.brand-lockup'))return;const img=brand.querySelector('img');if(!img)return;const lockup=document.createElement('span');lockup.className='brand-lockup';const name=document.createElement('strong');name.textContent='DUNAVRYN';const tagline=document.createElement('small');tagline.textContent='Agentic AI Trust Intelligence';lockup.append(name,tagline);brand.replaceChildren(img,lockup);const style=document.createElement('style');style.textContent='body > header nav .brand .brand-lockup{display:flex;flex-direction:column;justify-content:center;line-height:1.05;border-left:1px solid #879b96;padding-left:8px;color:#102b38;letter-spacing:normal;min-width:0}body > header nav .brand .brand-lockup strong{font-size:clamp(17px,2vw,25px);letter-spacing:.075em;font-weight:800}body > header nav .brand .brand-lockup small{font-size:clamp(8px,.85vw,11px);font-weight:600;color:#007b73;letter-spacing:0;margin-top:3px;white-space:nowrap}body > header nav .brand img{filter:none}@media(max-width:480px){body > header nav .brand .brand-lockup{padding-left:5px}body > header nav .brand .brand-lockup strong{font-size:15px}body > header nav .brand .brand-lockup small{font-size:8px}body > header nav .brand{gap:0}@media(max-width:350px){body > header nav .brand{flex-basis:100%}}}';document.head.append(style)})();
+
+
+/* Include the visible language abbreviation in the switch's accessible name. */
+for (const selector of document.querySelectorAll('header .lang-switch')) {
+  const name = selector.getAttribute('aria-label');
+  const abbreviation = selector.textContent.trim();
+  if (name && abbreviation) selector.setAttribute('aria-label', abbreviation + ' ' + name);
+}

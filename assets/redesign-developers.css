@@ -20,3 +20,5 @@
 .dev-faq summary { cursor: pointer; font-weight: 650; }
 @media (max-width: 920px) { .api-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .api-layout .api-index { grid-column: 1 / -1; } }
 @media (max-width: 660px) { .api-layout, .dev-grid { grid-template-columns: minmax(0, 1fr); } }
+
+main p a:not(.button) { text-decoration: underline; text-underline-offset: .15em; }
