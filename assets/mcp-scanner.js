@@ -184,7 +184,12 @@
     const manifest = config.manifest && typeof config.manifest === "object"
       ? config.manifest
       : null;
-    return { configured: true, backend: { endpoint: endpoint.href, timeoutMs, manifest } };
+    const bearerToken = typeof config.bearerToken === "string"
+      && /^ats_dev_[A-Za-z0-9_-]{43}$/.test(config.bearerToken)
+      ? config.bearerToken
+      : "";
+    if (!bearerToken) return { configured: true, backend: null };
+    return { configured: true, backend: { endpoint: endpoint.href, timeoutMs, manifest, bearerToken } };
   }
 
   function makeReport(target) {
@@ -279,7 +284,11 @@
     try {
       const request = globalThis.fetch(backend.endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${backend.bearerToken}`,
+        },
         body: JSON.stringify({ target, ...(backend.manifest ? { server: backend.manifest } : {}) }),
         signal: controller?.signal,
       });

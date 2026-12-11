@@ -122,6 +122,7 @@ class McpScannerSiteTests(unittest.TestCase):
         self.assertIn("URL.createObjectURL", script)
         self.assertIn("__DUNAVRYN_MCP_CONFIG__", script)
         self.assertIn("backendEndpoint", script)
+        self.assertIn("bearerToken", script)
         self.assertIn("allowedOrigins", script)
         self.assertIn("privateDevOrigins", script)
         self.assertIn('PRIVATE_ADAPTER_PATH = "/v1/mcp/scanner"', script)
