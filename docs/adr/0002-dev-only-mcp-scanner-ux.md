@@ -12,7 +12,9 @@ browser-local fixtures by default. A host may inject
 backend. The adapter sends only the accepted `{ "target": "..." }` shape by
 HTTPS POST to the configured endpoint after exact origin allowlisting, with a
 bounded timeout. The configured URL must use the single adapter path
-`/v1/mcp/scanner`; no other endpoint path is accepted. No endpoint or
+`/v1/mcp/scanner`; no other endpoint path is accepted. The runtime payload may
+include one integrity-verified passive `manifest` supplied by the private
+environment; the browser never resolves Registry or repository URLs. No endpoint or
 destination is supplied by the site.
 
 The report keeps the verdict, evidence provenance, source freshness,

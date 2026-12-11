@@ -181,7 +181,10 @@
     const timeoutMs = Number.isFinite(requestedTimeout)
       ? Math.min(Math.max(requestedTimeout, 250), 10000)
       : 5000;
-    return { configured: true, backend: { endpoint: endpoint.href, timeoutMs } };
+    const manifest = config.manifest && typeof config.manifest === "object"
+      ? config.manifest
+      : null;
+    return { configured: true, backend: { endpoint: endpoint.href, timeoutMs, manifest } };
   }
 
   function makeReport(target) {
@@ -277,7 +280,7 @@
       const request = globalThis.fetch(backend.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ target }),
+        body: JSON.stringify({ target, ...(backend.manifest ? { server: backend.manifest } : {}) }),
         signal: controller?.signal,
       });
       const response = await Promise.race([request, timeout]);
