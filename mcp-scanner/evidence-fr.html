@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorateur de preuves privées | DUNAVRYN</title>
+  <meta name="description" content="Un explorateur DEV-only des preuves privées du registre MCP, des observations et de l'historique des instantanés.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://dunavryn.com/mcp-scanner/evidence-fr.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/mcp-scanner/evidence.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/mcp-scanner/evidence-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/mcp-scanner/evidence.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/navigation.js?v=unified20261130a"></script>
+  <script defer src="../assets/mcp-evidence.js"></script>
+</head>
+<body id="evidence-explorer" data-locale="fr" data-runtime="sandbox">
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="../index-fr.html"><img src="../assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a>
+      <div class="links">
+        <a href="index-fr.html">Scanner MCP</a>
+        <a href="evidence-fr.html" aria-current="page">Preuves privées</a>
+      </div>
+      <a class="lang-switch" href="evidence.html" lang="en" hreflang="en">EN</a>
+      <span class="lang-current" aria-current="true">FR</span>
+    </nav>
+  </header>
+  <main>
+    <section class="scanner-hero">
+      <div class="wrap">
+        <div class="eyebrow">DUNAVRYN / PREUVES PRIVÉES RÉSERVÉES AU DEV</div>
+        <h1>Explorateur de preuves privées</h1>
+        <p class="lead">Consultez les observations configurées du registre, l'historique des instantanés, la dérive et la corrélation des avis sans contacter un service public.</p>
+        <p class="dev-note"><strong>Privé par conception :</strong> les preuves sont rendues uniquement depuis une charge DEV/SANDBOX injectée explicitement. Sans charge, l'intelligence est indisponible.</p>
+      </div>
+    </section>
+    <section class="wrap evidence-shell">
+      <p id="evidence-status" class="evidence-unavailable" role="status">Les preuves privées sont indisponibles car aucune charge de preuves DEV/SANDBOX n'est configurée.</p>
+      <p id="evidence-meta" class="fine"></p>
+      <div class="evidence-grid">
+        <section class="report-block"><h2>Observations du registre</h2><ul id="registry-observations" class="evidence-list"></ul></section>
+        <section class="report-block"><h2>Historique des instantanés</h2><ul id="snapshot-history" class="evidence-list"></ul></section>
+        <section class="report-block"><h2>Dérive</h2><ul id="drift" class="evidence-list"></ul></section>
+        <section class="report-block"><h2>Corrélation des avis</h2><ul id="advisory-correlation" class="evidence-list"></ul></section>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../index-fr.html">DUNAVRYN</a> · Preuves privées réservées au DEV · <a href="evidence.html">English</a></div></footer>
+</body>
+</html>

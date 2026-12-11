@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free MCP Security Scanner | DUNAVRYN</title>
+  <meta name="description" content="Une démonstration DEV-only d'un scanner MCP non intrusif avec des preuves déterministes issues de fixtures.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://dunavryn.com/mcp-scanner/index-fr.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/mcp-scanner/">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/mcp-scanner/index-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/mcp-scanner/">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/navigation.js?v=unified20261130a"></script>
+  <script defer src="../assets/mcp-scanner.js"></script>
+</head>
+<body data-locale="fr" data-runtime="sandbox">
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="../index-fr.html"><img src="../assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a>
+      <div class="links">
+        <details><summary>Plateforme</summary><div>
+          <a href="../signal-fr.html">Agent Trust Signal</a>
+          <a href="../how-it-works-fr.html">Comment ça marche</a>
+        </div></details>
+        <details><summary>Solutions</summary><div>
+          <a href="../solutions-fr.html">Sécurité en entreprise</a>
+          <a href="../business-value-fr.html">Valeur métier</a>
+        </div></details>
+        <a href="../technology-fr.html">Technologie</a>
+        <details><summary>Ressources</summary><div>
+          <a href="../observatory-fr.html">Observatoire de sécurité</a>
+          <a href="../developers-fr.html">Développeurs</a>
+          <a href="../docs/index-fr.html">Documentation API</a>
+          <a href="../register/?lang=fr">Inscription client</a>
+        </div></details>
+        <details><summary>Entreprise</summary><div>
+          <a href="../company-fr.html">À propos</a>
+          <a href="../investors-fr.html">Investisseurs</a>
+        </div></details>
+        <a href="/mcp-scanner/index-fr.html">Scanner MCP</a>
+        <a href="evidence-fr.html">Preuves privées</a>
+      </div>
+      <a class="lang-switch" href="index.html" lang="en" hreflang="en">EN</a>
+      <span class="lang-current" aria-current="true">FR</span>
+    </nav>
+  </header>
+  <main>
+    <section class="scanner-hero">
+      <div class="wrap">
+        <div class="eyebrow">DUNAVRYN / DÉMONSTRATION R3 RÉSERVÉE AU DEV</div>
+        <h1>Free MCP Security Scanner</h1>
+        <p class="lead"><strong>NON-INTRUSIVE MCP SCANNING</strong> avec des preuves issues de fixtures par défaut. Un backend privé DEV explicitement configuré peut fournir une observation privée réelle.</p>
+        <p class="dev-note"><strong>Important :</strong> sans configuration runtime opt-in, cette page ne récupère jamais l'URL, ne résout pas le DNS, n'appelle aucun endpoint MCP, n'exécute aucun outil et ne modifie aucun état. Un backend privé n'est appelé qu'avec la forme de cible acceptée et une allowlist HTTPS configurée.</p>
+      </div>
+    </section>
+    <section class="wrap scanner-shell" aria-label="Scanner MCP">
+      <form class="input-panel" id="scanner-form">
+        <div class="eyebrow">ENTRÉE PRISE EN CHARGE</div>
+        <h2>Revoir une cible publique</h2>
+        <label for="target">URL HTTPS publique</label>
+        <input id="target" name="target" type="url" inputmode="url" autocomplete="off" placeholder="https://example.com/mcp" required>
+        <p class="hint">Une seule entrée. Utilisez une URL HTTPS avec un nom d'hôte public. Pour une fixture connue, essayez <code>https://example.com/mcp</code> ou <code>https://example.com/unknown</code>.</p>
+        <p class="fine">Résultats possibles : Risk observed · No observed risk · <strong>Unknown</strong>.</p>
+        <p class="validation-error" id="validation-error" role="alert"></p>
+        <button type="submit">Lancer le scan</button>
+        <p class="fine">Le mode fixture/synthétique est le mode par défaut. L'observation privée réelle est opt-in ; une intelligence indisponible n'est jamais présentée comme sûre.</p>
+      </form>
+      <section class="report-panel" id="report" aria-live="polite" hidden>
+        <div class="report-header">
+          <div>
+            <div class="eyebrow">RAPPORT DÉTERMINISTE</div>
+            <h2 id="report-title">Verdict</h2>
+            <div class="report-target" id="report-target"></div>
+            <div class="report-target" id="report-mode"></div>
+            <div class="report-target" id="report-generated"></div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+        <div class="report-block">
+          <h3>Résultat fondé sur les preuves</h3>
+          <p id="report-summary"></p>
+        </div>
+        <div class="report-block">
+          <h3>Constats</h3>
+          <div id="findings"></div>
+        </div>
+        <div class="report-block">
+          <h3>Fraîcheur des sources</h3>
+          <ul class="evidence-list" id="evidence"></ul>
+        </div>
+        <div class="report-block">
+          <h3>Périmètre et limites</h3>
+          <ul class="limitations" id="limitations"></ul>
+        </div>
+        <div class="export-actions" aria-label="Téléchargements du rapport">
+          <button type="button" id="download-json">Télécharger JSON</button>
+          <button type="button" id="download-csv">Télécharger CSV</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../index-fr.html">DUNAVRYN</a> · Rapport fixture réservé au DEV · <a href="index.html">English</a></div></footer>
+</body>
+</html>
