@@ -56,19 +56,34 @@ class McpScannerSiteTests(unittest.TestCase):
         french = self.parse("index-fr.html")
         scanner = self.parse("mcp-scanner/index.html")
         scanner_fr = self.parse("mcp-scanner/index-fr.html")
+        explorer = self.parse("mcp-scanner/evidence.html")
+        explorer_fr = self.parse("mcp-scanner/evidence-fr.html")
 
         self.assertEqual(english.lang, "en")
         self.assertEqual(french.lang, "fr")
         self.assertEqual(scanner.lang, "en")
         self.assertEqual(scanner_fr.lang, "fr")
+        self.assertEqual(explorer.lang, "en")
+        self.assertEqual(explorer_fr.lang, "fr")
         self.assertIn("Free MCP Security Scanner", "".join(english.text))
         self.assertIn("Free MCP Security Scanner", "".join(french.text))
         for document in (english, french, scanner, scanner_fr):
             self.assertIn("NON-INTRUSIVE MCP SCANNING", "".join(document.text))
-        for document, relative in ((scanner, "mcp-scanner/index.html"), (scanner_fr, "mcp-scanner/index-fr.html")):
-            self.assertIn("noindex,nofollow", (ROOT / relative).read_text(encoding="utf-8"))
+        self.assertIn("Private Evidence Explorer", "".join(explorer.text))
+        self.assertIn("Explorateur de preuves privées", "".join(explorer_fr.text))
+        for document, relative in (
+            (scanner, "mcp-scanner/index.html"),
+            (scanner_fr, "mcp-scanner/index-fr.html"),
+            (explorer, "mcp-scanner/evidence.html"),
+            (explorer_fr, "mcp-scanner/evidence-fr.html"),
+        ):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("noindex,nofollow", source)
+            self.assertIn('data-runtime="sandbox"', source)
         self.assertIn("Unknown", "".join(scanner.text))
         self.assertIn("Unknown", "".join(scanner_fr.text))
+        self.assertIn("unavailable", "".join(explorer.text).lower())
+        self.assertIn("indisponible", "".join(explorer_fr.text).lower())
 
     def test_scanner_has_one_public_input_and_local_assets(self):
         for relative in ("mcp-scanner/index.html", "mcp-scanner/index-fr.html"):
@@ -82,19 +97,60 @@ class McpScannerSiteTests(unittest.TestCase):
             self.assertIn("download-json", document.ids)
             self.assertIn("download-csv", document.ids)
 
-    def test_fixture_script_is_offline_and_evidence_led(self):
+    def test_private_explorer_has_required_sections_and_local_assets(self):
+        for relative in ("mcp-scanner/evidence.html", "mcp-scanner/evidence-fr.html"):
+            document = self.parse(relative)
+            self.assertEqual(
+                document.scripts,
+                ["../assets/navigation.js?v=unified20261130a", "../assets/mcp-evidence.js"],
+            )
+            for element_id in (
+                "evidence-status",
+                "registry-observations",
+                "snapshot-history",
+                "drift",
+                "advisory-correlation",
+            ):
+                self.assertIn(element_id, document.ids)
+
+    def test_configuration_is_gated_and_private_adapter_is_bounded(self):
         script = (ROOT / "assets/mcp-scanner.js").read_text(encoding="utf-8")
-        self.assertNotIn("fetch(", script)
-        self.assertNotIn("XMLHttpRequest", script)
         self.assertIn("FIXTURES", script)
         self.assertIn('"unknown"', script)
         self.assertIn("freshness", script)
         self.assertIn("provenance", script)
         self.assertIn("URL.createObjectURL", script)
+        self.assertIn("__DUNAVRYN_MCP_CONFIG__", script)
+        self.assertIn("backendEndpoint", script)
+        self.assertIn("allowedOrigins", script)
+        self.assertIn("privateDevOrigins", script)
+        self.assertIn('method: "POST"', script)
+        self.assertIn("AbortController", script)
+        self.assertIn("Math.min(Math.max(requestedTimeout, 250), 10000)", script)
+        self.assertNotRegex(script, r"backendEndpoint\s*:\s*[\"']")
+        self.assertNotIn("XMLHttpRequest", script)
         self.assertRegex(script, r"details\.className\s*=\s*[\"']finding")
+        urls = set(re.findall(r"https://[^\"'\s]+", script))
+        self.assertEqual(urls, {"https://example.com/mcp", "https://example.com/clean"})
+
+    def test_fixture_real_and_unavailable_labels_are_bilingual(self):
+        for relative, expected in (
+            ("assets/mcp-scanner.js", ("Fixture / synthetic", "Real private observation", "Unavailable intelligence", "Fixture / synthétique", "Observation privée réelle", "Intelligence indisponible")),
+            ("assets/mcp-evidence.js", ("evidencePayload", "DEV/SANDBOX", "indisponible")),
+        ):
+            content = (ROOT / relative).read_text(encoding="utf-8")
+            for label in expected:
+                self.assertIn(label, content)
 
     def test_scanner_links_resolve(self):
-        for relative in ("index.html", "index-fr.html", "mcp-scanner/index.html", "mcp-scanner/index-fr.html"):
+        for relative in (
+            "index.html",
+            "index-fr.html",
+            "mcp-scanner/index.html",
+            "mcp-scanner/index-fr.html",
+            "mcp-scanner/evidence.html",
+            "mcp-scanner/evidence-fr.html",
+        ):
             document = self.parse(relative)
             source = ROOT / relative
             for link in document.links:

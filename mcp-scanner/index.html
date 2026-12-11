@@ -14,7 +14,7 @@
   <script defer src="../assets/navigation.js?v=unified20261130a"></script>
   <script defer src="../assets/mcp-scanner.js"></script>
 </head>
-<body data-locale="en">
+<body data-locale="en" data-runtime="sandbox">
   <header>
     <nav class="wrap">
       <a class="brand" href="../index.html"><img src="../assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a>
@@ -39,6 +39,7 @@
           <a href="../investors.html">Investors</a>
         </div></details>
         <a href="/mcp-scanner/">MCP scanner</a>
+        <a href="evidence.html">Private evidence</a>
       </div>
       <span class="lang-current" aria-current="true">EN</span>
       <a class="lang-switch" href="index-fr.html" lang="fr" hreflang="fr">FR</a>
@@ -49,8 +50,8 @@
       <div class="wrap">
         <div class="eyebrow">DUNAVRYN / DEV-ONLY R3 DEMONSTRATION</div>
         <h1>Free MCP Security Scanner</h1>
-        <p class="lead"><strong>NON-INTRUSIVE MCP SCANNING</strong> with fixture-only evidence. Enter one public HTTPS URL to see a deterministic, evidence-led presentation.</p>
-        <p class="dev-note"><strong>Important:</strong> This page never fetches the URL, resolves DNS, calls an MCP endpoint, executes a tool, or changes state. The result is a demonstration of the report UX.</p>
+        <p class="lead"><strong>NON-INTRUSIVE MCP SCANNING</strong> with fixture-only evidence by default. An explicitly configured private DEV backend may provide a real private observation.</p>
+        <p class="dev-note"><strong>Important:</strong> Without opt-in runtime configuration this page never fetches the URL, resolves DNS, calls an MCP endpoint, executes a tool, or changes state. A private backend is called only with the accepted target shape and only from a configured HTTPS allowlist.</p>
       </div>
     </section>
     <section class="wrap scanner-shell" aria-label="MCP scanner">
@@ -62,8 +63,8 @@
         <p class="hint">One input only. Use an HTTPS URL with a public hostname. For a known fixture, try <code>https://example.com/mcp</code> or <code>https://example.com/unknown</code>.</p>
         <p class="fine">Possible outcomes: Risk observed · No observed risk · <strong>Unknown</strong>.</p>
         <p class="validation-error" id="validation-error" role="alert"></p>
-        <button type="submit">Run fixture scan</button>
-        <p class="fine">No network request is made. Reports are generated in this browser from pinned fixtures.</p>
+        <button type="submit">Run scan</button>
+        <p class="fine">Fixture/synthetic mode is the default. Real private observation is opt-in; unavailable intelligence is never presented as safe.</p>
       </form>
       <section class="report-panel" id="report" aria-live="polite" hidden>
         <div class="report-header">
@@ -71,6 +72,8 @@
             <div class="eyebrow">DETERMINISTIC REPORT</div>
             <h2 id="report-title">Verdict</h2>
             <div class="report-target" id="report-target"></div>
+            <div class="report-target" id="report-mode"></div>
+            <div class="report-target" id="report-generated"></div>
           </div>
           <div class="verdict" id="verdict"></div>
         </div>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Evidence Explorer | DUNAVRYN</title>
+  <meta name="description" content="A DEV-only private MCP registry evidence explorer for configured observations and snapshot history.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://dunavryn.com/mcp-scanner/evidence.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/mcp-scanner/evidence.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/mcp-scanner/evidence-fr.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/navigation.js?v=unified20261130a"></script>
+  <script defer src="../assets/mcp-evidence.js"></script>
+</head>
+<body id="evidence-explorer" data-locale="en" data-runtime="sandbox">
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a>
+      <div class="links">
+        <a href="index.html">MCP scanner</a>
+        <a href="evidence.html" aria-current="page">Private evidence</a>
+      </div>
+      <span class="lang-current" aria-current="true">EN</span>
+      <a class="lang-switch" href="evidence-fr.html" lang="fr" hreflang="fr">FR</a>
+    </nav>
+  </header>
+  <main>
+    <section class="scanner-hero">
+      <div class="wrap">
+        <div class="eyebrow">DUNAVRYN / DEV-ONLY PRIVATE EVIDENCE</div>
+        <h1>Private Evidence Explorer</h1>
+        <p class="lead">Review configured registry observations, snapshot history, drift, and advisory correlation without contacting a public service.</p>
+        <p class="dev-note"><strong>Private by design:</strong> evidence is rendered only from an explicitly injected DEV/SANDBOX payload. No payload means unavailable intelligence.</p>
+      </div>
+    </section>
+    <section class="wrap evidence-shell">
+      <p id="evidence-status" class="evidence-unavailable" role="status">Private evidence is unavailable because no DEV/SANDBOX evidence payload is configured.</p>
+      <p id="evidence-meta" class="fine"></p>
+      <div class="evidence-grid">
+        <section class="report-block"><h2>Registry observations</h2><ul id="registry-observations" class="evidence-list"></ul></section>
+        <section class="report-block"><h2>Snapshot history</h2><ul id="snapshot-history" class="evidence-list"></ul></section>
+        <section class="report-block"><h2>Drift</h2><ul id="drift" class="evidence-list"></ul></section>
+        <section class="report-block"><h2>Advisory correlation</h2><ul id="advisory-correlation" class="evidence-list"></ul></section>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../index.html">DUNAVRYN</a> · DEV-only private evidence · <a href="evidence-fr.html">Français</a></div></footer>
+</body>
+</html>
