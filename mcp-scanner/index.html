@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free MCP Security Scanner | DUNAVRYN</title>
+  <meta name="description" content="A DEV-only, non-intrusive MCP security scanner demonstration using deterministic fixture evidence.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://dunavryn.com/mcp-scanner/">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/mcp-scanner/">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/mcp-scanner/index-fr.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/navigation.js?v=unified20261130a"></script>
+  <script defer src="../assets/mcp-scanner.js"></script>
+</head>
+<body data-locale="en">
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a>
+      <div class="links">
+        <details><summary>Platform</summary><div>
+          <a href="../signal.html">Agent Trust Signal</a>
+          <a href="../how-it-works.html">How it works</a>
+        </div></details>
+        <details><summary>Solutions</summary><div>
+          <a href="../solutions.html">Enterprise security</a>
+          <a href="../business-value.html">Business value</a>
+        </div></details>
+        <a href="../technology.html">Technology</a>
+        <details><summary>Resources</summary><div>
+          <a href="../observatory.html">Security observatory</a>
+          <a href="../developers.html">Developers</a>
+          <a href="../docs/index.html">API documentation</a>
+          <a href="../register/">Customer registration</a>
+        </div></details>
+        <details><summary>Company</summary><div>
+          <a href="../company.html">About us</a>
+          <a href="../investors.html">Investors</a>
+        </div></details>
+        <a href="/mcp-scanner/">MCP scanner</a>
+      </div>
+      <span class="lang-current" aria-current="true">EN</span>
+      <a class="lang-switch" href="index-fr.html" lang="fr" hreflang="fr">FR</a>
+    </nav>
+  </header>
+  <main>
+    <section class="scanner-hero">
+      <div class="wrap">
+        <div class="eyebrow">DUNAVRYN / DEV-ONLY R3 DEMONSTRATION</div>
+        <h1>Free MCP Security Scanner</h1>
+        <p class="lead"><strong>NON-INTRUSIVE MCP SCANNING</strong> with fixture-only evidence. Enter one public HTTPS URL to see a deterministic, evidence-led presentation.</p>
+        <p class="dev-note"><strong>Important:</strong> This page never fetches the URL, resolves DNS, calls an MCP endpoint, executes a tool, or changes state. The result is a demonstration of the report UX.</p>
+      </div>
+    </section>
+    <section class="wrap scanner-shell" aria-label="MCP scanner">
+      <form class="input-panel" id="scanner-form">
+        <div class="eyebrow">SUPPORTED INPUT</div>
+        <h2>Review a public target</h2>
+        <label for="target">Public HTTPS URL</label>
+        <input id="target" name="target" type="url" inputmode="url" autocomplete="off" placeholder="https://example.com/mcp" required>
+        <p class="hint">One input only. Use an HTTPS URL with a public hostname. For a known fixture, try <code>https://example.com/mcp</code> or <code>https://example.com/unknown</code>.</p>
+        <p class="fine">Possible outcomes: Risk observed · No observed risk · <strong>Unknown</strong>.</p>
+        <p class="validation-error" id="validation-error" role="alert"></p>
+        <button type="submit">Run fixture scan</button>
+        <p class="fine">No network request is made. Reports are generated in this browser from pinned fixtures.</p>
+      </form>
+      <section class="report-panel" id="report" aria-live="polite" hidden>
+        <div class="report-header">
+          <div>
+            <div class="eyebrow">DETERMINISTIC REPORT</div>
+            <h2 id="report-title">Verdict</h2>
+            <div class="report-target" id="report-target"></div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+        <div class="report-block">
+          <h3>Evidence-led result</h3>
+          <p id="report-summary"></p>
+        </div>
+        <div class="report-block">
+          <h3>Findings</h3>
+          <div id="findings"></div>
+        </div>
+        <div class="report-block">
+          <h3>Source freshness</h3>
+          <ul class="evidence-list" id="evidence"></ul>
+        </div>
+        <div class="report-block">
+          <h3>Scope and limitations</h3>
+          <ul class="limitations" id="limitations"></ul>
+        </div>
+        <div class="export-actions" aria-label="Report downloads">
+          <button type="button" id="download-json">Download JSON</button>
+          <button type="button" id="download-csv">Download CSV</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../index.html">DUNAVRYN</a> · DEV-only fixture report · <a href="index-fr.html">Français</a></div></footer>
+</body>
+</html>

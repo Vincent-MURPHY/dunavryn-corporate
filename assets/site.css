@@ -92,3 +92,49 @@ body:not(.lab) > :is(main,section,.hero,.subhero) .cards article > *{margin-bott
  body:not(.lab) > .subhero > .wrap,body:not(.lab) > main .subhero > .wrap{padding-block:24px}
  body:not(.lab) > .hero .hero-grid,body:not(.lab) > main .hero-grid{padding-block:24px;gap:24px}
 }
+
+
+/* DEV-only R3 MCP scanner presentation; existing corporate styles remain unchanged. */
+.mcp-scanner-promo { padding-block: 34px; }
+.mcp-scanner-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  border: 1px solid var(--forest);
+  padding: clamp(24px, 4vw, 42px);
+  background: var(--forest);
+  color: var(--ivory);
+}
+.mcp-scanner-card h2 { color: var(--ivory); margin-bottom: 12px; }
+.mcp-scanner-card p { color: #d0d5ce; max-width: 720px; }
+.mcp-scanner-card .eyebrow { color: #c6d6c9; }
+.mcp-scanner-card .button { background: var(--ivory); color: var(--forest); white-space: nowrap; }
+.scanner-hero { padding: 60px 0 34px; border-bottom: 1px solid var(--rule); }
+.scanner-shell { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 30px; padding: 42px 0 72px; }
+.input-panel, .report-panel { border: 1px solid var(--rule); padding: 26px; background: var(--paper); }
+.input-panel label { display: block; margin-bottom: 7px; color: var(--forest); font-weight: 700; }
+.input-panel input[type="url"] { width: 100%; border: 1px solid #8e9b91; border-radius: 0; padding: 12px; background: #fff; color: var(--graphite); font: 16px Arial, Helvetica, sans-serif; }
+.hint, .fine { color: var(--muted); font-size: 13px; }
+.input-panel button { margin-top: 16px; }
+.validation-error { min-height: 24px; margin: 10px 0 0; color: #9c3d2e; font-size: 14px; font-weight: 700; }
+.report-panel[hidden] { display: none; }
+.report-header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+.report-header h2 { margin-bottom: 4px; font-size: 30px; }
+.report-target { overflow-wrap: anywhere; color: var(--muted); font-size: 14px; }
+.verdict { border: 1px solid var(--forest); padding: 8px 12px; color: var(--forest); font-weight: 800; text-transform: uppercase; }
+.verdict-risk_observed { border-color: #9c3d2e; color: #9c3d2e; }
+.verdict-unknown { border-color: #826a18; color: #826a18; }
+.report-block { margin-top: 24px; }
+.report-block h3 { font-size: 21px; }
+.finding { border-top: 1px solid var(--rule); padding: 12px 0; }
+.finding summary { color: var(--forest); cursor: pointer; font-weight: 700; }
+.finding p { margin: 10px 0 0 22px; color: var(--muted); font-size: 14px; }
+.finding-meta { font-size: 12px; }
+.evidence-list, .limitations { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.export-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.export-actions button { background: transparent; color: var(--forest); }
+@media (max-width: 850px) {
+  .mcp-scanner-card, .scanner-shell { grid-template-columns: 1fr; gap: 28px; }
+  .mcp-scanner-card .button { white-space: normal; }
+}
