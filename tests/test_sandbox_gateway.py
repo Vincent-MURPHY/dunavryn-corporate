@@ -13,13 +13,15 @@ from sandbox import serve
 def settings(mode):
     if mode == "dev":
         names = ("dunavryn-corporate-sandbox", "ats-customer-registration", "ats-developer-onboarding",
-                 "ats-customer-portal", "ats-developer-api")
+                 "ats-customer-portal", "ats-customer-portal", "ats-developer-api")
         origins = ["https://" + name + "-308629595069.europe-west1.run.app" for name in names]
     else:
         suffix = "-ppat" if mode == "private-production" else ""
         origins = ["https://dunavryn.com", f"https://ats-customer-registration{suffix}-567919253115.europe-west1.run.app",
-                   "https://developers.dunavryn.com", "https://customers.dunavryn.com", "https://developer-api.dunavryn.com"]
-    keys = ("SITE_ORIGIN", "REGISTRATION_UPSTREAM", "DEVELOPER_ORIGIN", "CUSTOMER_ORIGIN", "DEVELOPER_API_ORIGIN")
+                   "https://developers.dunavryn.com", "https://customers.dunavryn.com",
+                   "https://customers.dunavryn.com", "https://developer-api.dunavryn.com"]
+    keys = ("SITE_ORIGIN", "REGISTRATION_UPSTREAM", "DEVELOPER_ORIGIN", "CUSTOMER_ORIGIN",
+            "CUSTOMER_PORTAL_ORIGIN", "DEVELOPER_API_ORIGIN")
     return {"DUNAVRYN_SITE_ENVIRONMENT": mode} | {"DUNAVRYN_" + key: value for key, value in zip(keys, origins)}
 
 
@@ -50,6 +52,9 @@ class ConfigurationTests(unittest.TestCase):
             self.assertIn(rules.developers + "/developer-login?lang=fr", html)
             self.assertIn(rules.documentation + "/developer/docs", html)
             self.assertIn(rules.site + "/developers-fr.html", html)
+            self.assertIn(rules.customer_portal, rules.render_html(
+                '<a href="https://portal.dunavryn.com/?lang=fr">Scanner</a>'
+            ))
             if mode != "dev":
                 self.assertNotIn(".run.app", html)
             else:

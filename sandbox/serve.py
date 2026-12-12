@@ -36,6 +36,7 @@ class SiteConfig:
     registration: str
     developers: str
     customers: str
+    customer_portal: str
     documentation: str
 
     @classmethod
@@ -45,18 +46,22 @@ class SiteConfig:
             raise ValueError("Configure a supported website environment")
         urls = tuple(_origin(env.get("DUNAVRYN_" + key, "")) for key in (
             "SITE_ORIGIN", "REGISTRATION_UPSTREAM", "DEVELOPER_ORIGIN", "CUSTOMER_ORIGIN",
-            "DEVELOPER_API_ORIGIN",
+            "CUSTOMER_PORTAL_ORIGIN", "DEVELOPER_API_ORIGIN",
         ))
-        site, registration, developers, customers, documentation = map(lambda url: urlsplit(url).hostname, urls)
+        site, registration, developers, customers, customer_portal, documentation = map(
+            lambda url: urlsplit(url).hostname, urls
+        )
         if mode == "dev":
             prefix = ("dunavryn-corporate-sandbox", "ats-customer-registration", "ats-developer-onboarding",
-                      "ats-customer-portal", "ats-developer-api")
+                      "ats-customer-portal", "ats-customer-portal", "ats-developer-api")
             expected = tuple(name + "-308629595069.europe-west1.run.app" for name in prefix)
-            if (site, registration, developers, customers, documentation) != expected:
+            if (site, registration, developers, customers, customer_portal, documentation) != expected:
                 raise ValueError("DEV destinations must be approved DEV services")
         else:
             if (site != "dunavryn.com" or developers != "developers.dunavryn.com"
-                    or customers != "customers.dunavryn.com" or documentation != "developer-api.dunavryn.com"):
+                    or customers != "customers.dunavryn.com"
+                    or customer_portal != "customers.dunavryn.com"
+                    or documentation != "developer-api.dunavryn.com"):
                 raise ValueError("Production destinations must be canonical DUNAVRYN domains")
             service = "ats-customer-registration-ppat" if mode == "private-production" else "ats-customer-registration"
             if registration != service + "-567919253115.europe-west1.run.app":
@@ -72,6 +77,7 @@ class SiteConfig:
         for domain, configured in (
             ("developers.dunavryn.com", self.developers),
             ("customers.dunavryn.com", self.customers),
+            ("portal.dunavryn.com", self.customer_portal),
             ("developer-api.dunavryn.com", self.documentation),
             ("www.dunavryn.com", self.site),
             ("dunavryn.com", self.site),
