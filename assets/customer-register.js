@@ -17,12 +17,24 @@
   const status = document.getElementById("status");
   const approvalGuidance = document.getElementById("approval-guidance");
   const adminLink = document.getElementById("customer-admin-link");
+  const portalLink = document.getElementById("customer-portal-sign-in");
+  const showRegistration = document.getElementById("show-registration");
   const regButton = document.getElementById("register-submit");
   const verifyButton = document.getElementById("verify-submit");
   const resendButton = document.getElementById("resend-code");
   let details;
   let challenge = null;
   let expireAt = 0;
+  if (portalLink) {
+    const destination = new URL(portalLink.href);
+    destination.searchParams.set("lang", fr ? "fr" : "en");
+    portalLink.href = destination.href;
+  }
+  showRegistration?.addEventListener("click", () => {
+    register.hidden = false;
+    showRegistration.hidden = true;
+    document.getElementById("first").focus();
+  });
   const message = (text, error = false) => {
     status.textContent = text;
     status.className = "status " + (error ? "error" : "success");

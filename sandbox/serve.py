@@ -52,20 +52,31 @@ class SiteConfig:
             lambda url: urlsplit(url).hostname, urls
         )
         if mode == "dev":
-            expected = (
-                "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app",
-                "ats-customer-registration-308629595069.europe-west1.run.app",
+            expected_site = "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app"
+            expected_registration = "ats-customer-registration-308629595069.europe-west1.run.app"
+            approved_developers = {
                 "ats-developer-onboarding-308629595069.europe-west1.run.app",
+                "r3-devhub---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app",
+            }
+            approved_customers = {
                 "ats-customer-portal-308629595069.europe-west1.run.app",
                 "r3-008---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+                "r3-integrated---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+                "r3-002-public-url---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+            }
+            approved_documentation = {
                 "ats-developer-api-308629595069.europe-west1.run.app",
-            )
+                "r3-008---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                "r3-integrated---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                "r3-002-public-url---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+            }
             if (
-                (site, registration, developers, customers, documentation) != expected[:4] + expected[5:]
-                or customer_portal not in {
-                    expected[4],
-                    "r3-002-public-url---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
-                }
+                site != expected_site
+                or registration != expected_registration
+                or developers not in approved_developers
+                or customers not in approved_customers
+                or customer_portal not in approved_customers
+                or documentation not in approved_documentation
             ):
                 raise ValueError("DEV destinations must be approved DEV services")
         else:

@@ -19,6 +19,13 @@
 .reg-card .option input{width:18px;height:18px;flex-shrink:0;accent-color:#00865a}
 .reg-card button{border:0;background:#00865a;color:white;font-size:16px;font-weight:bold;padding:14px 22px;cursor:pointer;border-radius:5px;min-height:46px}
 .reg-card button:disabled{opacity:.55;cursor:not-allowed}
+.existing-customer,.new-customer{border:1px solid #dfe7df;border-radius:8px;padding:18px 20px;margin-bottom:18px}
+.existing-customer h2,.new-customer h2{font-size:20px;margin:0 0 7px}
+.existing-customer p{margin:0 0 14px}
+.portal-button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border-radius:5px;font-weight:700;text-decoration:none}
+.portal-button{background:#00865a;color:#fff}
+.secondary-button{background:#edf5f0;color:#174536;border:1px solid #94b5a4;cursor:pointer}
+.secondary-button:hover,.secondary-button:focus{background:#dfeee6}
 .reg-card .small{font-size:13px;color:#597066;margin:16px 0 0}
 .reg-card .status{font-weight:600;min-height:28px;margin-top:18px;overflow-wrap:anywhere}
 .reg-card .error{color:#a12032}.reg-card .success{color:#00734e}
@@ -35,7 +42,16 @@
 <h1 data-en="Register your organisation" data-fr="Enregistrer votre organisation">Register your organisation</h1>
 <p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
 <div class="reg-card">
-<form id="register-form" method="post">
+<section class="existing-customer" aria-labelledby="existing-customer-title">
+<h2 id="existing-customer-title" data-en="Already a customer?" data-fr="Déjà client ?">Already a customer?</h2>
+<p data-en="Use the Customer Portal to sign in and manage your approved access." data-fr="Utilisez le Portail client pour accéder à votre espace et gérer vos accès approuvés.">Use the Customer Portal to sign in and manage your approved access.</p>
+<a class="portal-button" id="customer-portal-sign-in" href="https://customers.dunavryn.com/?lang=en" data-en="Sign in to Customer Portal" data-fr="Se connecter au Portail client">Sign in to Customer Portal</a>
+</section>
+<section class="new-customer" aria-labelledby="new-customer-title">
+<h2 id="new-customer-title" data-en="New customer?" data-fr="Nouveau client ?">New customer?</h2>
+<button id="show-registration" type="button" class="secondary-button" data-en="Register a new customer" data-fr="Inscrire un nouveau client">Register a new customer</button>
+</section>
+<form id="register-form" method="post" hidden>
 <div class="name-fields"><div><label for="first" data-en="First name" data-fr="Prénom">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" minlength="1" maxlength="80" required></div>
 <div><label for="last" data-en="Last name" data-fr="Nom">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" minlength="1" maxlength="80" required></div></div>
 <label for="company" data-en="Organisation" data-fr="Organisation">Organisation</label>

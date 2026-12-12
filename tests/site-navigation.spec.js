@@ -82,8 +82,8 @@ const registrationOutcomes=[
   'Your organisation is already registered. Your request is awaiting approval.',
   'Votre organisation est déjà enregistrée. Votre demande est en attente de validation.']},
  {label:'approved',response:{status:'approved',existing_registration:true},messages:[
-  'Your organisation is already registered and approved. You can sign in to customer administration.',
-  "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder à votre espace d'administration client."]},
+  'Your organisation is already registered and approved. You can sign in to the Customer Portal.',
+  'Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder au Portail client.']},
  {label:'provisioning',response:{status:'provisioning',existing_registration:true},messages:[
   'Your request has been approved. We are setting up your customer portal access.',
   'Votre demande a été validée. Nous préparons votre accès au portail client.']},
@@ -104,6 +104,12 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  });
  await page.goto(base+'/register/'+(fr?'?lang=fr':''));
  await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
+ await expect(page.locator('#customer-portal-sign-in')).toBeVisible();
+ await expect(page.locator('#customer-portal-sign-in')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
+ await expect(page.locator('#register-form')).toBeHidden();
+ await expect(page.locator('#show-registration')).toBeVisible();
+ await page.locator('#show-registration').click();
+ await expect(page.locator('#register-form')).toBeVisible();
  await page.locator('#first').fill('Test');
  await page.locator('#last').fill('User');
  await page.locator('#company').fill('Example');
