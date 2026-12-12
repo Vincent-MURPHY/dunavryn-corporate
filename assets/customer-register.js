@@ -17,6 +17,11 @@
   const status = document.getElementById("status");
   const approvalGuidance = document.getElementById("approval-guidance");
   const adminLink = document.getElementById("customer-admin-link");
+  const devSite = [
+    "https://dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+    "https://dunavryn-corporate-sandbox-308629595069.europe-west1.run.app"
+  ].includes(location.origin);
+  if (devSite) adminLink.href = "https://ats-customer-portal-308629595069.europe-west1.run.app/";
   const regButton = document.getElementById("register-submit");
   const verifyButton = document.getElementById("verify-submit");
   const resendButton = document.getElementById("resend-code");
