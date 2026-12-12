@@ -60,7 +60,13 @@ class SiteConfig:
                 "r3-008---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
                 "ats-developer-api-308629595069.europe-west1.run.app",
             )
-            if (site, registration, developers, customers, customer_portal, documentation) != expected:
+            if (
+                (site, registration, developers, customers, documentation) != expected[:4] + expected[5:]
+                or customer_portal not in {
+                    expected[4],
+                    "r3-002-public-url---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+                }
+            ):
                 raise ValueError("DEV destinations must be approved DEV services")
         else:
             if (site != "dunavryn.com" or developers != "developers.dunavryn.com"
