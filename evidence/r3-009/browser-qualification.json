@@ -1,0 +1,56 @@
+{
+  "schema_version": "r3-009.browser-qualification.v1",
+  "mandatory": true,
+  "status": "passed",
+  "method": "Integrated Playwright browser against exact R2 and R3 remote origins",
+  "origins": {
+    "r2": "https://dunavryn.com",
+    "r3": "https://r3-009---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app"
+  },
+  "source_sha": "1861a18796cb3e97e3e36049e04f1a4c9a2ed78c",
+  "image_digest": "sha256:7580c220ef10cad0f3805ebe137a86973343ab312c394397352e9842a492ba1a",
+  "revision": "dunavryn-corporate-sandbox-r3-009b-1861a18",
+  "routes_checked": 53,
+  "viewports": [
+    {
+      "name": "android-mobile",
+      "width": 390,
+      "height": 900,
+      "user_agent": "Integrated browser mobile viewport",
+      "max_horizontal_overflow_px": 0
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 900,
+      "max_horizontal_overflow_px": 0
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "max_horizontal_overflow_px": 0
+    }
+  ],
+  "r2": {
+    "all_approved_routes_http_200": true,
+    "expected_new_r3_routes_http_404": [
+      "/mcp-scanner.html",
+      "/mcp-scanner-fr.html"
+    ]
+  },
+  "r3": {
+    "all_checked_routes_http_200": true,
+    "english_and_french_language_attributes_valid": true,
+    "max_horizontal_overflow_px": 0,
+    "free_mcp_scanner_navigation_pages": 49,
+    "transactional_targets_to_production": [],
+    "unexpected_console_or_page_errors": []
+  },
+  "interactions": {
+    "navigation_rendered": true,
+    "responsive_menu_rendered": true,
+    "transactional_forms_submitted": false,
+    "read_only_capture": true
+  }
+}

@@ -12,6 +12,7 @@ COPY stripe-mcp /app/site/stripe-mcp
 COPY murphy-rentals /app/site/murphy-rentals
 COPY preview /app/site/preview
 COPY prototypes /app/site/prototypes
+COPY console /app/site/console
 COPY ats-api-reference.md /app/site/ats-api-reference.md
 USER 65532:65532
 EXPOSE 8080

@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base='http://127.0.0.1:8000';
 const labs=['telecom-lab','murphy-rentals','stripe-mcp','adversarial-lab'];
-function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
+function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests','qualification'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
 for(const file of pages())test('Page '+file,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const response=await page.goto(base+'/'+file);expect(response.status()).toBe(200);

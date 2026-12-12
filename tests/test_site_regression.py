@@ -84,7 +84,10 @@ def html_pages():
     return sorted(
         path
         for path in ROOT.rglob("*.html")
-        if not any(part.startswith(".") or part == "node_modules" for part in path.relative_to(ROOT).parts)
+        if not any(
+            part.startswith(".") or part in {"node_modules", "worktrees"}
+            for part in path.relative_to(ROOT).parts
+        )
     )
 
 
