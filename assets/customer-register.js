@@ -19,6 +19,8 @@
   const adminLink = document.getElementById("customer-admin-link");
   const regButton = document.getElementById("register-submit");
   const verifyButton = document.getElementById("verify-submit");
+  const resendButton = document.getElementById("resend-code");
+  let details;
   let challenge = null;
   let expireAt = 0;
   const message = (text, error = false) => {
@@ -46,6 +48,30 @@
     }
     return result;
   };
+  const sendCode = async () => {
+    regButton.disabled = true;
+    if (resendButton) resendButton.disabled = true;
+    message(fr ? "Envoi du code en cours…" : "Sending verification code…");
+    try {
+      const result = await submit("/v1/customers/register", details);
+      if (!/^[a-f0-9]{64}$/.test(result.challenge || "")) {
+        throw Error(fr ? "Réponse du serveur invalide." : "Unexpected server response.");
+      }
+      challenge = result.challenge;
+      expireAt = Date.now() + 600000;
+      register.hidden = true;
+      verify.hidden = false;
+      const otp = document.getElementById("otp");
+      otp.value = "";
+      otp.focus();
+      message(fr ? "Code envoyé. Vérifiez votre messagerie." : "Code sent. Check your email.");
+    } catch (error) {
+      message(error.message || (fr ? "Connexion impossible." : "Could not connect."), true);
+    } finally {
+      regButton.disabled = false;
+      if (resendButton) resendButton.disabled = false;
+    }
+  };
   register.addEventListener("submit", async event => {
     event.preventDefault();
     const products = [...register.querySelectorAll('input[name="products"]:checked')].map(node => node.value);
@@ -53,32 +79,23 @@
       message(fr ? "Sélectionnez au moins une fonctionnalité." : "Select at least one capability.", true);
       return;
     }
-    regButton.disabled = true;
-    message(fr ? "Envoi du code en cours…" : "Sending verification code…");
-    try {
-      const result = await submit("/v1/customers/register", {
-        first_name: document.getElementById("first").value.trim(),
-        last_name: document.getElementById("last").value.trim(),
-        organisation_name: document.getElementById("company").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        products,
-        locale: fr ? "fr" : "en"
-      });
-      if (!/^[a-f0-9]{64}$/.test(result.challenge || "")) throw Error(fr ? "Réponse du serveur invalide." : "Unexpected server response.");
-      challenge = result.challenge;
-      expireAt = Date.now() + 600000;
-      register.hidden = true;
-      verify.hidden = false;
-      document.getElementById("otp").focus();
-      message(fr ? "Code envoyé. Vérifiez votre messagerie." : "Code sent. Check your email.");
-    } catch (error) {
-      message(error.message || (fr ? "Connexion impossible." : "Could not connect."), true);
-    } finally { regButton.disabled = false; }
+    details = {
+      first_name: document.getElementById("first").value.trim(),
+      last_name: document.getElementById("last").value.trim(),
+      organisation_name: document.getElementById("company").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      products,
+      locale: fr ? "fr" : "en"
+    };
+    await sendCode();
+  });
+  resendButton?.addEventListener("click", async () => {
+    if (details) await sendCode();
   });
   verify.addEventListener("submit", async event => {
     event.preventDefault();
     if (!challenge || Date.now() >= expireAt) {
-      message(fr ? "Code expiré. Actualisez la page." : "Code expired. Refresh the page.", true);
+      message(fr ? "Code expiré. Demandez un nouveau code." : "Code expired. Request a new code.", true);
       return;
     }
     verifyButton.disabled = true;
