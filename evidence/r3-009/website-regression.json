@@ -1,6 +1,6 @@
 {
   "schema_version": "r3-009.website-regression.v1",
-  "captured_at": "2026-12-12T18:02:54.674131+00:00",
+  "captured_at": "2026-12-12T18:05:21.254427+00:00",
   "baseline": {
     "origin": "https://dunavryn.com",
     "captured_at": "2026-12-12T17:57:42.122903+00:00",
@@ -66,9 +66,9 @@
   "candidate": {
     "origin": "https://r3-009---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
     "route_count": 57,
-    "source_sha": "1861a18796cb3e97e3e36049e04f1a4c9a2ed78c",
-    "image_digest": "sha256:7580c220ef10cad0f3805ebe137a86973343ab312c394397352e9842a492ba1a",
-    "revision": "dunavryn-corporate-sandbox-r3-009b-1861a18"
+    "source_sha": "7f6c5152ca8adf2aa710920ee17a3e779345f35d",
+    "image_digest": "sha256:b4d134d87d5cce75e8f4dd11931a6209314bc110729cf47d3b9abaaf9935980f",
+    "revision": "dunavryn-corporate-sandbox-r3-009-7f6c515"
   },
   "summary": {
     "r2_routes": 55,
@@ -549,9 +549,9 @@
       "r2": "https://dunavryn.com",
       "r3": "https://r3-009---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app"
     },
-    "source_sha": "1861a18796cb3e97e3e36049e04f1a4c9a2ed78c",
-    "image_digest": "sha256:7580c220ef10cad0f3805ebe137a86973343ab312c394397352e9842a492ba1a",
-    "revision": "dunavryn-corporate-sandbox-r3-009b-1861a18",
+    "source_sha": "7f6c5152ca8adf2aa710920ee17a3e779345f35d",
+    "image_digest": "sha256:b4d134d87d5cce75e8f4dd11931a6209314bc110729cf47d3b9abaaf9935980f",
+    "revision": "dunavryn-corporate-sandbox-r3-009-7f6c515",
     "routes_checked": 53,
     "viewports": [
       {
@@ -587,7 +587,9 @@
       "max_horizontal_overflow_px": 0,
       "free_mcp_scanner_navigation_pages": 49,
       "transactional_targets_to_production": [],
-      "unexpected_console_or_page_errors": []
+      "unexpected_console_or_page_errors": [],
+      "candidate_revision": "dunavryn-corporate-sandbox-r3-009-7f6c515",
+      "candidate_image_digest": "sha256:b4d134d87d5cce75e8f4dd11931a6209314bc110729cf47d3b9abaaf9935980f"
     },
     "interactions": {
       "navigation_rendered": true,
@@ -20891,7 +20893,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 155.12,
+        "duration_ms": 174.04,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -21623,7 +21625,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 131.28,
+        "duration_ms": 119.43,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -21852,7 +21854,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 139.09,
+        "duration_ms": 108.82,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -22081,7 +22083,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 100.68,
+        "duration_ms": 105.01,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -22283,7 +22285,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 115.73,
+        "duration_ms": 111.89,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -22485,7 +22487,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 106.93,
+        "duration_ms": 113.13,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -22687,7 +22689,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 112.93,
+        "duration_ms": 119.5,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -22889,7 +22891,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 107.72,
+        "duration_ms": 110.57,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -23089,7 +23091,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 103.16,
+        "duration_ms": 104.18,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -23289,7 +23291,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 118.69,
+        "duration_ms": 122.63,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -23919,7 +23921,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 114.99,
+        "duration_ms": 114.96,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -24549,7 +24551,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 116.53,
+        "duration_ms": 112.14,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -25079,7 +25081,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 127.63,
+        "duration_ms": 130.17,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -25609,7 +25611,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 117.22,
+        "duration_ms": 118.92,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -25804,7 +25806,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 127.71,
+        "duration_ms": 140.35,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -26504,7 +26506,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 112.89,
+        "duration_ms": 211.98,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -27204,7 +27206,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 114.11,
+        "duration_ms": 136.22,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -27544,7 +27546,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 107.58,
+        "duration_ms": 107.61,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -27781,7 +27783,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 101.87,
+        "duration_ms": 132.32,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -28019,7 +28021,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 104.83,
+        "duration_ms": 116.77,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -28168,7 +28170,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 109.96,
+        "duration_ms": 116.0,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -28508,7 +28510,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 122.04,
+        "duration_ms": 103.55,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -28847,7 +28849,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 148.84
+        "duration_ms": 125.33
       },
       "/docs/openapi.json": {
         "path": "/docs/openapi.json",
@@ -28865,7 +28867,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 136.68
+        "duration_ms": 108.49
       },
       "/docs/quickstart.html": {
         "path": "/docs/quickstart.html",
@@ -28884,7 +28886,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 117.84,
+        "duration_ms": 108.52,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -29014,7 +29016,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 102.88,
+        "duration_ms": 103.53,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -29151,7 +29153,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 100.63,
+        "duration_ms": 111.8,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -29307,7 +29309,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 116.89,
+        "duration_ms": 119.35,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -29792,7 +29794,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 113.33,
+        "duration_ms": 109.81,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -30277,7 +30279,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 107.98,
+        "duration_ms": 118.09,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -30812,7 +30814,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 140.33,
+        "duration_ms": 130.09,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -31347,7 +31349,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 134.76,
+        "duration_ms": 126.07,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -32079,7 +32081,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 134.6,
+        "duration_ms": 131.83,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -32811,7 +32813,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 109.15,
+        "duration_ms": 109.41,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -33298,7 +33300,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 122.13,
+        "duration_ms": 130.12,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -33785,7 +33787,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 113.56,
+        "duration_ms": 108.69,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -34265,7 +34267,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 136.68,
+        "duration_ms": 137.48,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -34745,7 +34747,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 112.71,
+        "duration_ms": 108.87,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -35000,7 +35002,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 104.63,
+        "duration_ms": 110.94,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -35255,7 +35257,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 121.89,
+        "duration_ms": 103.87,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -35759,7 +35761,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 107.06,
+        "duration_ms": 108.67,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -36263,7 +36265,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 109.69,
+        "duration_ms": 123.67,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -36444,7 +36446,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 111.66,
+        "duration_ms": 126.5,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -36783,7 +36785,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 107.68,
+        "duration_ms": 120.93,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -37292,7 +37294,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 106.65,
+        "duration_ms": 115.71,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -37800,7 +37802,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 140.68
+        "duration_ms": 114.62
       },
       "/signal-fr.html": {
         "path": "/signal-fr.html",
@@ -37819,7 +37821,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 117.74,
+        "duration_ms": 188.82,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -38337,7 +38339,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 120.58,
+        "duration_ms": 268.35,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -38854,7 +38856,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 108.67
+        "duration_ms": 115.62
       },
       "/solutions-fr.html": {
         "path": "/solutions-fr.html",
@@ -38873,7 +38875,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 103.92,
+        "duration_ms": 133.03,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -39452,7 +39454,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 112.09,
+        "duration_ms": 144.89,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -40031,7 +40033,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 107.7,
+        "duration_ms": 137.42,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -40259,7 +40261,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 108.4,
+        "duration_ms": 137.37,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -40487,7 +40489,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 117.11,
+        "duration_ms": 131.02,
         "inventory": {
           "lang": "fr",
           "tag_counts": {
@@ -41040,7 +41042,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 114.39,
+        "duration_ms": 116.59,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -41593,7 +41595,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 140.37,
+        "duration_ms": 128.93,
         "inventory": {
           "lang": "en",
           "tag_counts": {
@@ -41953,7 +41955,7 @@
           "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'"
         },
         "error": "",
-        "duration_ms": 116.32,
+        "duration_ms": 108.71,
         "inventory": {
           "lang": "fr",
           "tag_counts": {

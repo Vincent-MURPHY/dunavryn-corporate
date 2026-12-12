@@ -7,9 +7,9 @@
     "r2": "https://dunavryn.com",
     "r3": "https://r3-009---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app"
   },
-  "source_sha": "1861a18796cb3e97e3e36049e04f1a4c9a2ed78c",
-  "image_digest": "sha256:7580c220ef10cad0f3805ebe137a86973343ab312c394397352e9842a492ba1a",
-  "revision": "dunavryn-corporate-sandbox-r3-009b-1861a18",
+  "source_sha": "7f6c5152ca8adf2aa710920ee17a3e779345f35d",
+  "image_digest": "sha256:b4d134d87d5cce75e8f4dd11931a6209314bc110729cf47d3b9abaaf9935980f",
+  "revision": "dunavryn-corporate-sandbox-r3-009-7f6c515",
   "routes_checked": 53,
   "viewports": [
     {
@@ -45,7 +45,9 @@
     "max_horizontal_overflow_px": 0,
     "free_mcp_scanner_navigation_pages": 49,
     "transactional_targets_to_production": [],
-    "unexpected_console_or_page_errors": []
+    "unexpected_console_or_page_errors": [],
+    "candidate_revision": "dunavryn-corporate-sandbox-r3-009-7f6c515",
+    "candidate_image_digest": "sha256:b4d134d87d5cce75e8f4dd11931a6209314bc110729cf47d3b9abaaf9935980f"
   },
   "interactions": {
     "navigation_rendered": true,
