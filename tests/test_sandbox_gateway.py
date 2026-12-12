@@ -13,8 +13,9 @@ from sandbox import serve
 def settings(mode):
     if mode == "dev":
         names = ("dunavryn-corporate-sandbox", "ats-customer-registration", "ats-developer-onboarding",
-                 "ats-customer-portal", "ats-customer-portal", "ats-developer-api")
+                 "ats-customer-portal", "ats-developer-api")
         origins = ["https://" + name + "-308629595069.europe-west1.run.app" for name in names]
+        origins.insert(4, "https://r3-008---ats-customer-portal-k3cxcbcyxq-ew.a.run.app")
     else:
         suffix = "-ppat" if mode == "private-production" else ""
         origins = ["https://dunavryn.com", f"https://ats-customer-registration{suffix}-567919253115.europe-west1.run.app",

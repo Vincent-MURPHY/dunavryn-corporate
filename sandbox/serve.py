@@ -52,9 +52,14 @@ class SiteConfig:
             lambda url: urlsplit(url).hostname, urls
         )
         if mode == "dev":
-            prefix = ("dunavryn-corporate-sandbox", "ats-customer-registration", "ats-developer-onboarding",
-                      "ats-customer-portal", "ats-customer-portal", "ats-developer-api")
-            expected = tuple(name + "-308629595069.europe-west1.run.app" for name in prefix)
+            expected = (
+                "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app",
+                "ats-customer-registration-308629595069.europe-west1.run.app",
+                "ats-developer-onboarding-308629595069.europe-west1.run.app",
+                "ats-customer-portal-308629595069.europe-west1.run.app",
+                "r3-008---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+                "ats-developer-api-308629595069.europe-west1.run.app",
+            )
             if (site, registration, developers, customers, customer_portal, documentation) != expected:
                 raise ValueError("DEV destinations must be approved DEV services")
         else:
