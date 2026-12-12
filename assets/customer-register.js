@@ -11,12 +11,16 @@
     document.documentElement.lang = "fr";
     document.title = "Inscription | DUNAVRYN";
     document.querySelectorAll("[data-fr]").forEach(node => { node.textContent = node.dataset.fr; });
+    document.querySelector("nav .brand").href = "/index-fr.html";
   }
   const register = document.getElementById("register-form");
   const verify = document.getElementById("verify-form");
   const status = document.getElementById("status");
   const approvalGuidance = document.getElementById("approval-guidance");
   const adminLink = document.getElementById("customer-admin-link");
+  const destination = new URL(adminLink.href);
+  destination.searchParams.set("lang", fr ? "fr" : "en");
+  adminLink.href = destination.href;
   const regButton = document.getElementById("register-submit");
   const verifyButton = document.getElementById("verify-submit");
   const resendButton = document.getElementById("resend-code");
@@ -109,9 +113,6 @@
       message(outcome.message);
       if (outcome.approved) {
         approvalGuidance.hidden = true;
-        const destination = new URL(adminLink.href);
-        destination.searchParams.set("lang", fr ? "fr" : "en");
-        adminLink.href = destination.href;
       }
     } catch (error) {
       message(error.message || (fr ? "Vérification impossible." : "Verification failed."), true);

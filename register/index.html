@@ -5,9 +5,13 @@
 <link rel="canonical" href="https://dunavryn.com/register/">
 <link rel="stylesheet" href="/assets/site.css?v=header20261204b">
 <style>
-.reg-layout{max-width:660px;width:calc(100% - 32px);margin:56px auto 80px}
+.reg-layout{max-width:660px;width:calc(100% - 32px);margin:24px auto 56px}
 .reg-layout h1{font-size:clamp(34px,6vw,54px);letter-spacing:-1.6px}
-.reg-layout p{color:#496257}
+.reg-layout p{color:#496257;overflow-wrap:anywhere}
+.reg-sign-in{margin:22px 0}
+.reg-sign-in a,.reg-start>summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.reg-start>summary{cursor:pointer;padding:9px 14px;border:1px solid #bbc9c1;border-radius:6px;margin-bottom:12px}
+.reg-start>summary:focus-visible,.reg-sign-in a:focus-visible{outline:2px solid #00865a;outline-offset:3px}
 .reg-card{background:white;border:1px solid #dfe7df;border-radius:12px;padding:clamp(22px,5vw,36px);box-shadow:0 12px 32px #12382e0a}
 .reg-card label{display:block;font-weight:650;font-size:14px;margin:18px 0 7px}
 .reg-card input[type=text],.reg-card input[type=email]{display:block;width:100%;padding:12px 14px;font-size:16px;border:1px solid #bbc9c1;border-radius:6px;min-height:44px;background:white;color:#17221e}
@@ -25,16 +29,22 @@
 .reg-card [hidden]{display:none}
 .reg-languages{display:flex;justify-content:flex-end;gap:18px;margin:0 0 22px}
 .reg-languages a{font-weight:700}
-@media(max-width:500px){.name-fields{grid-template-columns:1fr;gap:0}.reg-layout{margin-top:32px}.reg-card{padding:22px}}
+@media(max-width:500px){.name-fields{grid-template-columns:1fr;gap:0}.reg-layout{margin-top:16px}.reg-card{padding:22px}}
 </style>
-<script defer src="/assets/runtime-config.js?v=r2-runtime"></script><script defer src="/assets/customer-registration-result.js?v=r2-onboarding-stability-2"></script><script defer src="/assets/customer-register.js?v=r2-onboarding-stability-2"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
+<script defer src="/assets/runtime-config.js?v=r2-runtime"></script><script defer src="/assets/customer-registration-result.js?v=r2-onboarding-stability-2"></script><script defer src="/assets/customer-register.js?v=r3-customer-access"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
 <body><header><nav class="wrap"><a class="brand" href="/"><img src="/assets/dunavryn-mark.svg" width="37" height="37" alt="">DUNAVRYN</a><div class="links"><a href="/technology.html">Technology</a><a href="/developers.html">Developers</a><a href="/company.html">Company</a></div></nav></header>
 <main class="reg-layout">
 <div class="reg-languages"><a href="/register/" id="en-lang" lang="en">English</a><a href="/register/?lang=fr" id="fr-lang" lang="fr">Français</a></div>
 <p class="eyebrow">DUNAVRYN / CUSTOMER ACCESS</p>
-<h1 data-en="Register your organisation" data-fr="Enregistrer votre organisation">Register your organisation</h1>
-<p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
+<h1 data-en="Customer access" data-fr="Accès client">Customer access</h1>
+<section class="reg-sign-in" aria-labelledby="returning-customer">
+<h2 id="returning-customer" data-en="Existing customer" data-fr="Client existant">Existing customer</h2>
+<a id="customer-admin-link" class="button" href="https://customers.dunavryn.com/?lang=en" data-en="Sign in to customer administration" data-fr="Accéder à l’administration client">Sign in to customer administration</a>
+</section>
+<details class="reg-start" id="registration">
+<summary data-en="Register as a new customer" data-fr="Créer un compte client">Register as a new customer</summary>
 <div class="reg-card">
+<p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
 <form id="register-form" method="post">
 <div class="name-fields"><div><label for="first" data-en="First name" data-fr="Prénom">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" minlength="1" maxlength="80" required></div>
 <div><label for="last" data-en="Last name" data-fr="Nom">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" minlength="1" maxlength="80" required></div></div>
@@ -60,5 +70,5 @@
 <p id="status" class="status" role="status" aria-live="polite"></p>
 </div>
 <p id="approval-guidance" style="font-size:14px;margin-top:22px" data-en="Customer console access is provided separately after approval." data-fr="L’accès à la console client est fourni séparément après validation.">Customer console access is provided separately after approval.</p>
-<p><a id="customer-admin-link" href="https://customers.dunavryn.com/" data-en="Sign in to customer administration" data-fr="Accéder à l’administration client">Sign in to customer administration</a></p>
+</details>
 </main></body></html>

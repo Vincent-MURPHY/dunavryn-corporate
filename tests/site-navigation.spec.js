@@ -103,7 +103,12 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
   await route.fulfill({headers:{'access-control-allow-origin':'*'},json:requests.length===1?{challenge:'a'.repeat(64)}:outcome.response});
  });
  await page.goto(base+'/register/'+(fr?'?lang=fr':''));
- await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
+ await expect(page.locator('h1')).toHaveText(fr?'Accès client':'Customer access');
+ await expect(page.locator('#customer-admin-link')).toBeVisible();
+ await expect(page.locator('#customer-admin-link')).toHaveAttribute('href','https://customers.dunavryn.com/?lang='+(fr?'fr':'en'));
+ await expect(page.locator('#register-form')).toBeHidden();
+ await page.locator('#registration summary').click();
+ await expect(page.locator('#register-form')).toBeVisible();
  await page.locator('#first').fill('Test');
  await page.locator('#last').fill('User');
  await page.locator('#company').fill('Example');
