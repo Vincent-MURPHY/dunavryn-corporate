@@ -15,6 +15,8 @@
   const register = document.getElementById("register-form");
   const verify = document.getElementById("verify-form");
   const status = document.getElementById("status");
+  const approvalGuidance = document.getElementById("approval-guidance");
+  const adminLink = document.getElementById("customer-admin-link");
   const regButton = document.getElementById("register-submit");
   const verifyButton = document.getElementById("verify-submit");
   let challenge = null;
@@ -84,11 +86,16 @@
       const result = await submit("/v1/customers/verify-email", {
         challenge, code: document.getElementById("otp").value.trim()
       });
-      if (result.status !== "pending_approval") throw Error(fr ? "Réponse du serveur invalide." : "Unexpected server response.");
       challenge = null;
       verify.hidden = true;
-      message(fr ? "Adresse vérifiée. Votre demande est enregistrée et en attente de validation. Aucun accès API n’a été activé." :
-        "Email verified. Your request is recorded and awaiting approval. No API access has been activated.");
+      const outcome = window.dunavrynRegistrationResult(result, fr);
+      message(outcome.message);
+      if (outcome.approved) {
+        approvalGuidance.hidden = true;
+        const destination = new URL(adminLink.href);
+        destination.searchParams.set("lang", fr ? "fr" : "en");
+        adminLink.href = destination.href;
+      }
     } catch (error) {
       message(error.message || (fr ? "Vérification impossible." : "Verification failed."), true);
     } finally { verifyButton.disabled = false; }

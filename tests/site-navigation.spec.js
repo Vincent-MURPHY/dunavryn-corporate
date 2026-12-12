@@ -74,12 +74,27 @@ for(const width of [390,1440])test('Customer registration navigation on all shar
  }
 });
 
-for(const fr of [false,true])test('Customer registration verification and approval '+(fr?'fr':'en'),async({page})=>{
+const registrationOutcomes=[
+ {label:'new',response:{status:'pending_approval',existing_registration:false},messages:[
+  'Your email has been verified. Your registration is awaiting approval.',
+  "Votre adresse e-mail a été vérifiée. Votre demande d'inscription est en attente de validation."]},
+ {label:'pending',response:{status:'pending_approval',existing_registration:true},messages:[
+  'Your organisation is already registered. Your request is awaiting approval.',
+  'Votre organisation est déjà enregistrée. Votre demande est en attente de validation.']},
+ {label:'approved',response:{status:'approved',existing_registration:true},messages:[
+  'Your organisation is already registered and approved. You can sign in to customer administration.',
+  "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder à votre espace d'administration client."]},
+ {label:'suspended',response:{status:'suspended',existing_registration:true},messages:[
+  'Your email has been verified. Contact DUNAVRYN about your registration.',
+  'Votre adresse e-mail a été vérifiée. Contactez DUNAVRYN pour connaître la suite de votre demande.']}
+];
+for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
+ 'Customer registration verification '+outcome.label+' '+(fr?'fr':'en'),async({page})=>{
  const requests=[];
  await page.route('**/v1/customers/*',async route=>{
   const request=route.request();
   requests.push({url:new URL(request.url()).pathname,body:request.postDataJSON()});
-  await route.fulfill({headers:{'access-control-allow-origin':'*'},json:requests.length===1?{challenge:'a'.repeat(64)}:{status:'pending_approval'}});
+  await route.fulfill({headers:{'access-control-allow-origin':'*'},json:requests.length===1?{challenge:'a'.repeat(64)}:outcome.response});
  });
  await page.goto(base+'/register/'+(fr?'?lang=fr':''));
  await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
@@ -93,8 +108,11 @@ for(const fr of [false,true])test('Customer registration verification and approv
  expect(requests[0]).toEqual({url:'/v1/customers/register',body:{first_name:'Test',last_name:'User',organisation_name:'Example',email:'test@example.invalid',products:['ATS','ASE'],locale:fr?'fr':'en'}});
  await page.locator('#otp').fill('123456');
  await page.locator('#verify-submit').click();
- await expect(page.locator('#status')).toContainText(fr?'en attente de validation':'awaiting approval');
- await expect(page.locator('#status')).toContainText(fr?'Aucun accès API':'No API access');
+ await expect(page.locator('#status')).toHaveText(outcome.messages[Number(fr)]);
+ if(outcome.label==='approved'){
+  await expect(page.locator('#approval-guidance')).toBeHidden();
+  await expect(page.locator('#customer-admin-link')).toHaveAttribute('href','https://customers.dunavryn.com/?lang='+(fr?'fr':'en'));
+ }
  expect(requests[1]).toEqual({url:'/v1/customers/verify-email',body:{challenge:'a'.repeat(64),code:'123456'}});
 });
 
