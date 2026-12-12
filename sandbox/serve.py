@@ -52,7 +52,10 @@ class SiteConfig:
             lambda url: urlsplit(url).hostname, urls
         )
         if mode == "dev":
-            expected_site = "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app"
+            approved_sites = {
+                "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app",
+                "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+            }
             expected_registration = "ats-customer-registration-308629595069.europe-west1.run.app"
             approved_developers = {
                 "ats-developer-onboarding-308629595069.europe-west1.run.app",
@@ -71,7 +74,7 @@ class SiteConfig:
                 "r3-002-public-url---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
             }
             if (
-                site != expected_site
+                site not in approved_sites
                 or registration != expected_registration
                 or developers not in approved_developers
                 or customers not in approved_customers
