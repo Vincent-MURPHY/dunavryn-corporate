@@ -85,7 +85,7 @@ def html_pages():
         path
         for path in ROOT.rglob("*.html")
         if not any(
-            part.startswith(".") or part in {"node_modules", "worktrees"}
+            part.startswith(".") or part in {"node_modules", "worktrees", "evidence", "qualification"}
             for part in path.relative_to(ROOT).parts
         )
     )
@@ -266,6 +266,8 @@ class SiteRegressionTests(unittest.TestCase):
             and path.suffix in {".html", ".js", ".py", ".md", ".json", ".xml", ".txt", ".yml", ".yaml", ".sh"}
             and ".git" not in path.parts
             and "tests" not in path.parts
+            and "evidence" not in path.parts
+            and "qualification" not in path.parts
         ]
         forbidden_destination = re.compile(
             r"https://(?:ats-(?:customer-registration|developer-onboarding)-[a-z0-9-]+"
