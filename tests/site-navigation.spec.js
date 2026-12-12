@@ -124,6 +124,7 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  if(outcome.label==='approved'){
   await expect(page.locator('#approval-guidance')).toBeHidden();
   await expect(page.locator('#customer-admin-link')).toHaveAttribute('href','https://customers.dunavryn.com/?lang='+(fr?'fr':'en'));
+  await expect(page.locator('#customer-admin-link')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
  }
  expect(requests[1]).toEqual({url:'/v1/customers/verify-email',body:{challenge:'a'.repeat(64),code:'123456'}});
 });
