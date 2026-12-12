@@ -84,6 +84,12 @@ const registrationOutcomes=[
  {label:'approved',response:{status:'approved',existing_registration:true},messages:[
   'Your organisation is already registered and approved. You can sign in to customer administration.',
   "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder à votre espace d'administration client."]},
+ {label:'provisioning',response:{status:'provisioning',existing_registration:true},messages:[
+  'Your request has been approved. We are setting up your customer portal access.',
+  'Votre demande a été validée. Nous préparons votre accès au portail client.']},
+ {label:'expired',response:{status:'licence_expired',existing_registration:true},messages:[
+  'Your customer licence has expired. Contact DUNAVRYN to renew it.',
+  'Votre licence client a expiré. Contactez DUNAVRYN pour la renouveler.']},
  {label:'suspended',response:{status:'suspended',existing_registration:true},messages:[
   'Your email has been verified. Contact DUNAVRYN about your registration.',
   'Votre adresse e-mail a été vérifiée. Contactez DUNAVRYN pour connaître la suite de votre demande.']}
