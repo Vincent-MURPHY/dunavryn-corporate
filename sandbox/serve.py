@@ -52,11 +52,18 @@ class SiteConfig:
             lambda url: urlsplit(url).hostname, urls
         )
         if mode == "dev":
-            approved_sites = {
-                "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app",
-                "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
-            }
             expected_registration = "ats-customer-registration-308629595069.europe-west1.run.app"
+            if site == "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app":
+                customer = "r3-stabilization---ats-customer-portal-k3cxcbcyxq-ew.a.run.app"
+                if (registration, developers, customers, customer_portal, documentation) != (
+                    expected_registration,
+                    "r3-stabilization---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app",
+                    customer,
+                    customer,
+                    "r3-stabilization---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                ):
+                    raise ValueError("The R3 corporate entry requires the stabilization destinations")
+                return cls(mode, *urls)
             approved_developers = {
                 "ats-developer-onboarding-308629595069.europe-west1.run.app",
                 "r3-devhub---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app",
@@ -74,7 +81,7 @@ class SiteConfig:
                 "r3-002-public-url---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
             }
             if (
-                site not in approved_sites
+                site != "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app"
                 or registration != expected_registration
                 or developers not in approved_developers
                 or customers not in approved_customers

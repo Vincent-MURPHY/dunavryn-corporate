@@ -25,10 +25,11 @@
   let details;
   let challenge = null;
   let expireAt = 0;
-  if (portalLink) {
-    const destination = new URL(portalLink.href);
+  for (const link of [portalLink, adminLink]) {
+    if (!link) continue;
+    const destination = new URL(link.href);
     destination.searchParams.set("lang", fr ? "fr" : "en");
-    portalLink.href = destination.href;
+    link.href = destination.href;
   }
   showRegistration?.addEventListener("click", () => {
     register.hidden = false;
@@ -119,12 +120,7 @@
       verify.hidden = true;
       const outcome = window.dunavrynRegistrationResult(result, fr);
       message(outcome.message);
-      if (outcome.approved) {
-        approvalGuidance.hidden = true;
-        const destination = new URL(adminLink.href);
-        destination.searchParams.set("lang", fr ? "fr" : "en");
-        adminLink.href = destination.href;
-      }
+      if (outcome.approved) approvalGuidance.hidden = true;
     } catch (error) {
       message(error.message || (fr ? "Vérification impossible." : "Verification failed."), true);
     } finally { verifyButton.disabled = false; }

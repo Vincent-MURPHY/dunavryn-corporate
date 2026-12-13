@@ -106,6 +106,9 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
  await expect(page.locator('#customer-portal-sign-in')).toBeVisible();
  await expect(page.locator('#customer-portal-sign-in')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
+ const portalDestination='https://customers.dunavryn.com/?lang='+(fr?'fr':'en');
+ await expect(page.locator('#customer-portal-sign-in')).toHaveAttribute('href',portalDestination);
+ await expect(page.locator('#customer-admin-link')).toHaveAttribute('href',portalDestination);
  await expect(page.locator('#register-form')).toBeHidden();
  await expect(page.locator('#show-registration')).toBeVisible();
  await page.locator('#show-registration').click();

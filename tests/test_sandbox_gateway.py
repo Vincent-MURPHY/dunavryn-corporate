@@ -44,6 +44,34 @@ class ConfigurationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 serve.SiteConfig.load(settings("production") | {"DUNAVRYN_SITE_ORIGIN": value})
 
+    def test_stabilization_entry_pins_both_customer_links_and_developer_destinations(self):
+        customer = "https://r3-stabilization---ats-customer-portal-k3cxcbcyxq-ew.a.run.app"
+        developer = "https://r3-stabilization---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app"
+        docs = "https://r3-stabilization---ats-developer-api-k3cxcbcyxq-ew.a.run.app"
+        env = settings("dev") | {
+            "DUNAVRYN_SITE_ORIGIN": "https://r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+            "DUNAVRYN_CUSTOMER_ORIGIN": customer,
+            "DUNAVRYN_CUSTOMER_PORTAL_ORIGIN": customer,
+            "DUNAVRYN_DEVELOPER_ORIGIN": developer,
+            "DUNAVRYN_DEVELOPER_API_ORIGIN": docs,
+        }
+        rules = serve.SiteConfig.load(env)
+        root = Path(__file__).resolve().parents[1]
+        html = rules.render_html((root / "register/index.html").read_text())
+        self.assertIn(f'id="customer-portal-sign-in" href="{customer}/?lang=en"', html)
+        self.assertIn(f'id="customer-admin-link" href="{customer}/"', html)
+        for locale in ("", "-fr"):
+            html = rules.render_html((root / f"developers{locale}.html").read_text())
+            self.assertIn(developer + "/developer-login", html)
+            self.assertIn(docs + "/developer/docs", html)
+        for setting in ("CUSTOMER_ORIGIN", "CUSTOMER_PORTAL_ORIGIN", "DEVELOPER_ORIGIN", "DEVELOPER_API_ORIGIN"):
+            name = "DUNAVRYN_" + setting
+            for stale in (settings("dev")[name], env[name].replace("r3-stabilization", "r3-integrated")):
+                with self.subTest(setting=setting, stale=stale), self.assertRaises(ValueError):
+                    serve.SiteConfig.load(env | {name: stale})
+        self.assertIn(settings("dev")["DUNAVRYN_CUSTOMER_ORIGIN"],
+                      config("dev").render_html((root / "register/index.html").read_text()))
+
     def test_bilingual_navigation_and_seo_use_the_selected_origins(self):
         source = (Path(__file__).resolve().parents[1] / "developers-fr.html").read_text()
         for mode in ("dev", "private-production", "production"):
