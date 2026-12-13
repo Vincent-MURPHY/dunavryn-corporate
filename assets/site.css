@@ -103,6 +103,9 @@ body > .utility{display:none!important}body > header{border-bottom:1px solid #d8
 
 /* Neutral language selectors */
 header nav .lang-current,header nav .lang-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:34px;padding:0;border:1px solid currentColor;border-radius:0;background:transparent;flex-shrink:0;text-decoration:none}header nav .lang-current{border-width:2px}header nav .lang-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.links .signin-menu>summary{background:var(--forest);color:var(--ivory)!important;padding:9px 13px;border:1px solid var(--forest);font-weight:700}
+.links .signin-menu>div{min-width:220px;border-color:var(--forest)}
+.links .signin-menu>div a{color:var(--forest)}
 
 
 /* Consistent, persistent corporate masthead. No fixed-content overlap. */

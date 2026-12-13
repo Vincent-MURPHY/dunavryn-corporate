@@ -74,6 +74,18 @@ for(const width of [390,1440])test('Customer registration navigation on all shar
  }
 });
 
+for(const fr of [false,true])for(const width of [390,1440])test('Authenticated portal navigation '+(fr?'fr':'en')+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto(base+'/'+(fr?'index-fr.html':'index.html'));
+ if(width<1051)await page.locator('header .mobile-toggle').click();
+ const menu=page.locator('header .links > details').filter({has:page.locator('summary').getByText(fr?'Se connecter':'Sign in',{exact:true})});
+ await menu.locator(':scope > summary').click();
+ await expect(menu.getByRole('link',{name:fr?'Portail développeur':'Developer Portal',exact:true})).toHaveAttribute('href','https://developers.dunavryn.com/');
+ await expect(menu.getByRole('link',{name:fr?'Espace client':'Customer Portal',exact:true})).toHaveAttribute('href','https://customers.dunavryn.com/');
+ await expect(menu.locator('a')).toHaveCount(2);
+ await expect(page.locator('header a[href*="founder"],header a[href*="admin"]')).toHaveCount(0);
+});
+
 const registrationOutcomes=[
  {label:'new',response:{status:'pending_approval',existing_registration:false},messages:[
   'Your email has been verified. Your registration is awaiting approval.',

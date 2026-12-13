@@ -30,12 +30,38 @@
   const company=submenu(fr?'Entreprise':'Company',[
     ['/company'+(fr?'-fr':'')+'.html',fr?'À propos':'About us'],
     ['/investors'+(fr?'-fr':'')+'.html',fr?'Investisseurs':'Investors']]);
+  const signIn=submenu(fr?'Se connecter':'Sign in',[
+    ['https://developers.dunavryn.com/',fr?'Portail développeur':'Developer Portal'],
+    ['https://customers.dunavryn.com/',fr?'Espace client':'Customer Portal']]).replace('<details>','<details class="signin-menu">');
   nav.innerHTML='<a class="brand" href="/'+(fr?'index-fr.html':'')+'"><img src="/assets/dunavryn-mark.svg" alt="">DUNAVRYN</a>'
-      +'<div class="links">'+platform+solutions+link('/technology'+(fr?'-fr':'')+'.html',fr?'Technologie':'Technology')+resources+company+'</div>'
+      +'<div class="links">'+platform+solutions+link('/technology'+(fr?'-fr':'')+'.html',fr?'Technologie':'Technology')+resources+company+signIn+'</div>'
       +(fr?'<a class="lang-switch" href="/index.html" lang="en" hreflang="en" aria-label="English">EN</a><span class="lang-current" aria-current="true">FR</span>':'<span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="/index-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a>');
   const explicit=current.querySelector('.lang-switch');
   if(explicit){const generated=nav.querySelector('.lang-switch');if(generated)generated.replaceWith(explicit.cloneNode(true));}
   header.replaceChildren(nav);
+})();
+
+/* Add the authenticated entry point to pages that already ship a structured header. */
+(()=>{
+  const links=document.querySelector('header nav .links');
+  if(!links || links.querySelector('.signin-menu'))return;
+  const fr=document.documentElement.lang==='fr';
+  const menu=document.createElement('details');
+  menu.className='signin-menu';
+  const summary=document.createElement('summary');
+  summary.textContent=fr?'Se connecter':'Sign in';
+  const panel=document.createElement('div');
+  for(const [href,label] of [
+    ['https://developers.dunavryn.com/',fr?'Portail développeur':'Developer Portal'],
+    ['https://customers.dunavryn.com/',fr?'Espace client':'Customer Portal']
+  ]){
+    const link=document.createElement('a');
+    link.href=href;
+    link.textContent=label;
+    panel.append(link);
+  }
+  menu.append(summary,panel);
+  links.append(menu);
 })();
 
 (()=>{const fr=document.documentElement.lang==='fr',suffix=fr?'-fr':'';
