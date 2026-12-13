@@ -284,6 +284,28 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotIn("portal.dunavryn.com", english)
         self.assertNotIn("portal.dunavryn.com", french)
 
+    def test_scanner_seo_surfaces_are_bilingual_and_indexable(self):
+        for page, title, canonical, alternate in (
+            ("mcp-scanner.html", "Free MCP Security Scanner", "https://dunavryn.com/mcp-scanner.html", "mcp-scanner-fr.html"),
+            ("mcp-scanner-fr.html", "Scanner de sécurité MCP gratuit", "https://dunavryn.com/mcp-scanner-fr.html", "mcp-scanner.html"),
+            ("free-scanner.html", "Free MCP Scanner", "https://dunavryn.com/free-scanner.html", "free-scanner-fr.html"),
+            ("free-scanner-fr.html", "Scanner MCP gratuit", "https://dunavryn.com/free-scanner-fr.html", "free-scanner.html"),
+        ):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            with self.subTest(page=page):
+                self.assertIn(f"<title>{title} | DUNAVRYN</title>", source)
+                self.assertIn(f'<link rel="canonical" href="{canonical}">', source)
+                self.assertIn(f'hreflang="{("fr" if page.endswith("-fr.html") else "en")}"', source)
+                self.assertIn(f'href="https://dunavryn.com/{alternate}"', source)
+                self.assertIn('property="og:title"', source)
+                self.assertIn('property="og:description"', source)
+                self.assertIn('application/ld+json', source)
+                self.assertNotIn("portal.dunavryn.com", source)
+
+        business_value_fr = (ROOT / "business-value-fr.html").read_text(encoding="utf-8")
+        self.assertIn("Sécurité IA en entreprise : valeur métier et ROI", business_value_fr)
+        self.assertIn("valeur métier d’une sécurité IA en entreprise", business_value_fr)
+
     def test_local_links_and_assets_resolve_within_the_site(self):
         root = ROOT.resolve()
         for path, document in self.documents.items():
