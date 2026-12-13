@@ -55,13 +55,15 @@ class SiteConfig:
             expected_registration = "ats-customer-registration-308629595069.europe-west1.run.app"
             if site == "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app":
                 customer = "r3-stabilization---ats-customer-portal-k3cxcbcyxq-ew.a.run.app"
-                if (registration, developers, customers, customer_portal, documentation) != (
+                if (registration, developers, customers, customer_portal) != (
                     expected_registration,
                     "r3-stabilization---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app",
                     customer,
                     customer,
+                ) or documentation not in {
                     "r3-stabilization---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
-                ):
+                    "r3-canonical-scanner---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                }:
                     raise ValueError("The R3 corporate entry requires the stabilization destinations")
                 return cls(mode, *urls)
             approved_developers = {

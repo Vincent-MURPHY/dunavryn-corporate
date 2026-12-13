@@ -71,6 +71,13 @@ class ConfigurationTests(unittest.TestCase):
                     serve.SiteConfig.load(env | {name: stale})
         self.assertIn(settings("dev")["DUNAVRYN_CUSTOMER_ORIGIN"],
                       config("dev").render_html((root / "register/index.html").read_text()))
+        candidate = env | {
+            "DUNAVRYN_DEVELOPER_API_ORIGIN":
+            "https://r3-canonical-scanner---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+        }
+        candidate_rules = serve.SiteConfig.load(candidate)
+        scanner = candidate_rules.render_html((root / "free-scanner.html").read_text())
+        self.assertIn(candidate["DUNAVRYN_DEVELOPER_API_ORIGIN"], scanner)
 
     def test_bilingual_navigation_and_seo_use_the_selected_origins(self):
         source = (Path(__file__).resolve().parents[1] / "developers-fr.html").read_text()
