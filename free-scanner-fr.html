@@ -6,6 +6,10 @@
   <title>Scanner MCP gratuit | DUNAVRYN</title>
   <meta name="description" content="Evaluation gratuite et consentie des metadonnees MCP avec empreintes, drift et exports JSON, CSV et Markdown.">
   <meta name="dunavryn-api-origin" content="https://developer-api.dunavryn.com">
+  <link rel="canonical" href="https://dunavryn.com/free-scanner-fr.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/free-scanner.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/free-scanner-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/free-scanner.html">
   <link rel="stylesheet" href="assets/site.css?v=header20261204b">
   <style>
     .scanner-panel{max-width:760px;margin:2rem auto;padding:1.5rem;border:1px solid #d6dbe4;border-radius:12px}
@@ -33,7 +37,7 @@
       <form id="free-scanner-form">
         <label for="target_url">Endpoint MCP HTTPS public</label>
         <input id="target_url" name="target_url" type="url" inputmode="url" placeholder="https://mcp.example.com">
-        <label class="consent"><input name="consent" type="checkbox"> Je possede cet endpoint ou je suis autorise a evaluer ses metadonnees publiees.</label>
+        <label class="consent" for="scanner-consent"><input id="scanner-consent" name="consent" type="checkbox"> Je possede cet endpoint ou je suis autorise a evaluer ses metadonnees publiees.</label>
         <button class="button" type="submit">Scanner les metadonnees</button>
       </form>
       <p id="scanner-status" role="status" aria-live="polite"></p>
