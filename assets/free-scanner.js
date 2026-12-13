@@ -27,7 +27,7 @@
     },
     fr: {
       checking: "Verification des metadonnees du endpoint. Aucun outil MCP ne sera execute.",
-      ready: "Pret. Confirmez l'usage responsable avant d'evaluer les metadonnees publiees.",
+      ready: "Prêt. Confirmez l'usage responsable avant d'évaluer les métadonnées publiées.",
       consent: "Un consentement explicite est requis avant la decouverte.",
       invalid: "Saisissez un endpoint HTTPS public sur le port 443.",
       failed: "Le scan n'a pas pu aboutir. Verifiez l'endpoint et reessayez.",

@@ -271,8 +271,8 @@ class SiteRegressionTests(unittest.TestCase):
             english,
         )
         self.assertIn(
-            "Je confirme disposer de l'autorisation d'evaluer les metadonnees publiees "
-            "de cet endpoint et m'engage a utiliser le scanner de maniere responsable.",
+            "Je confirme disposer de l'autorisation d'évaluer les métadonnées publiées "
+            "de cet endpoint et m'engage à utiliser le scanner de manière responsable.",
             french,
         )
 
