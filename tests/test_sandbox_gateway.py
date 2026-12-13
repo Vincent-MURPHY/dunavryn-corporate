@@ -78,6 +78,15 @@ class ConfigurationTests(unittest.TestCase):
         candidate_rules = serve.SiteConfig.load(candidate)
         scanner = candidate_rules.render_html((root / "free-scanner.html").read_text())
         self.assertIn(candidate["DUNAVRYN_DEVELOPER_API_ORIGIN"], scanner)
+        canonical_candidate = candidate | {
+            "DUNAVRYN_SITE_ORIGIN":
+            "https://r3-canonical-product---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+        }
+        canonical_rules = serve.SiteConfig.load(canonical_candidate)
+        self.assertEqual(
+            canonical_rules.site,
+            "https://r3-canonical-product---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+        )
 
     def test_bilingual_navigation_and_seo_use_the_selected_origins(self):
         source = (Path(__file__).resolve().parents[1] / "developers-fr.html").read_text()

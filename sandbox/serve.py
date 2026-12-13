@@ -53,7 +53,10 @@ class SiteConfig:
         )
         if mode == "dev":
             expected_registration = "ats-customer-registration-308629595069.europe-west1.run.app"
-            if site == "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app":
+            if site in {
+                "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+                "r3-canonical-product---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+            }:
                 customer = "r3-stabilization---ats-customer-portal-k3cxcbcyxq-ew.a.run.app"
                 if (registration, developers, customers, customer_portal) != (
                     expected_registration,
