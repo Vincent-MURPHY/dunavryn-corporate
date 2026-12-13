@@ -263,6 +263,18 @@ class SiteRegressionTests(unittest.TestCase):
             source = (ROOT / page).read_text(encoding="utf-8")
             self.assertIn('id="save-baseline"', source)
             self.assertIn('id="download-json"', source)
+        english = (ROOT / "free-scanner.html").read_text(encoding="utf-8")
+        french = (ROOT / "free-scanner-fr.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "I confirm that I am authorised to assess this endpoint's published metadata "
+            "and will use the scanner responsibly.",
+            english,
+        )
+        self.assertIn(
+            "Je confirme disposer de l'autorisation d'evaluer les metadonnees publiees "
+            "de cet endpoint et m'engage a utiliser le scanner de maniere responsable.",
+            french,
+        )
 
     def test_local_links_and_assets_resolve_within_the_site(self):
         root = ROOT.resolve()

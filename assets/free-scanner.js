@@ -13,7 +13,7 @@
   const text = {
     en: {
       checking: "Checking the endpoint metadata. No MCP tool will be executed.",
-      ready: "Ready. Enter an HTTPS MCP endpoint you own or are authorised to assess.",
+      ready: "Ready. Confirm responsible use before assessing published metadata.",
       consent: "Explicit consent is required before discovery.",
       invalid: "Enter a public HTTPS endpoint on port 443.",
       failed: "The scan could not be completed. Check the endpoint and try again.",
@@ -27,7 +27,7 @@
     },
     fr: {
       checking: "Verification des metadonnees du endpoint. Aucun outil MCP ne sera execute.",
-      ready: "Pret. Saisissez un endpoint MCP HTTPS que vous possedez ou etes autorise a evaluer.",
+      ready: "Pret. Confirmez l'usage responsable avant d'evaluer les metadonnees publiees.",
       consent: "Un consentement explicite est requis avant la decouverte.",
       invalid: "Saisissez un endpoint HTTPS public sur le port 443.",
       failed: "Le scan n'a pas pu aboutir. Verifiez l'endpoint et reessayez.",
