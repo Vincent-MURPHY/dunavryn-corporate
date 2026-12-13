@@ -21,6 +21,8 @@
       incompatible: "The endpoint did not complete a compatible MCP metadata exchange.",
       partial: "Scan partially complete. Review the available evidence and limitations below.",
       complete: "Scan complete. Review the evidence and limitations below.",
+      copied: "Fingerprint copied.",
+      copyFailed: "The fingerprint could not be copied.",
       baseline: "Baseline saved for the next scan.",
     },
     fr: {
@@ -33,6 +35,8 @@
       incompatible: "L'endpoint n'a pas termine un echange de metadonnees MCP compatible.",
       partial: "Scan partiel. Examinez les preuves disponibles et les limites ci-dessous.",
       complete: "Scan termine. Examinez les preuves et limites ci-dessous.",
+      copied: "Empreinte copiee.",
+      copyFailed: "Impossible de copier l'empreinte.",
       baseline: "Baseline enregistree pour le prochain scan.",
     },
   }[language];
@@ -49,6 +53,21 @@
     const valueNode = document.createElement("code");
     valueNode.textContent = value || "unknown";
     row.append(key, valueNode);
+    if (value && String(value).startsWith("sha256:")) {
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "outline";
+      copy.textContent = language === "fr" ? "Copier" : "Copy";
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(String(value));
+          setStatus(text.copied, "success");
+        } catch {
+          setStatus(text.copyFailed, "error");
+        }
+      });
+      row.append(copy);
+    }
     results.append(row);
   };
   const download = (name, type, content) => {

@@ -255,6 +255,7 @@ class SiteRegressionTests(unittest.TestCase):
             "protocol-incompatible",
             "saveBaseline.disabled = !hasInventory",
             "response_structure",
+            "navigator.clipboard.writeText",
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, scanner_js)
