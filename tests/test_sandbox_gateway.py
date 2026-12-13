@@ -80,7 +80,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertIn(rules.developers + "/developer-register?lang=fr", html)
             self.assertIn(rules.developers + "/developer-login?lang=fr", html)
             self.assertIn(rules.documentation + "/developer/docs", html)
-            self.assertIn(rules.site + "/developers-fr.html", html)
+            self.assertIn('rel="canonical" href="https://dunavryn.com/developers-fr.html"', html)
             self.assertIn(rules.customer_portal, rules.render_html(
                 '<a href="https://portal.dunavryn.com/?lang=fr">Scanner</a>'
             ))

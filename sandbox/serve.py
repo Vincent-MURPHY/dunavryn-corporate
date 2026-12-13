@@ -105,18 +105,26 @@ class SiteConfig:
         return self.environment == "production"
 
     def render_html(self, text):
-        text = re.sub(r'(href=["\'])https://(?:www\.)?dunavryn\.com(/register/)', r"\1\2", text)
-        for domain, configured in (
-            ("developers.dunavryn.com", self.developers),
-            ("customers.dunavryn.com", self.customers),
-            ("portal.dunavryn.com", self.customer_portal),
-            ("developer-api.dunavryn.com", self.documentation),
-            ("www.dunavryn.com", self.site),
-            ("dunavryn.com", self.site),
-        ):
-            text = re.sub(r"https://" + re.escape(domain) + r"(?=[/\"'?#\s<]|$)",
-                          lambda _: configured, text)
-        return text
+        # The gateway rewrites navigation. Canonical and alternate metadata
+        # continue identifying the public website in private deployments.
+        metadata = re.compile(r"(<link\b[^>]*\brel=[\"'](?:canonical|alternate)[\"'][^>]*>)", re.IGNORECASE)
+
+        def render_navigation(text):
+            text = re.sub(r'(href=["\'])https://(?:www\.)?dunavryn\.com(/register/)', r"\1\2", text)
+            for domain, configured in (
+                ("developers.dunavryn.com", self.developers),
+                ("customers.dunavryn.com", self.customers),
+                ("portal.dunavryn.com", self.customer_portal),
+                ("developer-api.dunavryn.com", self.documentation),
+                ("www.dunavryn.com", self.site),
+                ("dunavryn.com", self.site),
+            ):
+                text = re.sub(r"https://" + re.escape(domain) + r"(?=[/\"'?#\s<]|$)",
+                              lambda _: configured, text)
+            return text
+
+        return "".join(part if index % 2 else render_navigation(part)
+                       for index, part in enumerate(metadata.split(text)))
 
 
 def _registration_token(origin):
