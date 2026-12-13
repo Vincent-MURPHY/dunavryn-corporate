@@ -89,6 +89,28 @@ class ConfigurationTests(unittest.TestCase):
             else:
                 self.assertNotIn('href="https://developers.dunavryn.com', html)
 
+    def test_user_facing_product_pages_use_qualified_ase_atsi_claims(self):
+        root = Path(__file__).resolve().parents[1]
+        pages = (
+            "ats-semantic-engine.html",
+            "ats-semantic-engine-fr.html",
+            "ats-intelligence.html",
+            "ats-intelligence-fr.html",
+            "enterprise-iam.html",
+            "enterprise-iam-fr.html",
+        )
+        stale_claims = ("Coming soon", "Prochainement disponible", "ATSE", "neuro-symbolic", "neuro-symbolique")
+        for page in pages:
+            source = (root / page).read_text()
+            with self.subTest(page=page):
+                for claim in stale_claims:
+                    self.assertNotIn(claim, source)
+        for page in ("research.html", "research-fr.html"):
+            source = (root / page).read_text()
+            with self.subTest(page=page):
+                self.assertIn('id="research-programme"', source)
+                self.assertEqual(source.count('class="card"'), 6)
+
 
 class SandboxGatewayTests(unittest.TestCase):
     mode = "dev"
