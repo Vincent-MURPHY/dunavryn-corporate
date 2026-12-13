@@ -230,6 +230,23 @@ class SiteRegressionTests(unittest.TestCase):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://dunavryn.com/sitemap.xml", robots)
 
+    def test_shared_cta_system_covers_corporate_action_surfaces(self):
+        site_css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+        developer_css = (ROOT / "assets/redesign-developers.css").read_text(encoding="utf-8")
+        for selector in (
+            ".button,.outline",
+            ".dev-actions>a:not(.button):not(.outline)",
+            ".actions>a:not(.button):not(.outline)",
+            ".page-actions>a:not(.button):not(.outline)",
+        ):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, site_css)
+        for state in ("min-height:46px", "border:1px solid var(--forest)", ":focus-visible", ":active"):
+            with self.subTest(state=state):
+                self.assertIn(state, site_css)
+        self.assertIn(".dev-panel button", developer_css)
+        self.assertIn("main p a:not(.button):not(.outline)", developer_css)
+
     def test_local_links_and_assets_resolve_within_the_site(self):
         root = ROOT.resolve()
         for path, document in self.documents.items():

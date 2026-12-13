@@ -36,6 +36,64 @@ h1 em{color:var(--forest);font-style:italic}.hero .eyebrow,.subhero .eyebrow{col
 header nav .links summary{color:var(--graphite)}.links details>div{background:var(--paper);border-color:var(--rule);border-radius:0;box-shadow:none}.lang-current,.lang-switch{border-color:var(--rule);border-radius:0;color:var(--forest)}.lang-current{background:#e2e8df}.value-band,.roi-results{background:var(--forest);color:var(--ivory);border-radius:0}.value-band .eyebrow,.value-band a,.metric-grid strong{color:#d2e3d4}.value-band p{color:#d0d5ce}.roi-grid input{border-color:var(--rule);border-radius:0}.foot{grid-template-columns:2fr 1fr 1fr 1.4fr}.utility a{color:var(--ivory)!important}.hero p[style*="55c5ff"]{color:var(--forest)!important}
 @media(max-width:1050px){header nav .mobile-toggle{background:var(--ivory);color:var(--forest);border-color:var(--rule);border-radius:0}header nav .links details>div{background:#e8e9e0}header nav .links>details,header nav .links>a{border-color:var(--rule)}.foot{grid-template-columns:1fr 1fr}}
 
+/* Shared CTA system: primary actions are filled; all secondary actions are outlined. */
+.button,.outline,.portal-button,.secondary-button,
+.actions>a:not(.button):not(.outline),
+.dev-actions>a:not(.button):not(.outline),
+.page-actions>a:not(.button):not(.outline){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:12px 20px;
+  border:1px solid var(--forest);
+  border-radius:0;
+  font:600 14px/1.2 Arial,Helvetica,sans-serif;
+  text-align:center;
+  text-decoration:none;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.button,.portal-button{
+  background:var(--forest);
+  color:var(--ivory);
+}
+.outline,.secondary-button,
+.actions>a:not(.button):not(.outline),
+.dev-actions>a:not(.button):not(.outline),
+.page-actions>a:not(.button):not(.outline){
+  background:transparent;
+  color:var(--forest);
+}
+.button:hover,.portal-button:hover{
+  background:#0f2c24;
+  color:var(--ivory);
+  text-decoration:none;
+}
+.outline:hover,.secondary-button:hover,
+.actions>a:not(.button):not(.outline):hover,
+.dev-actions>a:not(.button):not(.outline):hover,
+.page-actions>a:not(.button):not(.outline):hover{
+  background:#e2e8df;
+  color:var(--forest);
+  text-decoration:none;
+}
+.button:focus-visible,.outline:focus-visible,.portal-button:focus-visible,.secondary-button:focus-visible,
+.actions>a:not(.button):not(.outline):focus-visible,
+.dev-actions>a:not(.button):not(.outline):focus-visible,
+.page-actions>a:not(.button):not(.outline):focus-visible{
+  outline:3px solid #a64b32;
+  outline-offset:3px;
+}
+.button:active,.outline:active,.portal-button:active,.secondary-button:active,
+.actions>a:not(.button):not(.outline):active,
+.dev-actions>a:not(.button):not(.outline):active,
+.page-actions>a:not(.button):not(.outline):active{
+  transform:translateY(1px);
+}
+@media(max-width:600px){
+  .actions>a,.dev-actions>a,.page-actions>a{width:100%;max-width:100%}
+}
+
 /* Minimal masthead: remove utility strapline, retain a single subtle separator */
 body > .utility{display:none!important}body > header{border-bottom:1px solid #d8d8d2;background:#f4f2eb}body > header nav{border:0}
 
