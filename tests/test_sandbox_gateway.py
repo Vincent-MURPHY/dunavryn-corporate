@@ -115,6 +115,16 @@ class SandboxGatewayTests(unittest.TestCase):
         response = self.browser.getresponse()
         return response.status, response.headers, response.read()
 
+    def test_scanner_entry_is_same_origin_and_api_connectivity_is_explicit(self):
+        rendered = self.config.render_html(
+            '<a href="https://portal.dunavryn.com/?lang=en#scanner">Free MCP Scanner</a>'
+        )
+        self.assertIn('/free-scanner.html#scanner', rendered)
+        status, headers, body = self.request("GET", "/free-scanner.html")
+        self.assertEqual(status, 200)
+        self.assertIn(b'id="free-scanner-form"', body)
+        self.assertIn(self.config.documentation.encode(), headers["Content-Security-Policy"].encode())
+
     def test_environment_and_indexing_policy(self):
         status, headers, body = self.request("GET", "/health")
         self.assertEqual(status, 200)

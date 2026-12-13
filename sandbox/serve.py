@@ -111,6 +111,11 @@ class SiteConfig:
 
         def render_navigation(text):
             text = re.sub(r'(href=["\'])https://(?:www\.)?dunavryn\.com(/register/)', r"\1\2", text)
+            text = re.sub(
+                r'href=(["\'])https://portal\.dunavryn\.com/\?lang=(en|fr)#scanner\1',
+                lambda match: f'href={match.group(1)}/free-scanner{"-fr" if match.group(2) == "fr" else ""}.html#scanner{match.group(1)}',
+                text,
+            )
             for domain, configured in (
                 ("developers.dunavryn.com", self.developers),
                 ("customers.dunavryn.com", self.customers),
@@ -155,7 +160,12 @@ class SiteHandler(SimpleHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'")
+        api_origin = self.config.documentation
+        self.send_header(
+            "Content-Security-Policy",
+            "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; "
+            f"connect-src 'self' {api_origin}; object-src 'none'",
+        )
         super().end_headers()
 
     def send_head(self):
