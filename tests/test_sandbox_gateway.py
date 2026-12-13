@@ -125,6 +125,18 @@ class SandboxGatewayTests(unittest.TestCase):
         self.assertIn(b'id="free-scanner-form"', body)
         self.assertIn(self.config.documentation.encode(), headers["Content-Security-Policy"].encode())
 
+    def test_scanner_pages_are_immediate_and_do_not_route_through_customer_portal(self):
+        for path, form_text in (
+            ("/free-scanner.html", b"Start a metadata-only assessment"),
+            ("/free-scanner-fr.html", b"Demarrer une evaluation de metadonnees"),
+        ):
+            status, _, body = self.request("GET", path)
+            self.assertEqual(status, 200)
+            self.assertIn(b'id="scanner-status"', body)
+            self.assertIn(b'free-scanner.js', body)
+            self.assertIn(form_text, body)
+            self.assertNotIn(b"portal.dunavryn.com", body)
+
     def test_environment_and_indexing_policy(self):
         status, headers, body = self.request("GET", "/health")
         self.assertEqual(status, 200)
