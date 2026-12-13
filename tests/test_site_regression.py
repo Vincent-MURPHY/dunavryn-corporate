@@ -247,6 +247,22 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn(".dev-panel button", developer_css)
         self.assertIn("main p a:not(.button):not(.outline)", developer_css)
 
+    def test_scanner_ui_preserves_partial_status_and_inventory_baseline_boundaries(self):
+        scanner_js = (ROOT / "assets/free-scanner.js").read_text(encoding="utf-8")
+        for marker in (
+            "assessment_status",
+            "authentication-required",
+            "protocol-incompatible",
+            "saveBaseline.disabled = !hasInventory",
+            "response_structure",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, scanner_js)
+        for page in ("free-scanner.html", "free-scanner-fr.html"):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn('id="save-baseline"', source)
+            self.assertIn('id="download-json"', source)
+
     def test_local_links_and_assets_resolve_within_the_site(self):
         root = ROOT.resolve()
         for path, document in self.documents.items():

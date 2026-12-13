@@ -17,6 +17,9 @@
       consent: "Explicit consent is required before discovery.",
       invalid: "Enter a public HTTPS endpoint on port 443.",
       failed: "The scan could not be completed. Check the endpoint and try again.",
+      authentication: "This endpoint requires authentication. No credentials were sent.",
+      incompatible: "The endpoint did not complete a compatible MCP metadata exchange.",
+      partial: "Scan partially complete. Review the available evidence and limitations below.",
       complete: "Scan complete. Review the evidence and limitations below.",
       baseline: "Baseline saved for the next scan.",
     },
@@ -26,6 +29,9 @@
       consent: "Un consentement explicite est requis avant la decouverte.",
       invalid: "Saisissez un endpoint HTTPS public sur le port 443.",
       failed: "Le scan n'a pas pu aboutir. Verifiez l'endpoint et reessayez.",
+      authentication: "Cet endpoint necessite une authentification. Aucun identifiant n'a ete transmis.",
+      incompatible: "L'endpoint n'a pas termine un echange de metadonnees MCP compatible.",
+      partial: "Scan partiel. Examinez les preuves disponibles et les limites ci-dessous.",
       complete: "Scan termine. Examinez les preuves et limites ci-dessous.",
       baseline: "Baseline enregistree pour le prochain scan.",
     },
@@ -53,11 +59,30 @@
     setTimeout(() => URL.revokeObjectURL(link.href), 0);
   };
   const csv = (result) => {
+    const report = result.report || {};
     const inventory = result.report.inventory || {};
-    const lines = [["tool", "tool_sha256", "input_schema_sha256", "output_schema_sha256"]];
-    for (const tool of inventory.tools || []) {
-      lines.push([tool.name, tool.tool_sha256, tool.input_schema_sha256, tool.output_schema_sha256 || ""]);
+    const lines = [[
+      "record_type", "stage", "field", "value", "tool",
+      "tool_sha256", "input_schema_sha256", "output_schema_sha256",
+    ]];
+    const add = (recordType, stage, field, value, tool = "", toolSha = "", inputSha = "", outputSha = "") => {
+      lines.push([recordType, stage, field, value ?? "", tool, toolSha, inputSha, outputSha]);
+    };
+    add("assessment", "", "assessment_status", report.assessment_status || report.status);
+    add("assessment", "", "coverage", report.status);
+    add("assessment", "", "target_url", report.target_url);
+    add("assessment", "", "verdict", result.verdict?.verdict);
+    for (const stage of report.stages || []) {
+      add("stage", stage.stage, "http_status", stage.http_status);
+      add("stage", stage.stage, "media_type", stage.media_type);
+      add("stage", stage.stage, "content_length", stage.content_length);
+      add("stage", stage.stage, "sha256", stage.sha256);
+      add("stage", stage.stage, "response_structure", JSON.stringify(stage.response_structure || []));
     }
+    for (const tool of inventory.tools || []) {
+      add("tool", "", "", "", tool.name, tool.tool_sha256, tool.input_schema_sha256, tool.output_schema_sha256);
+    }
+    for (const limitation of report.limitations || []) add("limitation", "", "", limitation);
     return lines.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n") + "\n";
   };
   const render = (result) => {
@@ -65,10 +90,29 @@
     results.replaceChildren();
     const report = result.report;
     const inventory = report.inventory || {};
+    const assessmentStatus = report.assessment_status || report.status || "failed";
+    const statusText = {
+      complete: text.complete,
+      partial: text.partial,
+      "authentication-required": text.authentication,
+      "protocol-incompatible": text.incompatible,
+      failed: text.failed,
+    }[assessmentStatus] || text.failed;
+    addRow(language === "fr" ? "Etat de l'evaluation" : "Assessment status", assessmentStatus);
     addRow(language === "fr" ? "Couverture" : "Coverage", report.status);
+    if (report.server) {
+      addRow(language === "fr" ? "Serveur" : "Server", `${report.server.name} ${report.server.version}`);
+    }
+    if (report.protocol_version) addRow(language === "fr" ? "Protocole" : "Protocol", report.protocol_version);
+    for (const stage of report.stages || []) {
+      addRow(
+        `${language === "fr" ? "Etape" : "Stage"} ${stage.stage}`,
+        `HTTP ${stage.http_status} ${stage.media_type || "unknown"} · ${stage.sha256}`,
+      );
+    }
     addRow(language === "fr" ? "Empreinte de capture" : "Capture fingerprint", inventory.capture_sha256);
     addRow(language === "fr" ? "Empreinte d'inventaire" : "Inventory fingerprint", inventory.inventory_sha256);
-    addRow(language === "fr" ? "Verdict" : "Verdict", result.verdict.verdict);
+    addRow(language === "fr" ? "Verdict" : "Verdict", result.verdict?.verdict);
     for (const tool of inventory.tools || []) {
       addRow(`${language === "fr" ? "Outil" : "Tool"} ${tool.name}`, tool.tool_sha256);
       addRow(`${language === "fr" ? "Schema d'entree" : "Input schema"} ${tool.name}`, tool.input_schema_sha256);
@@ -85,7 +129,13 @@
     limitations.textContent = (report.limitations || []).join(" ");
     results.append(limitations);
     document.querySelector("#scanner-actions").hidden = false;
-    setStatus(text.complete, "success");
+    const saveBaseline = document.querySelector("#save-baseline");
+    const hasInventory = Boolean(report.inventory_capture && inventory.tools);
+    saveBaseline.disabled = !hasInventory;
+    saveBaseline.title = hasInventory
+      ? ""
+      : (language === "fr" ? "Une couverture d'inventaire valide est requise." : "A valid inventory is required.");
+    setStatus(statusText, assessmentStatus === "complete" ? "success" : "error");
   };
 
   form.addEventListener("submit", async (event) => {
@@ -120,7 +170,7 @@
     }
   });
   document.querySelector("#save-baseline").addEventListener("click", () => {
-    if (!latest || !latest.report.inventory_capture) return;
+    if (!latest || !latest.report.inventory_capture || !latest.report.inventory?.tools) return;
     baseline = latest.report.inventory_capture;
     setStatus(text.baseline, "success");
   });
