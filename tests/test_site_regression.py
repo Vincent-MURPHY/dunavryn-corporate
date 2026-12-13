@@ -276,6 +276,14 @@ class SiteRegressionTests(unittest.TestCase):
             french,
         )
 
+    def test_homepage_scanner_ctas_are_public_and_bilingual(self):
+        english = (ROOT / "index.html").read_text(encoding="utf-8")
+        french = (ROOT / "index-fr.html").read_text(encoding="utf-8")
+        self.assertIn('href="free-scanner.html">Free MCP Scanner', english)
+        self.assertIn('href="free-scanner-fr.html">Scanner MCP gratuit', french)
+        self.assertNotIn("portal.dunavryn.com", english)
+        self.assertNotIn("portal.dunavryn.com", french)
+
     def test_local_links_and_assets_resolve_within_the_site(self):
         root = ROOT.resolve()
         for path, document in self.documents.items():
