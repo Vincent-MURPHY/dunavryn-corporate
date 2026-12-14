@@ -122,6 +122,7 @@
       const body = el("span");
       body.append(el("strong", names[publisher.id] || publisher.publisher));
       const first = publisher.interfaces?.[0];
+      if (first) button.dataset.freshness = first.acquisition_freshness;
       const type = first ? statusLabel(first.acquisition_freshness)
         : publisher.id === "cert_at" ? c.warnings : c.archive;
       const small = el("small");

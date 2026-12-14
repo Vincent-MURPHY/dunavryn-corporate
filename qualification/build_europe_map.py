@@ -17,7 +17,7 @@ NODES = {
     "ireland": (-8.25, 53.0, 0, 0, "IE"),
 }
 HIGHLIGHTS = {"France", "Greece", "Belgium", "Luxembourg", "Germany", "Netherlands", "Austria", "Ireland"}
-EDGES = ((0, -37, True), (0, 47, False), (1, 31, True), (1, 74, False))
+EDGES = ((0, -37, True), (0, 65, False), (1, 28, True), (1, 81, False))
 
 
 def project(lon, lat):
