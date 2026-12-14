@@ -1,0 +1,323 @@
+"use strict";
+
+(() => {
+  const language = document.documentElement.lang === "fr" ? "fr" : "en";
+  const c = europeanObservatoryCopy[language];
+  const names = observatoryPublisherNames;
+  const $ = (id) => document.getElementById(id);
+  const namespace = "http://www.w3.org/2000/svg";
+  const dates = new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB",
+    {dateStyle:"medium", timeStyle:"short", timeZone:"UTC"});
+  const numbers = new Intl.NumberFormat(language);
+  const allowedHosts = new Set([
+    "advisories.ncsc.nl", "cert.cyber.gouv.fr", "www.cert.cyber.gouv.fr", "cert.europa.eu",
+    "euvd.enisa.europa.eu", "euvdservices.enisa.europa.eu", "vulnerability.circl.lu",
+    "www.vulnerability-lookup.org", "wid.cert-bund.de", "www.bsi.bund.de", "www.ncsc.nl",
+    "www.cert.at", "www.enisa.europa.eu", "www.data.gouv.fr",
+    "messervices.cyber.gouv.fr", "www.cve.org",
+  ]);
+  let data;
+  let locations = {};
+  let selection;
+  let loading = false;
+
+  function el(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value !== undefined && value !== null) node.textContent = String(value);
+    if (className) node.className = className;
+    return node;
+  }
+  function svg(tag, attributes = {}) {
+    const node = document.createElementNS(namespace, tag);
+    for (const [name,value] of Object.entries(attributes)) node.setAttribute(name, value);
+    return node;
+  }
+  function official(url, label) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:" || !allowedHosts.has(parsed.hostname)
+          || parsed.username || parsed.password || parsed.port) return el("span", label);
+      const link = el("a", label);
+      link.href = parsed.href;
+      link.rel = "noopener noreferrer";
+      return link;
+    } catch { return el("span", label); }
+  }
+  function linkLabel(url) {
+    try { return new URL(url).hostname; } catch { return c.references; }
+  }
+  function localizedDate(value) {
+    if (!value) return c.unknownDate;
+    const time = new Date(value);
+    return Number.isNaN(time.valueOf()) ? c.unknownDate : dates.format(time) + " UTC";
+  }
+  function statusLabel(value) {
+    if (value === "unavailable") return c.unavailableSource;
+    return c[value] || c.unknown;
+  }
+  function detailsList(entries, className = "") {
+    const node = el("dl", null, className);
+    for (const [label,value] of entries) {
+      const output = el("dd");
+      if (value instanceof Node) output.append(value);
+      else output.textContent = typeof value === "number" ? numbers.format(value) : value ?? "—";
+      node.append(el("dt", label), output);
+    }
+    return node;
+  }
+  function receiptEntries(original) {
+    const block = el("details");
+    block.append(el("summary", c.receipts));
+    for (const receipt of original || []) {
+      if (!receipt || !receipt.source) continue;
+      const item = el("p");
+      item.append(official(receipt.source, receipt.source), el("span", " · " + localizedDate(receipt.retrieved_at)));
+      if (receipt.sha256) item.append(el("code", "SHA-256 " + receipt.sha256));
+      block.append(item);
+    }
+    return block;
+  }
+  function map(publishers) {
+    const nodes = $("map-nodes"), lines = $("map-edges");
+    nodes.replaceChildren();
+    lines.replaceChildren();
+    for (const publisher of publishers) {
+      const position = locations[publisher.id];
+      if (!position || !["x","y","dx","dy"].every(k => Number.isFinite(position[k]))) continue;
+      const {x,y,dx,dy} = position, historic = !publisher.interfaces?.length;
+      const labelX = x + dx, labelY = y + dy;
+      const name = names[publisher.id] || publisher.publisher;
+      lines.append(svg("path", {class:historic ? "route historical" : "route",
+        d:`M${x},${y}Q${(x+445)/2+30},${(y+360)/2-55} 445,360`}));
+      const group = svg("g", {class:historic ? "node historical" : "node",
+        tabindex:"0", role:"button", "aria-label":name, "aria-pressed":"false"});
+      group.dataset.source = publisher.id;
+      const title = svg("title"); title.textContent = name;
+      const text = svg("text",{x:labelX,y:labelY,"text-anchor":dx < 0 ? "end" : "start"});
+      text.textContent = name;
+      group.append(title, svg("line",{class:"leader",x1:x,y1:y,x2:labelX,y2:labelY-4}),
+        svg("circle",{class:"halo",cx:x,cy:y,r:"14"}),
+        svg("circle",{class:"center",cx:x,cy:y,r:"5.5"}),
+        svg("circle",{cx:x,cy:y,r:"13",fill:"transparent"}),text);
+      group.addEventListener("click", () => select(publisher.id));
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select(publisher.id);
+        }
+      });
+      nodes.append(group);
+    }
+  }
+  function directory(publishers) {
+    const list = $("publisher-directory");
+    list.replaceChildren();
+    for (const publisher of publishers) {
+      const item = el("li");
+      const button = el("button", null, "eu-publisher");
+      button.type = "button";
+      button.dataset.source = publisher.id;
+      button.setAttribute("aria-controls","source-details");
+      button.setAttribute("aria-pressed","false");
+      const body = el("span");
+      body.append(el("strong", names[publisher.id] || publisher.publisher));
+      const first = publisher.interfaces?.[0];
+      const type = first ? statusLabel(first.acquisition_freshness)
+        : publisher.id === "cert_at" ? c.warnings : c.archive;
+      const small = el("small");
+      small.append(el("i", null, first ? "eu-dot" : "eu-dot historical"), document.createTextNode(type));
+      body.append(small);
+      const arrow = el("span", "›", "arrow"); arrow.setAttribute("aria-hidden","true");
+      button.append(el("span", locations[publisher.id]?.country || "—", "region"),body,arrow);
+      button.addEventListener("click", () => select(publisher.id));
+      item.append(button); list.append(item);
+    }
+  }
+  function sourceEvidence(publisher) {
+    const panel = $("source-details");
+    const isFrench = language === "fr";
+    const terms = isFrench ? observatoryLegalFr[publisher.id]
+      : [publisher.commercial_reuse.confirmed_conditions, publisher.commercial_reuse.attribution, publisher.publisher_authority];
+    const title = el("h3", names[publisher.id] || publisher.publisher);
+    const links = el("p", null, "eu-refs");
+    for (const url of publisher.official_documentation_urls || []) {
+      links.append(official(url, linkLabel(url)));
+    }
+    const group = el("div", null, "eu-source-grid");
+    for (const feed of publisher.interfaces || []) {
+      const box = el("article");
+      const titles = observatoryInterfaces[feed.id] || [feed.id,feed.id];
+      const values = [statusLabel(feed.status),statusLabel(feed.acquisition_freshness),statusLabel(feed.publisher_freshness),
+        localizedDate(feed.last_attempt_at),localizedDate(feed.last_success_at),localizedDate(feed.last_publisher_update),
+        feed.record_count,feed.new_count,feed.updated_count];
+      box.append(el("h4", titles[language === "fr" ? 1 : 0]),
+        el("p", feed.kind === "live_store" ? c.live : c.replayed),
+        detailsList(c.fields.map((label,i)=>[label,values[i]])));
+      if (feed.snapshot_sha256 || feed.content_sha256) box.append(el("p", c.proof),
+        el("code", feed.snapshot_sha256 || feed.content_sha256));
+      box.append(receiptEntries([...(feed.evidence || []), ...(feed.conditional_evidence ? [feed.conditional_evidence] : [])]));
+      group.append(box);
+    }
+    if (publisher.archive) {
+      const a=publisher.archive, box=el("article");
+      box.append(el("h4",publisher.id === "cert_at" ? c.warnings : c.archive),
+        detailsList([[c.historical,localizedDate(a.checked_at)],[c.fields[6],a.record_count],
+          [c.scope,a.years?.length ? a.years.join(", ") : null]]),
+        receiptEntries(a.receipts));
+      for (const item of a.records || []) box.append(detailsList([[item.publisher_id,localizedDate(item.published_at)],
+        [c.modified,localizedDate(item.modified_at)],[c.references,official(item.receipt.source,item.publisher_id)]]));
+      group.append(box);
+    }
+    const rights = el("div", null, "eu-source-registry");
+    rights.append(el("h3",c.terms),el("p",terms?.[0] || c.reuse),
+      el("p",terms?.[1] || c.reuse));
+    if (!isFrench) rights.append(el("p",publisher.commercial_reuse.unresolved));
+    const citations = el("p",null,"eu-refs");
+    for (const url of publisher.commercial_reuse.official_references || []) {
+      citations.append(official(url,linkLabel(url)));
+    }
+    rights.append(citations);
+    panel.replaceChildren(title,el("p",terms?.[2]),links,group,rights);
+  }
+  function select(id) {
+    const publisher = data?.publishers?.find(item=>item.id===id);
+    if (!publisher) return;
+    selection = id;
+    for (const control of document.querySelectorAll("[data-source]")) {
+      const active = control.dataset.source === id;
+      control.setAttribute("aria-pressed",String(active));
+      control.classList.toggle("selected",active);
+    }
+    sourceEvidence(publisher);
+  }
+  function records() {
+    const output = $("vulnerability-records"), empty = $("vulnerability-empty");
+    output.replaceChildren();
+    const query = $("vulnerability-filter").value.trim().toLocaleLowerCase(language);
+    const original = data?.historical_records || [];
+    const result = original.filter(entry => {
+      const text = [entry.cve,entry.cna,"CIRCL","ENISA","EUVD", ...entry.record.affected_products.flatMap(p=>[p.product,p.package_name,p.vendor]),
+        ...entry.euvd.map(row => row.id)];
+      return text.join(" ").toLocaleLowerCase(language).includes(query);
+    });
+    empty.hidden = result.length > 0;
+    empty.textContent = original.length ? c.noMatch : c.noRecords;
+    for (const entry of result) {
+      const row = el("li");
+      const details=el("details"), summary=el("summary");
+      summary.append(el("strong",entry.cve),
+        el("span",[...new Set(entry.record.affected_products.map(p=>p.package_name || p.product))].join(" · "),"record-products"));
+      const products=el("ul");
+      for (const p of entry.record.affected_products) {
+        const versions=p.affected_versions.map(v => {
+          const start = v.lessThan || v.lessThanOrEqual ? "≥ " + v.version : v.version;
+          const until = v.lessThan ? " · < " + v.lessThan : v.lessThanOrEqual ? " · ≤ " + v.lessThanOrEqual : "";
+          return start + until;
+        }).join(" / ");
+        products.append(el("li",(p.package_name || p.product) + " · " + versions));
+      }
+      const tags=el("p",null,"evidence-tags");
+      tags.append(official(entry.record.url,"CIRCL · " + entry.cve));
+      for (const ref of entry.euvd) {
+        tags.append(official(ref.url,ref.id));
+        for (const ghsa of ref.identifiers?.ghsa || []) tags.append(el("span",ghsa));
+      }
+      details.append(summary,products,el("p",c.origin + " · " + (entry.cna || "—") + " • "
+        + c.published + " " + localizedDate(entry.record.published_at) + " • "
+        + c.modified + " " + localizedDate(entry.record.modified_at)),
+        tags,el("p",c.applicability),el("p",c.echo),receiptEntries([entry.receipt]));
+      row.append(details);output.append(row);
+    }
+  }
+  function methodology(profile) {
+    const panel=$("methodology-principles");
+    panel.replaceChildren();
+    const grouped=Map.groupBy ? Map.groupBy(profile.recommendations,row=>row.principle) : null;
+    const officialDoc=profile.official_document.url;
+    for (let principle=1;principle<=7;principle++) {
+      const rows=grouped ? grouped.get(principle) : profile.recommendations.filter(row=>row.principle===principle);
+      if (!rows?.length) continue;
+      const detail=el("details");
+      detail.append(el("summary",c.principles[principle-1] + " · " + c.count(rows.length)));
+      for (const row of rows) {
+        const index=profile.recommendations.indexOf(row);
+        const [objective,contribution,boundary]=language==="fr" ? anssiRecommendationsFr[index]
+          : [row.scope,row.observation,row.gap];
+        const article=el("article");
+        const status=el("span",c.coverage[row.coverage] || row.coverage,"class");status.dataset.coverage=row.coverage;
+        const id=el("p",null,"rec-id");
+        id.append(official(officialDoc + "#page=" + row.page,row.id),document.createTextNode(" · "),status);
+        article.append(id,el("strong",objective));
+        if (contribution) article.append(el("p",c.contribution + " · " + contribution));
+        article.append(el("p",c.pending + " · " + boundary));
+        if (row.evidence.length) {
+          const evidence=el("details");
+          evidence.append(el("summary",c.implementation));
+          for (const citation of row.evidence) {
+            evidence.append(el("code",citation.implementation),el("code",citation.test),el("br"));
+          }
+          article.append(evidence);
+        }
+        detail.append(article);
+      }
+      panel.append(detail);
+    }
+    const guide=el("p",null,"eu-note"); guide.append(official(officialDoc,c.methodologyGuide));panel.append(guide);
+  }
+  function provenance() {
+    const panel=$("provenance"), source=data.provenance;
+    panel.replaceChildren(el("p",c.notAttested), detailsList([
+      [c.snapshotTime,localizedDate(data.historical_checked_at)],[c.digest,el("code",source.package_sha256)],
+      [c.historicalRun,el("code",source.history_receipt_sha256)],[c.liveReceipt,el("code",source.runtime_receipt_sha256)],
+    ],"eu-inline-data"));
+    if (Object.keys(data.shared_identifiers || {}).length) {
+      const detail=el("details");
+      detail.append(el("summary",c.matches),el("p",c.echo));
+      for (const id of Object.keys(data.shared_identifiers)) detail.append(el("code",id));
+      panel.append(detail);
+    }
+  }
+  async function load() {
+    if (loading) return;
+    loading=true;
+    const mode=$("evidence-mode"), status=$("observatory-status");
+    mode.textContent=c.opening;
+    status.textContent=c.opening;
+    mode.dataset.state="";
+    status.dataset.tone="";
+    try {
+      const [response,coordinates]=await Promise.all([
+        fetch("/v1/observatory/european-intelligence",{cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(8000)}),
+        fetch("assets/europe-observatory-nodes.json",{signal:AbortSignal.timeout(8000)}),
+      ]);
+      if (!response.ok || !coordinates.ok) throw new Error("unavailable");
+      data=await response.json();
+      locations=await coordinates.json();
+      if (data.schema!=="dunavryn.european.observatory.v1" || !Array.isArray(data.publishers)) throw new Error("format");
+      mode.textContent=({live_store:c.live,mixed:c.mixed,verified_snapshot:c.snapshot})[data.mode] || c.offline;
+      mode.dataset.state=data.mode==="live_store" ? "fresh" : "stale";
+      status.textContent=c.checked + " " + localizedDate(data.observed_at);
+      for (const metric of document.querySelectorAll("[data-stat]")) {
+        const measured=data.totals?.[metric.dataset.stat];
+        metric.textContent=typeof measured==="number" ? numbers.format(measured) : "—";
+      }
+      directory(data.publishers);map(data.publishers);
+      if (data.publishers.length) select(selection || data.publishers[0].id);
+      records();methodology(data.methodology);provenance();
+    } catch {
+      data=undefined;
+      mode.textContent=c.offline;mode.dataset.state="error";status.dataset.tone="error";
+      const retry=el("button",c.retry);retry.type="button";retry.addEventListener("click",load);
+      status.replaceChildren(document.createTextNode(c.unavailable),retry);
+      for (const metric of document.querySelectorAll("[data-stat]")) metric.textContent="—";
+      for (const id of ["publisher-directory","map-nodes","map-edges","source-details","methodology-principles","provenance"]) $(id).replaceChildren();
+      records();
+    } finally { loading=false; }
+  }
+
+  $("vulnerability-filter").addEventListener("input", records);
+  $("clear-vulnerability-filter").addEventListener("click", () => {
+    $("vulnerability-filter").value=""; records(); $("vulnerability-filter").focus();
+  });
+  load();
+})();

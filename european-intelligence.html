@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>European Intelligence Network | DUNAVRYN</title><meta name="description" content="Trace European vulnerability intelligence from publisher to evidence, with acquisition status, historical MCP records and ANSSI security guidance.">
+<link rel="canonical" href="https://dunavryn.com/european-intelligence.html"><link rel="alternate" hreflang="en" href="https://dunavryn.com/european-intelligence.html"><link rel="alternate" hreflang="fr" href="https://dunavryn.com/european-intelligence-fr.html"><link rel="alternate" hreflang="x-default" href="https://dunavryn.com/european-intelligence.html">
+<link rel="icon" type="image/svg+xml" href="assets/dunavryn-mark.svg">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/european-observatory.css">
+<script defer src="assets/navigation.js"></script><script defer src="assets/european-observatory-copy.js"></script><script defer src="assets/european-observatory.js"></script>
+</head><body class="eu-observatory">
+<a class="eu-skip" href="#intelligence">Skip to intelligence</a>
+<header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a><div class="links"><details><summary>Platform</summary><div><a href="signal.html">Agent Trust Signal</a><a href="how-it-works.html">How it works</a></div></details><details><summary>Solutions</summary><div><a href="solutions.html">Enterprise security</a><a href="business-value.html">Business value &amp; ROI</a></div></details><a href="technology.html">Technology</a><details><summary>Resources</summary><div><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="docs/index.html">API documentation</a><a href="docs/access.html">Sandbox and production access</a><a href="register/">Customer registration</a></div></details><details><summary>Company</summary><div><a href="company.html">About us</a><a href="investors.html">Investors</a></div></details></div><a class="navcta" href="developers.html">Build with us ↗</a><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="european-intelligence-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
+<div class="eu-shell">
+<aside class="eu-rail" aria-label="Security Observatory"><h2>Security Observatory</h2><a href="observatory.html">Overview</a><a href="#intelligence" aria-current="location">European Intelligence</a><a href="#vulnerabilities">MCP vulnerability intelligence</a><a href="#methodology">Security and governance</a><a href="#research">Research and briefings</a><a href="#sources">Sources and methodology</a></aside>
+<main id="intelligence" class="eu-main">
+<p class="eu-breadcrumb"><a href="observatory.html">Security Observatory</a><span aria-hidden="true">/</span>European Intelligence</p>
+<div class="eu-hero"><div>
+<p class="eu-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c4 4 4 12 0 16-4-4-4-12 0-16"/></svg>Security Observatory</p><h1>European Intelligence Network</h1>
+<p class="eu-lead">Trace European vulnerability intelligence from publisher to evidence, with acquisition status, historical MCP records and ANSSI security guidance.</p></div><span class="eu-state" id="evidence-mode">Loading verified intelligence…</span></div>
+<dl class="eu-metrics"><div class="eu-metric"><dt>Publisher authorities</dt><dd data-stat="publishers">—</dd></div><div class="eu-metric"><dt>Current-window interfaces</dt><dd data-stat="current_window_interfaces">—</dd></div><div class="eu-metric"><dt>Correlated records</dt><dd data-stat="unique_records">—</dd></div><div class="eu-metric"><dt>Historical CVE records</dt><dd data-stat="historical_cves">—</dd></div></dl>
+<section class="eu-network" aria-label="European Intelligence">
+<div class="eu-card"><div class="eu-card-heading"><h2>European intelligence map</h2><div class="eu-map-key"><span><i></i>Current-window source</span><span><i class="historical"></i>Historical or current warnings</span></div></div>
+<div class="eu-map"><svg id="publisher-map" viewBox="0 0 1000 640" role="group" aria-labelledby="map-accessible">
+<title id="map-accessible">Interactive map of verified European publishers. Select a publisher for source details.</title>
+<image class="geography" href="assets/europe-observatory-map.svg" x="0" y="0" width="1000" height="640" aria-hidden="true"/>
+<path class="route-guide" d="M176 300C342 157 595 110 821 294 M195 460C418 535 640 523 817 392 M294 110C484 135 642 227 778 471"/>
+<circle class="zone" cx="445" cy="360" r="106"/><circle class="zone" cx="445" cy="360" r="158"/>
+<g aria-hidden="true"><rect x="260" y="255" width="4.5" height="9" rx=".7" fill="#24ab76"/><rect x="264.5" y="255" width="4.5" height="9" fill="#f3f5f2"/><rect x="269" y="255" width="4.5" height="9" rx=".7" fill="#ef935e"/></g>
+<g id="map-edges" aria-hidden="true"></g><g id="map-nodes"></g>
+</svg><a class="map-meta" href="https://www.naturalearthdata.com/about/terms-of-use/">Made with Natural Earth</a></div>
+<p class="eu-map-caption">Ireland · decorative geographic marker</p></div>
+<aside class="eu-card" aria-labelledby="publisher-title"><div class="eu-card-heading"><h2 id="publisher-title">Publisher directory</h2></div>
+<ul id="publisher-directory" class="eu-publishers"></ul><p class="eu-directory-footer">Select a publisher to inspect its evidence.</p></aside>
+</section>
+<p id="observatory-status" class="eu-status" role="status">Loading verified intelligence…</p>
+<section class="eu-section" id="sources"><div class="eu-section-title"><h2>Source evidence</h2></div>
+<div class="eu-card eu-source-content" id="source-details"><p>Select a publisher on the map or in the directory.</p></div></section>
+<section class="eu-section" id="vulnerabilities"><div class="eu-section-title"><div><h2>Historical MCP and agentic vulnerabilities</h2><p>Publisher affected-version evidence requires a separate match to deployed software.</p></div>
+<div class="eu-filter"><label for="vulnerability-filter">Filter by CVE, component or publisher<input id="vulnerability-filter" placeholder="Search CVE or component" type="search" autocomplete="off"></label>
+<button type="button" class="eu-filter-clear" id="clear-vulnerability-filter">Clear</button></div></div>
+<div class="eu-card"><ul id="vulnerability-records" class="eu-records"></ul><p id="vulnerability-empty" class="eu-note" role="status" hidden></p></div></section>
+<section class="eu-section" id="methodology"><div class="eu-section-title"><div><h2>ANSSI security methodology</h2><p>Seven principles · V1.0, October 2026</p></div></div>
+<div class="eu-card eu-methods" id="methodology-principles"></div></section>
+<section class="eu-section" id="research"><div class="eu-section-title"><div><h2>Research and briefings</h2><p>Original DUNAVRYN analysis informed by REE 2026-3 and official security guidance.</p></div></div>
+<div class="eu-research"><article class="eu-card"><h3>Discovery at machine speed</h3><p>AI-assisted vulnerability discovery shortens time between discovery and disclosure. Track maintainer advisories, patch eligibility and deployment evidence together.</p></article><article class="eu-card"><h3>MCP and tool boundaries</h3><p>An agent can receive instructions through a tool description or response. Constrain tool permissions and review changes in dependencies and tool manifests before deployment.</p></article><article class="eu-card"><h3>Agentic defence and autonomy</h3><p>Defensive agents can help triage evidence. Independent authorization, an auditable decision path and verifiable European source provenance support institutional control.</p></article></div><p class="eu-note eu-refs"><a href="https://see.asso.fr/actualites-la-cybersecurite-est-de-plus-en-plus-impactee-par-la-revolution-de-lia/">REE 2026-3 editorial reference</a><a href="https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf">Official ANSSI guidance</a></p></section>
+<section class="eu-section"><div class="eu-section-title"><h2>Sources and provenance</h2></div><div class="eu-card eu-source-content eu-provenance" id="provenance"></div></section>
+<div class="eu-footer"><a href="observatory.html">DUNAVRYN · Security Observatory</a></div>
+</main></div>
+</body></html>
