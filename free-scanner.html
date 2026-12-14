@@ -25,7 +25,7 @@
     .scanner-row code{overflow-wrap:anywhere;text-align:right}
     @media (max-width:600px){.scanner-row{display:block}.scanner-row code{display:block;text-align:left;margin-top:.25rem}}
   </style>
-  <script defer src="assets/free-scanner.js?v=r3-public-scanner"></script>
+  <script defer src="assets/free-scanner.js?v=r3-anssi-1.0"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Free MCP Scanner","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://dunavryn.com/free-scanner.html","description":"Run a free, non-intrusive MCP security scan with consent-gated metadata discovery, SHA-256 fingerprints, schema drift detection and JSON, CSV and Markdown reports.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"Organization","name":"DUNAVRYN","url":"https://dunavryn.com/"}}</script></head>
 <body>
   <header><nav class="wrap"><a class="brand" href="index.html">DUNAVRYN</a><a href="mcp-scanner.html">Scanner information</a><a href="free-scanner-fr.html" lang="fr">FR</a></nav></header>
@@ -39,10 +39,12 @@
         <label for="target_url">Public MCP HTTPS endpoint</label>
         <input id="target_url" name="target_url" type="url" inputmode="url" placeholder="https://mcp.example.com">
         <label class="consent" for="scanner-consent"><input id="scanner-consent" name="consent" type="checkbox"> I confirm that I am authorised to assess this endpoint's published metadata and will use the scanner responsibly.</label>
+        <label class="consent" for="scanner-methodology"><input id="scanner-methodology" name="methodology" type="checkbox"> Include ANSSI methodology evidence (V1.0)</label>
         <button class="button" type="submit">Scan metadata</button>
       </form>
       <p id="scanner-status" role="status" aria-live="polite"></p>
       <div id="scanner-results" aria-live="polite"></div>
+      <p>Scan observations can inform an independent human review. They do not determine runtime authorization. <a href="https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf">ANSSI agentic security guide</a></p>
       <div id="scanner-actions" hidden>
         <button id="save-baseline" class="outline" type="button">Save baseline</button>
         <button id="download-json" class="outline" type="button">Download JSON</button>

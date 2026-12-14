@@ -24,7 +24,7 @@
     .scanner-row code{overflow-wrap:anywhere;text-align:right}
     @media (max-width:600px){.scanner-row{display:block}.scanner-row code{display:block;text-align:left;margin-top:.25rem}}
   </style>
-  <script defer src="assets/free-scanner.js?v=r3-public-scanner"></script>
+  <script defer src="assets/free-scanner.js?v=r3-anssi-1.0"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scanner MCP gratuit","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://dunavryn.com/free-scanner-fr.html","description":"Lancez une analyse de sécurité MCP gratuite et non intrusive : découverte consentie des métadonnées, empreintes SHA-256, détection des dérives de schéma et rapports JSON, CSV et Markdown.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"Organization","name":"DUNAVRYN","url":"https://dunavryn.com/"}}</script></head>
 <body>
   <header><nav class="wrap"><a class="brand" href="index-fr.html">DUNAVRYN</a><a href="mcp-scanner-fr.html">Informations scanner</a><a href="free-scanner.html" lang="en">EN</a></nav></header>
@@ -38,10 +38,12 @@
         <label for="target_url">Endpoint MCP HTTPS public</label>
         <input id="target_url" name="target_url" type="url" inputmode="url" placeholder="https://mcp.example.com">
         <label class="consent" for="scanner-consent"><input id="scanner-consent" name="consent" type="checkbox"> Je confirme disposer de l'autorisation d'évaluer les métadonnées publiées de cet endpoint et m'engage à utiliser le scanner de manière responsable.</label>
+        <label class="consent" for="scanner-methodology"><input id="scanner-methodology" name="methodology" type="checkbox"> Inclure les éléments liés à la méthode ANSSI (V1.0)</label>
         <button class="button" type="submit">Scanner les metadonnees</button>
       </form>
       <p id="scanner-status" role="status" aria-live="polite"></p>
       <div id="scanner-results" aria-live="polite"></div>
+      <p>Les observations du scan peuvent éclairer un examen humain indépendant. L’autorisation d’exécution relève de la politique du client. <a href="https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf">Guide ANSSI sur la sécurité de l’IA agentique</a></p>
       <div id="scanner-actions" hidden>
         <button id="save-baseline" class="outline" type="button">Enregistrer la baseline</button>
         <button id="download-json" class="outline" type="button">Telecharger JSON</button>

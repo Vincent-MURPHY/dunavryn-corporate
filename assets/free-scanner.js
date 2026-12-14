@@ -3,6 +3,7 @@
   if (!form) return;
   const input = form.querySelector("[name=target_url]");
   const consent = form.querySelector("[name=consent]");
+  const methodology = form.querySelector("[name=methodology]");
   const status = document.querySelector("#scanner-status");
   const results = document.querySelector("#scanner-results");
   const apiOrigin = document.querySelector('meta[name="dunavryn-api-origin"]').content.replace(/\/$/, "");
@@ -24,6 +25,10 @@
       copied: "Fingerprint copied.",
       copyFailed: "The fingerprint could not be copied.",
       baseline: "Baseline saved for the next scan.",
+      methodology: "ANSSI methodology evidence",
+      methodologyUnavailable: "This scan returned no ANSSI methodology evidence.",
+      methodologyNoObservations: "This scan returned no methodology-linked observations.",
+      methodologyReview: "Independent human review suggested",
     },
     fr: {
       checking: "Verification des metadonnees du endpoint. Aucun outil MCP ne sera execute.",
@@ -38,6 +43,10 @@
       copied: "Empreinte copiee.",
       copyFailed: "Impossible de copier l'empreinte.",
       baseline: "Baseline enregistree pour le prochain scan.",
+      methodology: "Éléments liés à la méthode ANSSI",
+      methodologyUnavailable: "Ce scan n’a pas fourni d’éléments liés à la méthode ANSSI.",
+      methodologyNoObservations: "Ce scan n’a fourni aucune observation liée à la méthode.",
+      methodologyReview: "Examen humain indépendant conseillé",
     },
   }[language];
 
@@ -104,7 +113,22 @@
     for (const limitation of report.limitations || []) add("limitation", "", "", limitation);
     return lines.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n") + "\n";
   };
-  const render = (result) => {
+  const renderMethodology = (evidence) => {
+    if (evidence?.profile !== "anssi-agentic-v1.0") {
+      addRow(text.methodology, text.methodologyUnavailable);
+      return;
+    }
+    const ids = new Set((evidence.observations || []).flatMap(
+      observation => (observation.references || []).map(reference => reference.id),
+    ));
+    addRow(text.methodology, [...ids].sort().join(", ") || text.methodologyNoObservations);
+    for (const advice of evidence.action_recommendations || []) {
+      if (advice.recommendation === "HUMAN_APPROVAL_REQUIRED") {
+        addRow(text.methodologyReview, advice.tool);
+      }
+    }
+  };
+  const render = (result, includeMethodology) => {
     latest = result;
     results.replaceChildren();
     const report = result.report;
@@ -147,6 +171,7 @@
     const limitations = document.createElement("p");
     limitations.textContent = (report.limitations || []).join(" ");
     results.append(limitations);
+    if (includeMethodology) renderMethodology(result.methodology);
     document.querySelector("#scanner-actions").hidden = false;
     const saveBaseline = document.querySelector("#save-baseline");
     const hasInventory = Boolean(report.inventory_capture && inventory.tools);
@@ -174,14 +199,16 @@
     try {
       const body = {target_url: input.value.trim(), consent: true};
       if (baseline) body.baseline = baseline;
-      const response = await fetch(`${apiOrigin}/v1/mcp/scanner/free`, {
+      const includeMethodology = Boolean(methodology?.checked);
+      const query = includeMethodology ? "?methodology=anssi-agentic-v1.0" : "";
+      const response = await fetch(`${apiOrigin}/v1/mcp/scanner/free${query}`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(body),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.detail || text.failed);
-      render(payload);
+      render(payload, includeMethodology);
     } catch (error) {
       setStatus(error.message || text.failed, "error");
     } finally {
