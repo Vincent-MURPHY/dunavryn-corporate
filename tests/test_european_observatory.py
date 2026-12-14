@@ -1,4 +1,3 @@
-from hashlib import sha256
 from pathlib import Path
 import json
 import re
@@ -14,7 +13,7 @@ def test_bilingual_observatory_routes_and_contextual_links():
         other = "-fr" if not suffix else ""
         assert f'class="lang-switch" href="european-intelligence{other}.html"' in page
         assert 'id="publisher-map"' in page and 'id="vulnerability-filter"' in page
-        for parent in ("index", "observatory", "ats-intelligence", "enterprise-iam"):
+        for parent in ("index", "observatory", "ats-intelligence", "enterprise-iam", "solutions"):
             assert f'href="{target}"' in (ROOT / f"{parent}{suffix}.html").read_text()
 
 
