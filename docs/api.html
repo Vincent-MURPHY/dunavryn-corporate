@@ -1,58 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REST API reference | DUNAVRYN</title><meta name="description" content="REST API reference — Agent Trust Signal developer engineering preview"><link rel="stylesheet" href="../assets/site.css?v=header20261204b"><style>main{max-width:900px!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}main h2{font-size:30px;margin-top:40px}main li{margin-bottom:8px}@media print{header{display:block}main{padding:20px 0!important}}</style><link rel="canonical" href="https://dunavryn.com/docs/api.html"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head><body><header><nav class="wrap"><a class="brand" href="../"><img src="../assets/dunavryn-mark.svg" alt="DUNAVRYN logo">DUNAVRYN</a><a href="index.html">Developer documentation</a></nav></header><main class="wrap section"><div class="eyebrow">DUNAVRYN / AGENT TRUST SIGNAL · PUBLIC ENGINEERING PREVIEW · 2026-11-29</div><h1 style="font-size:clamp(34px,5vw,58px);letter-spacing:-1px">REST API reference</h1><p>ATS-API-001 · Preview contract v0.1 (distinct from the private engine v0.3.0) · <a href="openapi.json">Machine-readable specification</a></p><pre style="background:#f0f3f5;color:#17221e;padding:20px"># Agent Trust Signal — API reference
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REST API reference | DUNAVRYN</title><meta name="description" content="Production Developer API operations, scopes, parameters and request and response schemas.">
+<link rel="canonical" href="https://dunavryn.com/docs/api.html">
+<link rel="alternate" hreflang="en" href="https://dunavryn.com/docs/api.html"><link rel="alternate" hreflang="fr" href="https://dunavryn.com/docs/api-fr.html"><link rel="alternate" hreflang="x-default" href="https://dunavryn.com/docs/api.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1"><link rel="stylesheet" href="../assets/site.css?v=header20261204b">
+<link rel="stylesheet" href="../assets/developer-reference.css">
+<script defer src="../assets/navigation.js?v=signin20261213c"></script><script defer src="../assets/developer-reference.js"></script>
+</head><body><header><nav class="wrap"><a class="brand" href="../"><img src="../assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><a href="./">API documentation</a><a class="lang-switch" data-reference-language href="api-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
+<main class="wrap section developer-reference"><h1>REST API reference</h1>
+<p>Base URL <code>https://developer-api.dunavryn.com</code> · <a href="openapi.json">OpenAPI 3.1 JSON</a> · <a href="swagger.html">Swagger UI</a></p><p>For protected operations, send <code>Authorization: Bearer &lt;developer-key&gt;</code> from your server. Use an active key approved for the environment, required scope and entitlement. Keep it out of browsers, URLs, source control and logs.</p><section id="health"><h2>Service health</h2><p data-operation="GET /health"><code>GET /health</code></p><p>Read the production health status. The health payload service version is separate from the OpenAPI contract version.</p><p>Public access</p><p>Documented statuses 200</p></section>
+<section id="capabilities"><h2>Capabilities</h2><p data-operation="GET /v1/capabilities"><code>GET /v1/capabilities</code></p><p>Read the advertised operations, scopes and current semantic mode. The catalogue does not establish a credential’s entitlements or an upstream source’s availability.</p><p>Public access</p><p>Documented statuses 200</p></section>
+<section id="signal"><h2>ATS Signal</h2><p data-operation="POST /v1/assessments/mcp/tools"><code>POST /v1/assessments/mcp/tools</code></p><p>Send 1–20 declared tools with unique, nonempty names, plus an optional baseline map of lowercase SHA-256 fingerprints. Inspect fingerprints, drift, findings, status and limitations.</p><p>Scope <code>ats.signal.assessment.write</code> · Request body <code>Assessment</code> · JSON response <code>AssessmentResult</code> · The 32,768-byte body limit requires <code>Content-Length</code>. Retain <code>X-Request-ID</code> for support.</p><p>Documented statuses 200, 413, 429, 503, 422, 401, 403</p></section>
+<section id="semantic"><h2>ATS Semantic Engine</h2><p data-operation="POST /v1/semantic/analyze"><code>POST /v1/semantic/analyze</code></p><p>Uses the same inventory shape for heuristic review of suspicious instructions. The production capability response reports semantic mode off and model availability unverified.</p><p>Scope <code>ase.assessment</code> · Request body <code>Assessment</code> · JSON response <code>AssessmentResult</code></p><p>Documented statuses 200, 422, 401, 403, 429, 503</p></section>
+<section id="package"><h2>ATSI package assessment</h2><p data-operation="POST /v1/assessments/package"><code>POST /v1/assessments/package</code></p><p>Supply an ecosystem, package name and exact version for OSV correlation. Read state, coverage, findings and evidence together.</p><p>Scope <code>atsi.package.assess</code> · Request body <code>PackageQuery</code> · JSON response <code>PackageAssessment</code></p><p>Documented statuses 200, 422, 401, 403, 429, 503</p></section>
+<section id="cve"><h2>ATSI CVE lookup</h2><p data-operation="GET /v1/intelligence/cve/{cve}"><code>GET /v1/intelligence/cve/{cve}</code></p><p>Pass an exact CVE identifier in the path. The current schema lists NVD, CISA KEV and EPSS and reports source-level status, evidence and coverage.</p><p>Scope <code>atsi.cve.read</code> · JSON response <code>CveAssessment</code> · Format: <code>CVE-[0-9]{4}-[0-9]{4,19}</code>.</p><p>Documented statuses 200, 422, 401, 403, 429, 503</p></section>
+<section id="free-scanner"><h2>Free MCP Scanner</h2><p data-operation="POST /v1/mcp/scanner/free"><code>POST /v1/mcp/scanner/free</code></p><p>Supply an eligible public HTTPS target URL and consent: true. This keyless, rate-limited operation examines metadata without creating a tenant session. Its 200 response has no declared body schema in the production contract.</p><p>Public access · Request body <code>PublicLiveScannerRequest</code> · Optional <code>baseline</code> and <code>baseline_sha256</code>.</p><p>Documented statuses 200, 422, 429</p></section>
+<section id="tenant-scanner"><h2>Tenant-approved MCP discovery</h2><p data-operation="POST /v1/mcp/scanner/discover"><code>POST /v1/mcp/scanner/discover</code></p><p>Supply the approved tenant-bound target_id and consent: true. A target unavailable to the tenant or disabled discovery can return HTTP 404.</p><p>Scope <code>ats.signal.assessment.write</code> · Request body <code>LiveScannerRequest</code> · JSON response <code>LiveScannerReport</code> · Query <code>format=json|markdown</code> (default <code>json</code>), optional <code>baseline</code> and <code>baseline_sha256</code>.</p><p>Documented statuses 200, 404, 422, 401, 403, 429, 503</p></section>
+<section id="public-scanner"><h2>Authenticated public MCP discovery</h2><p data-operation="POST /v1/mcp/scanner/discover-public"><code>POST /v1/mcp/scanner/discover-public</code></p><p>Supply an eligible public HTTPS target_url and consent: true. The Developer API key authenticates caller access. No credentials are sent to the target.</p><p>Scope <code>ats.signal.assessment.write</code> · Request body <code>PublicLiveScannerRequest</code> · JSON response <code>LiveScannerReport</code> · Query <code>format=json|markdown</code> (default <code>json</code>), optional <code>baseline</code> and <code>baseline_sha256</code>.</p><p>Documented statuses 200, 422, 401, 403, 429, 503</p></section>
+<section id="european-intelligence"><h2>European Intelligence</h2><p>European sources are available as a separate <a href="../european-intelligence.html">public Observatory snapshot</a>. The production Developer API contract exposes neither an Observatory route nor a European CVE response.</p></section>
 
-DUNAVRYN | 29 November 2026 | Engineering preview
-
-## Availability and access
-This reference covers the restricted engineering preview v0.1.0. Register and verify your email to start the review process. Approved access and credentials are handled separately. Do not send credentials or confidential tool definitions to public demonstrations.
-
-## Endpoint inventory
-| Method | Path | Input |
-|---|---|---|
-| GET | /health | None |
-| POST | /v1/assessments/mcp/tools | tools, optional baseline |
-
-
-
-
-
-This public contract covers health and MCP tool metadata assessment only.
-
-## Quickstart
-Set ATS_BASE_URL to the confirmed sandbox assessment endpoint and ATS_TOKEN to the personal sandbox key issued for your approved evaluation. Private production credentials and endpoints are separate.
-
-```bash
-curl --fail-with-body --max-time 30 "$ATS_BASE_URL/v1/assessments/mcp/tools" \
-  -H "Authorization: Bearer $ATS_TOKEN" \
-  -H 'Content-Type: application/json' \
-  --data '{"tools":[{"name":"quote","description":"Calculate a synthetic rental quote"}]}'
-```
-
-Save the returned fingerprints map as baseline in a subsequent request. Change the tool description, resubmit, and inspect drift.modified. Do not interpret a changed fingerprint as proof of malicious intent.
-
-## Tool assessment request
-tools: array of JSON objects with unique nonempty string names. Restricted preview requires 1–20 tools and a maximum 32768-byte request with Content-Length. baseline: optional mapping of tool names to lowercase SHA-256 hexadecimal hashes; restricted preview permits up to 20 entries.
-
-## Response
-- fingerprints: map of observed tool names to SHA-256 digests.
-- drift: null without baseline; otherwise added, removed and modified arrays.
-- findings: array of tool and rule identifiers.
-- status: review_required if drift or findings exist; otherwise no_observed_indicators.
-- limitations: scope disclaimer.
-
-## Errors
-HTTP 401: missing, invalid, expired or revoked sandbox key; HTTP 429: sandbox quota exceeded; HTTP 422: invalid inventory or schema; HTTP 413: restricted preview request exceeds body limit or required Content-Length is absent/invalid. Deployment authentication and infrastructure errors depend on the deployment boundary. Treat non-2xx as unavailable evidence, never as a successful assessment.
-
-## Architecture
-MCP tools/list → inventory validation → deterministic JSON serialization → SHA-256 fingerprint → baseline comparison + heuristic review → structured evidence. No MCP tool execution occurs in this assessment.
-
-## Evidence and limits
-Metadata review does not establish runtime behaviour, permissions, identity or safety. Internal benchmark: 144 synthetic cases across 18 real tools; 75% precision, 75% recall, 25% false-positive rate. Independent validation and full reproducibility artifacts are pending. No measured cloud latency or SLA is published.
-
-## Standards and references
-- [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Research and benchmark](https://dunavryn.com/research.html)
-- [Developers](https://dunavryn.com/developers.html)
-
-Contact: vincent@dunavryn.com
-</pre><section><h2>Swagger UI</h2><p><a href="swagger.html">Interactive API reference (Swagger)</a> · <a href="openapi.json" download>OpenAPI JSON</a></p></section></main><footer><div class="wrap"><a class="brand" href="../"><img src="../assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><p>Agent Trust Signal · <a href="mailto:vincent@dunavryn.com">Technical contact</a></p></div></footer><script defer src="../assets/navigation.js?v=signin20261213c"></script></body></html>
+</main><footer><div class="wrap"><a class="brand" href="../"><img src="../assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><p><a href="./">API documentation</a> · <a href="mailto:vincent@dunavryn.com">Technical contact</a></p></div></footer></body></html>

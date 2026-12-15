@@ -1,0 +1,9 @@
+.developer-reference { min-width: 0; }
+.developer-reference > section { margin-block: 2rem; }
+.developer-reference p code, .api-operation-list code { overflow-wrap: anywhere; }
+.developer-reference pre { overflow-x: auto; }
+.developer-reference #swagger-ui { min-width: 0; }
+#swagger-ui .topbar, #swagger-ui .auth-wrapper, #swagger-ui .authorization__btn { display: none; }
+#swagger-ui .info .title { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#swagger-ui .info .title small { position: static; }
+#swagger-ui .opblock-summary-path { min-width: 0; overflow-wrap: anywhere; }
