@@ -92,6 +92,7 @@
     return block;
   }
   function isQualifiedPublisher(publisher) {
+    if (publisher.publication_scope === "publisher_link_only") return true;
     if (!["ncsc_ie", "ncsc_uk"].includes(publisher.id)) return true;
     if (!["acquired", "not_modified", "acquired_current_only"].includes(
       publisher.verified_acquisition_status)) return false;
@@ -147,7 +148,9 @@
       body.append(el("strong", names[publisher.id] || publisher.publisher));
       const first = publisher.interfaces?.[0];
       if (first) button.dataset.freshness = first.acquisition_freshness;
-      const type = first ? statusLabel(first.acquisition_freshness)
+      const type = publisher.publication_scope === "publisher_link_only"
+        ? c.publisherLinkOnly
+        : first ? statusLabel(first.acquisition_freshness)
         : publisher.id === "cert_at" ? c.warnings : c.archive;
       const small = el("small");
       small.append(el("i", null, first ? "eu-dot" : "eu-dot historical"), document.createTextNode(type));
@@ -204,7 +207,10 @@
       citations.append(official(url,linkLabel(url)));
     }
     rights.append(citations);
-    panel.replaceChildren(title,el("p",terms?.[2]),links,group,rights);
+    const restriction = publisher.publication_scope === "publisher_link_only"
+      ? el("p", c.publisherLinkOnlyDescription, "eu-rights-restriction")
+      : null;
+    panel.replaceChildren(title,el("p",terms?.[2]),restriction,links,group,rights);
   }
   function select(id) {
     const publisher = data?.publishers?.find(item=>item.id===id);
@@ -313,12 +319,21 @@
     mode.dataset.state="";
     status.dataset.tone="";
     try {
+      const staticData = document.querySelector('meta[name="observatory-static-data"]')?.content;
       const [response,coordinates]=await Promise.all([
         fetch("/v1/observatory/european-intelligence",{cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(8000)}),
         fetch("assets/europe-observatory-nodes.json",{signal:AbortSignal.timeout(8000)}),
       ]);
-      if (!response.ok || !coordinates.ok) throw new Error("unavailable");
-      data=await response.json();
+      if (!coordinates.ok) throw new Error("coordinates");
+      if (response.ok) {
+        data=await response.json();
+      } else if (staticData) {
+        const fallback = await fetch(staticData,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+        if (!fallback.ok) throw new Error("static snapshot");
+        data=await fallback.json();
+      } else {
+        throw new Error("evidence service");
+      }
       locations=await coordinates.json();
       if (data.schema!=="dunavryn.european.observatory.v1" || !Array.isArray(data.publishers)) throw new Error("format");
       mode.textContent=({live_store:c.live,mixed:c.mixed,verified_snapshot:c.snapshot})[data.mode] || c.offline;

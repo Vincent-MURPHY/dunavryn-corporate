@@ -62,6 +62,22 @@ test("unqualified Ireland and UK candidates remain withheld", async ({ page }) =
   await expect(page.locator('[data-stat="publishers"]')).toHaveText("0");
 });
 
+test("Pages static snapshot preserves Ireland link while withholding its advisory records", async ({ page }) => {
+  await page.route("**/v1/observatory/european-intelligence", async (route) => {
+    await route.fulfill({ status: 404, body: "not available on static Pages" });
+  });
+  await page.goto(`${base}/european-intelligence.html`);
+  await expect(page.locator("#observatory-status")).toContainText("Status as of");
+  await expect(page.locator("#publisher-directory .eu-publisher")).toHaveCount(9);
+  const ireland = page.locator('#publisher-directory button[data-source="ncsc_ie"]');
+  await expect(ireland).toContainText("Official publisher link only");
+  await ireland.click();
+  await expect(page.locator("#source-details")).toContainText("Advisory content is withheld");
+  await expect(page.locator("#source-details a[href=\"https://www.ncsc.gov.ie/news/\"]")).toBeVisible();
+  await expect(page.locator("#source-details")).not.toContainText("2612110249");
+  await expect(page.locator('[data-stat="national_advisory_records"]')).toHaveText("2");
+});
+
 for (const language of ["en", "fr"]) {
   test(`homepage hero European Intelligence CTA (${language})`, async ({ page }) => {
     const suffix = language === "fr" ? "-fr" : "";

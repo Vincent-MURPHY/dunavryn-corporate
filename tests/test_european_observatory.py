@@ -26,7 +26,8 @@ def test_map_geometry_and_observatory_asset_contract():
     script = (ROOT / "assets/european-observatory.js").read_text()
     assert "innerHTML" not in script and "insertAdjacentHTML" not in script
     assert 'credentials:"same-origin"' in script
-    assert re.search(r"response\.ok.*coordinates\.ok", script)
+    assert "if (!coordinates.ok) throw new Error" in script
+    assert "meta[name=\"observatory-static-data\"]" in script
 
 
 def test_navigation_hierarchy_and_contextual_entry_points():
@@ -61,3 +62,19 @@ def test_ireland_and_uk_coordinates_are_qualified_data_driven():
     assert "national_advisory_identifier_groups:" in script
     assert "conditional_evidence" in script
     assert '"www.ncsc.gov.ie"' in script and '"www.ncsc.gov.uk"' in script
+
+
+def test_public_snapshot_withholds_irish_advisories_but_preserves_publisher_link():
+    snapshot = json.loads((ROOT / "assets/european-observatory-data.json").read_text())
+    ireland = next(item for item in snapshot["publishers"] if item["id"] == "ncsc_ie")
+    uk = next(item for item in snapshot["publishers"] if item["id"] == "ncsc_uk")
+
+    assert snapshot["totals"]["publishers"] == 9
+    assert snapshot["totals"]["current_window_interfaces"] == 6
+    assert snapshot["totals"]["national_advisory_records"] == 2
+    assert ireland["publication_scope"] == "publisher_link_only"
+    assert ireland["verified_acquisition_status"] == "rights_restricted"
+    assert ireland["interfaces"] == []
+    assert "https://www.ncsc.gov.ie/news/" in ireland["official_documentation_urls"]
+    assert uk["interfaces"][0]["record_count"] == 2
+    assert snapshot["provenance"]["public_snapshot_sha256"]
