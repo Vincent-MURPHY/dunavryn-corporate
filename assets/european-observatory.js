@@ -328,7 +328,7 @@
       const metricLabels=language==="fr"
         ? {national_advisory_records:"Avis nationaux",national_advisory_identifier_groups:"Groupes d’identifiants nationaux"}
         : {national_advisory_records:"National advisory records",national_advisory_identifier_groups:"National advisory identifier groups"};
-      const metrics=$(".eu-metrics");
+      const metrics=document.querySelector(".eu-metrics");
       if (metrics) for (const [stat,label] of Object.entries(metricLabels)) {
         if (metrics.querySelector(`[data-stat="${stat}"]`)) continue;
         const metric=el("div","", "eu-metric");
