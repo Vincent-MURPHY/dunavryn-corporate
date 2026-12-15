@@ -55,5 +55,9 @@ def test_ireland_and_uk_coordinates_are_qualified_data_driven():
     assert 'ncsc_ie:"NCSC Ireland / CSIRT-IE"' in copy
     assert 'ncsc_uk:"NCSC UK"' in copy
     script = (ROOT / "assets/european-observatory.js").read_text()
-    assert 'publisher.verified_acquisition_status !== "acquired"' in script
+    assert '"not_modified"' in script
+    assert 'publisher.id === "ncsc_ie"' in script or '"ncsc_ie", "ncsc_uk"' in script
+    assert "national_advisory_records:" in script
+    assert "national_advisory_identifier_groups:" in script
     assert "conditional_evidence" in script
+    assert '"www.ncsc.gov.ie"' in script and '"www.ncsc.gov.uk"' in script

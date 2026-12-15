@@ -7,7 +7,9 @@
     "publishers": 2,
     "current_window_interfaces": 3,
     "unique_records": 0,
-    "historical_cves": 0
+    "historical_cves": 0,
+    "national_advisory_records": 0,
+    "national_advisory_identifier_groups": 0
   },
   "publishers": [
     {
@@ -25,7 +27,7 @@
       },
       "interfaces": [
         {
-          "id": "ncsc_ie_news",
+          "id": "ncsc_ie",
           "kind": "live_store",
           "status": "acquired",
           "acquisition_freshness": "fresh",
@@ -41,26 +43,6 @@
               "source": "https://www.ncsc.gov.ie/news/",
               "retrieved_at": "2026-12-15T07:00:00Z",
               "sha256": "sha256:synthetic-frontend-fixture-ie"
-            }
-          ]
-        },
-        {
-          "id": "ncsc_ie_alerts",
-          "kind": "live_store",
-          "status": "acquired",
-          "acquisition_freshness": "fresh",
-          "publisher_freshness": "fresh",
-          "last_attempt_at": "2026-12-15T07:00:00Z",
-          "last_success_at": "2026-12-15T07:00:00Z",
-          "last_publisher_update": "2026-12-15T07:00:00Z",
-          "record_count": 0,
-          "new_count": 0,
-          "updated_count": 0,
-          "evidence": [
-            {
-              "source": "https://www.ncsc.gov.ie/news/alerts.rss",
-              "retrieved_at": "2026-12-15T07:00:00Z",
-              "sha256": "sha256:synthetic-frontend-fixture-ie-alerts"
             }
           ]
         }
@@ -81,7 +63,7 @@
       },
       "interfaces": [
         {
-          "id": "ncsc_uk_advisories",
+          "id": "ncsc_uk",
           "kind": "live_store",
           "status": "acquired",
           "acquisition_freshness": "fresh",

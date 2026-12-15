@@ -13,7 +13,8 @@
     "advisories.ncsc.nl", "cert.cyber.gouv.fr", "www.cert.cyber.gouv.fr", "cert.europa.eu",
     "euvd.enisa.europa.eu", "euvdservices.enisa.europa.eu", "vulnerability.circl.lu",
     "www.vulnerability-lookup.org", "wid.cert-bund.de", "www.bsi.bund.de", "www.ncsc.nl",
-    "www.cert.at", "www.enisa.europa.eu", "www.data.gouv.fr",
+    "www.cert.at", "www.enisa.europa.eu", "www.data.gouv.fr", "www.ncsc.gov.ie",
+    "www.ncsc.gov.uk",
     "messervices.cyber.gouv.fr", "www.cve.org",
   ]);
   let data;
@@ -77,9 +78,23 @@
     }
     return block;
   }
+  function advisoryRecords(feed) {
+    if (!feed.records?.length) return null;
+    const block=el("details");
+    block.append(el("summary",c.advisoryRecords + " · " + numbers.format(feed.records.length)));
+    for (const record of feed.records) {
+      const identifiers=record.identifiers?.cve || [];
+      const label=identifiers.join(", ") || record.publisher_id || c.unknown;
+      const item=el("p");
+      item.append(official(record.url,label),el("span"," · " + localizedDate(record.published_at)));
+      block.append(item);
+    }
+    return block;
+  }
   function isQualifiedPublisher(publisher) {
     if (!["ncsc_ie", "ncsc_uk"].includes(publisher.id)) return true;
-    if (publisher.verified_acquisition_status !== "acquired") return false;
+    if (!["acquired", "not_modified", "acquired_current_only"].includes(
+      publisher.verified_acquisition_status)) return false;
     return (publisher.interfaces || []).some(feed =>
       (feed.evidence || []).length > 0 || Boolean(feed.conditional_evidence));
   }
@@ -163,6 +178,8 @@
       box.append(el("h4", titles[language === "fr" ? 1 : 0]),
         el("p", feed.kind === "live_store" ? c.live : c.replayed),
         detailsList(c.fields.map((label,i)=>[label,values[i]])));
+      const records=advisoryRecords(feed);
+      if (records) box.append(records);
       if (feed.snapshot_sha256 || feed.content_sha256) box.append(el("p", c.proof),
         el("code", feed.snapshot_sha256 || feed.content_sha256));
       box.append(receiptEntries([...(feed.evidence || []), ...(feed.conditional_evidence ? [feed.conditional_evidence] : [])]));
@@ -308,6 +325,17 @@
       mode.dataset.state=data.mode==="live_store" ? "fresh" : "stale";
       status.textContent=c.checked + " " + localizedDate(data.observed_at);
       const publishers=qualifiedPublishers(data.publishers);
+      const metricLabels=language==="fr"
+        ? {national_advisory_records:"Avis nationaux",national_advisory_identifier_groups:"Groupes d’identifiants nationaux"}
+        : {national_advisory_records:"National advisory records",national_advisory_identifier_groups:"National advisory identifier groups"};
+      const metrics=$(".eu-metrics");
+      if (metrics) for (const [stat,label] of Object.entries(metricLabels)) {
+        if (metrics.querySelector(`[data-stat="${stat}"]`)) continue;
+        const metric=el("div","", "eu-metric");
+        metric.append(el("dt",label),el("dd","—"));
+        metric.querySelector("dd").dataset.stat=stat;
+        metrics.append(metric);
+      }
       for (const metric of document.querySelectorAll("[data-stat]")) {
         const measured=data.totals?.[metric.dataset.stat];
         const value=metric.dataset.stat === "publishers" ? publishers.length : measured;

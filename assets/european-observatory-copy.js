@@ -5,7 +5,7 @@ const europeanObservatoryCopy = {
     snapshot:"Verified snapshot", live:"Live store", mixed:"Mixed evidence", offline:"Evidence unavailable",
     opening:"Loading verified intelligence…", retry:"Retry", unavailable:"The verified evidence service is unavailable. Metrics and source claims are withheld.",
     checked:"Status as of", historical:"Historical qualification", replayed:"Retained verified snapshot",
-    current:"Current-window interface", archive:"Historical channel", warnings:"Warning feed",
+    current:"Current-window interface", archive:"Historical channel", warnings:"Warning feed", advisoryRecords:"Advisory records",
     fresh:"Fresh", stale:"Stale", unknown:"Unavailable", timestamp_anomaly_future:"Future timestamp anomaly",
     success:"Acquired", not_modified:"Unchanged upstream", unavailableSource:"Source unavailable",
     fields:["Acquisition status","Acquisition freshness","Publisher freshness","Last attempted","Last successful","Publisher last update","Records retained","New records","Updated records"],
@@ -26,7 +26,7 @@ const europeanObservatoryCopy = {
     snapshot:"Instantané vérifié", live:"Stockage en direct", mixed:"Preuves mixtes", offline:"Preuves indisponibles",
     opening:"Chargement du renseignement vérifié…", retry:"Réessayer", unavailable:"Le service de preuves vérifiées est indisponible. Les indicateurs et les données des sources sont masqués.",
     checked:"État au", historical:"Qualification historique", replayed:"Instantané vérifié conservé",
-    current:"Interface de collecte récente", archive:"Canal historique", warnings:"Flux d’alertes",
+    current:"Interface de collecte récente", archive:"Canal historique", warnings:"Flux d’alertes", advisoryRecords:"Avis collectés",
     fresh:"À jour", stale:"Périmé", unknown:"Indisponible", timestamp_anomaly_future:"Date future anormale",
     success:"Collecté", not_modified:"Inchangé chez l’éditeur", unavailableSource:"Source indisponible",
     fields:["État de la collecte","Fraîcheur de la collecte","Fraîcheur de publication","Dernière tentative","Dernier succès","Dernière mise à jour éditeur","Enregistrements conservés","Nouveaux","Mis à jour"],
@@ -84,9 +84,8 @@ const observatoryPublisherNames = {
 const observatoryInterfaces = {
   anssi_avis:["CERT-FR Advisories","Avis CERT-FR"], anssi_alertes:["CERT-FR Alerts","Alertes CERT-FR"],
   euvd:["EUVD","EUVD"], cert_eu:["CERT-EU","CERT-EU"], circl:["CIRCL","CIRCL"],
-  ncsc_ie_news:["NCSC Ireland news","Actualités NCSC Ireland"],
-  ncsc_ie_alerts:["NCSC Ireland alerts","Alertes NCSC Ireland"],
-  ncsc_uk_advisories:["NCSC UK reports and advisories","Rapports et avis NCSC UK"],
+  ncsc_ie:["NCSC Ireland / CSIRT-IE alerts","Alertes NCSC Ireland / CSIRT-IE"],
+  ncsc_uk:["NCSC UK advisories","Avis NCSC UK"],
 };
 const observatoryLegalFr = {
   cert_fr:["Licence Ouverte 2.0, sauf indication contraire.","Citer l’éditeur, la source et la date. Vérifier les exceptions et les droits de tiers.","Avis et alertes de l’autorité française. Les avis peuvent reprendre les données d’un fournisseur ou d’un CNA."],
