@@ -61,3 +61,21 @@ test("unqualified Ireland and UK candidates remain withheld", async ({ page }) =
   await expect(page.locator("#map-nodes g[data-source]")).toHaveCount(0);
   await expect(page.locator('[data-stat="publishers"]')).toHaveText("0");
 });
+
+for (const language of ["en", "fr"]) {
+  test(`homepage hero European Intelligence CTA (${language})`, async ({ page }) => {
+    const suffix = language === "fr" ? "-fr" : "";
+    const target = `/european-intelligence${suffix}.html`;
+    await page.goto(`${base}/index${suffix}.html`);
+    const cta = page.locator(".hero .european-intelligence-cta");
+    await expect(cta).toHaveText(language === "fr"
+      ? "Explorer le renseignement européen ↗"
+      : "Explore European intelligence ↗");
+    await expect(cta).toHaveAttribute("href", target);
+    await expect(page.locator(".hero .actions > a")).toHaveCount(4);
+    await cta.click();
+    await expect(page).toHaveURL(`${base}${target}`);
+    await page.locator("header .brand").click();
+    await expect(page).toHaveURL(`${base}/index${suffix}.html`);
+  });
+}

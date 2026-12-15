@@ -93,6 +93,7 @@ header nav .links summary{color:var(--graphite)}.links details>div{background:va
 @media(max-width:600px){
   .actions>a,.dev-actions>a,.page-actions>a{width:100%;max-width:100%}
 }
+.hero .button.european-intelligence-cta{background:var(--forest);color:var(--ivory)}
 
 /* Minimal masthead: remove utility strapline, retain a single subtle separator */
 body > .utility{display:none!important}body > header{border-bottom:1px solid #d8d8d2;background:#f4f2eb}body > header nav{border:0}

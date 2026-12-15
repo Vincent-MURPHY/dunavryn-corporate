@@ -78,6 +78,60 @@ def run_browser(browser_type, language):
         assert page.locator("#map-nodes g[data-source]").count() == 0
         assert page.locator('[data-stat="publishers"]').inner_text() == "0"
 
+        page.set_viewport_size({"width": 1440, "height": 900})
+        suffix = "-fr" if language == "fr" else ""
+        resource_label = "Ressources" if language == "fr" else "Resources"
+        observatory_path = f"/european-intelligence{suffix}.html"
+        page.goto(f"{BASE_URL}/index{suffix}.html")
+        hero_cta = page.locator(".hero .european-intelligence-cta")
+        assert hero_cta.inner_text() == (
+            "Explorer le renseignement européen ↗"
+            if language == "fr"
+            else "Explore European intelligence ↗"
+        )
+        assert hero_cta.get_attribute("href") == observatory_path
+        assert page.locator(".hero .actions > a").count() == 4
+        hero_cta.click()
+        assert page.url.endswith(observatory_path)
+        page.locator("header .brand").click()
+        assert page.url.endswith(f"/index{suffix}.html")
+        page.locator("header nav .links > details > summary").filter(
+            has_text=resource_label
+        ).click()
+        page.locator(".resource-observatory > summary").click()
+        page.locator(f'.resource-observatory a[href="{observatory_path}"]').click()
+        assert page.url.endswith(observatory_path)
+        page.locator("header .brand").click()
+        assert page.url.endswith(f"/index{suffix}.html")
+        journey_link = "Explorer le renseignement européen ↗" if language == "fr" else "Explore European intelligence ↗"
+        page.get_by_role("link", name=journey_link).first.click()
+        assert page.url.endswith(observatory_path)
+        page.goto(f"{BASE_URL}/ats-intelligence{suffix}.html")
+        page.get_by_role("link", name=journey_link).click()
+        assert page.url.endswith(observatory_path)
+        page.goto(f"{BASE_URL}/mcp-scanner{suffix}.html")
+        page.get_by_role("link", name=journey_link).click()
+        assert page.url.endswith(observatory_path)
+        page.locator("header .lang-switch").click()
+        assert page.url.endswith("/european-intelligence-fr.html" if not suffix else "/european-intelligence.html")
+        page.locator("header .lang-switch").click()
+        assert page.url.endswith(observatory_path)
+
+        mobile = browser.new_page()
+        mock_api(mobile, FIXTURE)
+        mobile.set_viewport_size({"width": 390, "height": 844})
+        mobile.goto(f"{BASE_URL}/index{suffix}.html")
+        mobile.locator(".mobile-toggle").click()
+        mobile.locator("header nav .links > details > summary").filter(
+            has_text=resource_label
+        ).click()
+        mobile.locator(".resource-observatory > summary").click()
+        mobile.locator(
+            f'.resource-observatory a[href="{observatory_path}"]'
+        ).click()
+        assert mobile.url.endswith(observatory_path)
+        mobile.close()
+
 
 def main():
     browsers = os.environ.get("BROWSERS", "chromium,firefox").split(",")

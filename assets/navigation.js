@@ -78,6 +78,8 @@
 
 (()=>{const path=location.pathname;const fr=document.documentElement.lang==='fr';if(!/^\/mcp-scanner(?:-fr)?\.html$/.test(path))return;const main=document.querySelector('main');if(!main||main.querySelector('.observatory-context-link'))return;const section=document.createElement('section');section.className='wrap section observatory-context-link';const heading=document.createElement('h2');heading.textContent=fr?'Du scanner au renseignement européen':'From scanning to European intelligence';const copy=document.createElement('p');copy.textContent=fr?'Consultez les sources européennes vérifiées et leur provenance dans le renseignement européen.':'Review verified European sources and provenance in European Intelligence.';const link=document.createElement('a');link.href=fr?'/european-intelligence-fr.html':'/european-intelligence.html';link.textContent=fr?'Explorer le renseignement européen ↗':'Explore European intelligence ↗';section.append(heading,copy,link);main.append(section)})();
 
+(()=>{const actions=document.querySelector('.hero .actions');if(!actions||actions.querySelector('.european-intelligence-cta'))return;const fr=document.documentElement.lang==='fr';const link=document.createElement('a');link.className='button european-intelligence-cta';link.href=fr?'/european-intelligence-fr.html':'/european-intelligence.html';link.textContent=fr?'Explorer le renseignement européen ↗':'Explore European intelligence ↗';actions.append(link)})();
+
 
 
 /* Preserve language across all paired laboratory routes and documentation landing pages. */
