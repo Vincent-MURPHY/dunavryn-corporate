@@ -27,3 +27,21 @@ def test_map_geometry_and_observatory_asset_contract():
     assert "innerHTML" not in script and "insertAdjacentHTML" not in script
     assert 'credentials:"same-origin"' in script
     assert re.search(r"response\.ok.*coordinates\.ok", script)
+
+
+def test_navigation_hierarchy_and_contextual_entry_points():
+    navigation = (ROOT / "assets/navigation.js").read_text()
+    assert "resource-observatory" in navigation
+    assert "European Intelligence" in navigation
+    assert "Renseignement européen" in navigation
+    assert "/european-intelligence.html" in navigation
+    assert "/european-intelligence-fr.html" in navigation
+    for suffix in ("", "-fr"):
+        target = f"european-intelligence{suffix}.html"
+        for parent in ("index", "ats-intelligence", "solutions", "mcp-scanner"):
+            assert target in (ROOT / f"{parent}{suffix}.html").read_text() or (
+                parent == "mcp-scanner" and target in navigation
+            )
+        page = (ROOT / target).read_text()
+        assert "<footer>" in page
+        assert f'href="{target}"' in page
