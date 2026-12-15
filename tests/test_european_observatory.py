@@ -68,9 +68,18 @@ def test_public_snapshot_withholds_irish_advisories_but_preserves_publisher_link
     snapshot = json.loads((ROOT / "assets/european-observatory-data.json").read_text())
     ireland = next(item for item in snapshot["publishers"] if item["id"] == "ncsc_ie")
     uk = next(item for item in snapshot["publishers"] if item["id"] == "ncsc_uk")
+    interfaces = [
+        interface
+        for publisher in snapshot["publishers"]
+        for interface in publisher.get("interfaces", [])
+    ]
 
     assert snapshot["totals"]["publishers"] == 9
     assert snapshot["totals"]["current_window_interfaces"] == 6
+    assert snapshot["totals"]["fresh_acquisitions"] == sum(
+        interface.get("acquisition_freshness") == "fresh"
+        for interface in interfaces
+    )
     assert snapshot["totals"]["national_advisory_records"] == 2
     assert ireland["publication_scope"] == "publisher_link_only"
     assert ireland["verified_acquisition_status"] == "rights_restricted"

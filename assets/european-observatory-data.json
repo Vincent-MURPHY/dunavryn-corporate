@@ -844,7 +844,7 @@
     "national_base_snapshot_sha256": "f0e18f5feb01bca79ca28c927256e8c78a54a17138a78e1679d63d5a40675f1b",
     "national_source_register_sha256": "132e5aa33e2b5eb6959654b280584fd3f212def42a2b365345083d29f512fb12",
     "package_sha256": "4933da574f11dbcd7843e0306a428891f42347792798232e4b7c3dbcee0d9688",
-    "public_snapshot_sha256": "929997c89d2dbfa6b4a8f292b8dbc7d5426c7f4bd3072038f340e8e17d0065b5",
+    "public_snapshot_sha256": "143a9746649518a9fa107282a5281849f18910ce8e195368d590cbb7a2516784",
     "publication_filter": {
       "policy": "Irish advisory content withheld until feed-specific commercial rights are confirmed.",
       "publisher_link_preserved": "https://www.ncsc.gov.ie/news/",
@@ -1675,7 +1675,7 @@
   },
   "totals": {
     "current_window_interfaces": 6,
-    "fresh_acquisitions": 7,
+    "fresh_acquisitions": 1,
     "historical_cves": 6,
     "national_advisory_identifier_groups": 3,
     "national_advisory_records": 2,

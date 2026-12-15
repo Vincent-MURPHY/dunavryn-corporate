@@ -59,13 +59,8 @@ def build(source: dict) -> dict:
     result["totals"].update(
         current_window_interfaces=len(interfaces),
         fresh_acquisitions=sum(
-            publisher.get("verified_acquisition_status") in {
-                "acquired",
-                "not_modified",
-                "acquired_current_only",
-            }
-            and publisher["id"] != IRISH_SOURCE_ID
-            for publisher in result["publishers"]
+            feed.get("acquisition_freshness") == "fresh"
+            for feed in interfaces
         ),
         national_advisory_records=len(active_national_records),
         national_advisory_identifier_groups=len(identifier_groups),
