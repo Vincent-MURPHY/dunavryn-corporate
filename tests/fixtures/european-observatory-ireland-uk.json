@@ -1,0 +1,118 @@
+{
+  "schema": "dunavryn.european.observatory.v1",
+  "mode": "verified_snapshot",
+  "observed_at": "2026-12-15T07:00:00Z",
+  "historical_checked_at": "2026-12-15T07:00:00Z",
+  "totals": {
+    "publishers": 2,
+    "current_window_interfaces": 3,
+    "unique_records": 0,
+    "historical_cves": 0
+  },
+  "publishers": [
+    {
+      "id": "ncsc_ie",
+      "publisher": "NCSC Ireland / CSIRT-IE",
+      "publisher_authority": "Synthetic local fixture for frontend qualification",
+      "verified_acquisition_status": "acquired",
+      "official_documentation_urls": [
+        "https://www.ncsc.gov.ie/news/"
+      ],
+      "commercial_reuse": {
+        "confirmed_conditions": "Synthetic fixture only.",
+        "attribution": "Synthetic fixture only.",
+        "unresolved": "Not evidence for commercial reuse."
+      },
+      "interfaces": [
+        {
+          "id": "ncsc_ie_news",
+          "kind": "live_store",
+          "status": "acquired",
+          "acquisition_freshness": "fresh",
+          "publisher_freshness": "fresh",
+          "last_attempt_at": "2026-12-15T07:00:00Z",
+          "last_success_at": "2026-12-15T07:00:00Z",
+          "last_publisher_update": "2026-12-15T07:00:00Z",
+          "record_count": 0,
+          "new_count": 0,
+          "updated_count": 0,
+          "evidence": [
+            {
+              "source": "https://www.ncsc.gov.ie/news/",
+              "retrieved_at": "2026-12-15T07:00:00Z",
+              "sha256": "sha256:synthetic-frontend-fixture-ie"
+            }
+          ]
+        },
+        {
+          "id": "ncsc_ie_alerts",
+          "kind": "live_store",
+          "status": "acquired",
+          "acquisition_freshness": "fresh",
+          "publisher_freshness": "fresh",
+          "last_attempt_at": "2026-12-15T07:00:00Z",
+          "last_success_at": "2026-12-15T07:00:00Z",
+          "last_publisher_update": "2026-12-15T07:00:00Z",
+          "record_count": 0,
+          "new_count": 0,
+          "updated_count": 0,
+          "evidence": [
+            {
+              "source": "https://www.ncsc.gov.ie/news/alerts.rss",
+              "retrieved_at": "2026-12-15T07:00:00Z",
+              "sha256": "sha256:synthetic-frontend-fixture-ie-alerts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncsc_uk",
+      "publisher": "NCSC UK",
+      "publisher_authority": "Synthetic local fixture for frontend qualification",
+      "verified_acquisition_status": "acquired",
+      "official_documentation_urls": [
+        "https://www.ncsc.gov.uk/section/keep-up-to-date/reports-advisories"
+      ],
+      "commercial_reuse": {
+        "confirmed_conditions": "Synthetic fixture only.",
+        "attribution": "Synthetic fixture only.",
+        "unresolved": "Not evidence for commercial reuse."
+      },
+      "interfaces": [
+        {
+          "id": "ncsc_uk_advisories",
+          "kind": "live_store",
+          "status": "acquired",
+          "acquisition_freshness": "fresh",
+          "publisher_freshness": "fresh",
+          "last_attempt_at": "2026-12-15T07:00:00Z",
+          "last_success_at": "2026-12-15T07:00:00Z",
+          "last_publisher_update": "2026-12-15T07:00:00Z",
+          "record_count": 0,
+          "new_count": 0,
+          "updated_count": 0,
+          "evidence": [
+            {
+              "source": "https://www.ncsc.gov.uk/section/keep-up-to-date/reports-advisories",
+              "retrieved_at": "2026-12-15T07:00:00Z",
+              "sha256": "sha256:synthetic-frontend-fixture-uk"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "historical_records": [],
+  "methodology": {
+    "recommendations": [],
+    "official_document": {
+      "url": "https://www.ncsc.gov.uk/collection/using-ai"
+    }
+  },
+  "provenance": {
+    "package_sha256": "sha256:synthetic-frontend-fixture-package",
+    "history_receipt_sha256": "sha256:synthetic-frontend-fixture-history",
+    "runtime_receipt_sha256": "sha256:synthetic-frontend-fixture-runtime"
+  }
+}

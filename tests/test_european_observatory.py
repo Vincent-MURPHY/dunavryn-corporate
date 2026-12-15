@@ -21,7 +21,7 @@ def test_map_geometry_and_observatory_asset_contract():
     geom = (ROOT / "assets/europe-observatory-map.svg").read_text()
     assert "Natural Earth" in geom and geom.count("<path ") > 30
     nodes = json.loads((ROOT / "assets/europe-observatory-nodes.json").read_text())
-    assert len(nodes) == 8 and nodes["ireland"]["country"] == "IE"
+    assert len(nodes) == 10 and nodes["ireland"]["country"] == "IE"
     assert all(0 < item["x"] < 1000 and 0 < item["y"] < 640 for item in nodes.values())
     script = (ROOT / "assets/european-observatory.js").read_text()
     assert "innerHTML" not in script and "insertAdjacentHTML" not in script
@@ -45,3 +45,15 @@ def test_navigation_hierarchy_and_contextual_entry_points():
         page = (ROOT / target).read_text()
         assert "<footer>" in page
         assert f'href="{target}"' in page
+
+
+def test_ireland_and_uk_coordinates_are_qualified_data_driven():
+    nodes = json.loads((ROOT / "assets/europe-observatory-nodes.json").read_text())
+    assert nodes["ncsc_ie"] == {"country": "IE", "dx": -58, "dy": -18, "x": 267.0, "y": 259.9}
+    assert nodes["ncsc_uk"] == {"country": "GB", "dx": 26, "dy": -18, "x": 323.0, "y": 231.0}
+    copy = (ROOT / "assets/european-observatory-copy.js").read_text()
+    assert 'ncsc_ie:"NCSC Ireland / CSIRT-IE"' in copy
+    assert 'ncsc_uk:"NCSC UK"' in copy
+    script = (ROOT / "assets/european-observatory.js").read_text()
+    assert 'publisher.verified_acquisition_status !== "acquired"' in script
+    assert "conditional_evidence" in script

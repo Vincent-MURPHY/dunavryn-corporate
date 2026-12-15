@@ -1,0 +1,93 @@
+"""Local browser acceptance for the Ireland/UK Observatory frontend contract.
+
+The API response is an explicitly synthetic fixture. It is never bundled into
+the site or used as evidence for production intelligence.
+"""
+
+import json
+import os
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE_URL = os.environ.get("BASE_URL", "http://127.0.0.1:8000")
+FIXTURE = json.loads(
+    (ROOT / "tests/fixtures/european-observatory-ireland-uk.json").read_text()
+)
+
+
+def mock_api(page, payload):
+    page.route(
+        "**/v1/observatory/european-intelligence",
+        lambda route: route.fulfill(
+            content_type="application/json", body=json.dumps(payload)
+        ),
+    )
+
+
+def assert_qualified_publishers(page, language):
+    page.wait_for_selector("#publisher-directory .eu-publisher")
+    assert page.locator("#publisher-directory .eu-publisher").count() == 2
+    for name in ("NCSC Ireland / CSIRT-IE", "NCSC UK"):
+        assert page.locator("#publisher-directory").get_by_text(name, exact=True).count() == 1
+    for source in ("ncsc_ie", "ncsc_uk"):
+        node = page.locator(f'#map-nodes g[data-source="{source}"]')
+        assert node.get_attribute("role") == "button"
+        assert node.get_attribute("tabindex") == "0"
+        assert node.bounding_box() is not None
+    ireland_label = page.locator('#map-nodes g[data-source="ncsc_ie"] text').bounding_box()
+    uk_label = page.locator('#map-nodes g[data-source="ncsc_uk"] text').bounding_box()
+    assert ireland_label and uk_label
+    assert ireland_label["width"] > 0 and uk_label["width"] > 0
+    assert ireland_label["x"] + ireland_label["width"] < uk_label["x"]
+    expected_status = "État au" if language == "fr" else "Status as of"
+    assert expected_status in page.locator("#observatory-status").inner_text()
+
+
+def run_browser(browser_type, language):
+    with browser_type.launch() as browser:
+        page = browser.new_page()
+        mock_api(page, FIXTURE)
+        suffix = "-fr" if language == "fr" else ""
+        page.goto(f"{BASE_URL}/european-intelligence{suffix}.html")
+        assert_qualified_publishers(page, language)
+        page.locator('#publisher-directory button[data-source="ncsc_ie"]').click()
+        assert page.locator("#source-details > h3").inner_text() == "NCSC Ireland / CSIRT-IE"
+        page.locator('#map-nodes g[data-source="ncsc_uk"]').press("Enter")
+        assert page.locator("#source-details > h3").inner_text() == "NCSC UK"
+
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.reload()
+        mock_api(page, FIXTURE)
+        page.reload()
+        assert_qualified_publishers(page, language)
+        page.locator("header .mobile-toggle").click()
+        assert page.locator("header nav .links").get_attribute("hidden") is None
+
+        pending = json.loads(json.dumps(FIXTURE))
+        for publisher in pending["publishers"]:
+            publisher["verified_acquisition_status"] = "pending_qualification"
+            for feed in publisher["interfaces"]:
+                feed["evidence"] = []
+        page.unroute("**/v1/observatory/european-intelligence")
+        mock_api(page, pending)
+        page.reload()
+        assert page.locator("#publisher-directory .eu-publisher").count() == 0
+        assert page.locator("#map-nodes g[data-source]").count() == 0
+        assert page.locator('[data-stat="publishers"]').inner_text() == "0"
+
+
+def main():
+    browsers = os.environ.get("BROWSERS", "chromium,firefox").split(",")
+    with sync_playwright() as playwright:
+        for browser_name in browsers:
+            browser_type = getattr(playwright, browser_name.strip())
+            for language in ("en", "fr"):
+                run_browser(browser_type, language)
+    print("PASS: qualified Ireland/UK map, directory, accessibility, mobile and withholding checks")
+
+
+if __name__ == "__main__":
+    main()

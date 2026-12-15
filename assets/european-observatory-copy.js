@@ -79,10 +79,14 @@ const anssiRecommendationsFr = [
 const observatoryPublisherNames = {
   cert_fr:"ANSSI / CERT-FR", euvd:"ENISA / EUVD", cert_eu:"CERT-EU", circl:"CIRCL Luxembourg",
   bsi:"BSI / CERT-Bund", ncsc_nl:"NCSC-NL", cert_at:"CERT.at",
+  ncsc_ie:"NCSC Ireland / CSIRT-IE", ncsc_uk:"NCSC UK",
 };
 const observatoryInterfaces = {
   anssi_avis:["CERT-FR Advisories","Avis CERT-FR"], anssi_alertes:["CERT-FR Alerts","Alertes CERT-FR"],
   euvd:["EUVD","EUVD"], cert_eu:["CERT-EU","CERT-EU"], circl:["CIRCL","CIRCL"],
+  ncsc_ie_news:["NCSC Ireland news","Actualités NCSC Ireland"],
+  ncsc_ie_alerts:["NCSC Ireland alerts","Alertes NCSC Ireland"],
+  ncsc_uk_advisories:["NCSC UK reports and advisories","Rapports et avis NCSC UK"],
 };
 const observatoryLegalFr = {
   cert_fr:["Licence Ouverte 2.0, sauf indication contraire.","Citer l’éditeur, la source et la date. Vérifier les exceptions et les droits de tiers.","Avis et alertes de l’autorité française. Les avis peuvent reprendre les données d’un fournisseur ou d’un CNA."],
@@ -92,4 +96,6 @@ const observatoryLegalFr = {
   bsi:["Les mentions TLP encadrent la diffusion. Droits de redistribution commerciale à vérifier.","Conserver l’éditeur, les identifiants, les liens et les mentions amont.","Autorité fédérale allemande. Les publications WID peuvent reprendre des avis de fournisseurs et de CNA."],
   ncsc_nl:["CC0 selon la notice générale NCSC, sauf exception. Portée sur le flux CSAF à confirmer.","Conserver la provenance et vérifier les informations propres à l’avis et les droits de tiers.","Autorité néerlandaise. Les avis CSAF peuvent reprendre des données de fournisseurs et de CNA."],
   cert_at:["Le flux est public. Les conditions de redistribution commerciale restent à vérifier.","Conserver l’éditeur et les liens des avis. Vérifier les droits de tiers.","CSIRT autrichien. Les alertes peuvent reprendre des avis amont."],
+  ncsc_ie:["Conditions de réutilisation commerciale et portée des flux à confirmer avant toute publication.","Conserver l’autorité, l’URL, l’identifiant et la date de chaque avis.","Source irlandaise proposée; aucune acquisition qualifiée n’est affichée par la Corporate sans preuve Core."],
+  ncsc_uk:["Conditions de réutilisation commerciale et portée des flux à confirmer avant toute publication.","Conserver l’autorité, l’URL, l’identifiant et la date de chaque avis.","Source britannique proposée; aucune acquisition qualifiée n’est affichée par la Corporate sans preuve Core."],
 };

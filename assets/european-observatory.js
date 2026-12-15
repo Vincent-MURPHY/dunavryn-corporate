@@ -77,6 +77,15 @@
     }
     return block;
   }
+  function isQualifiedPublisher(publisher) {
+    if (!["ncsc_ie", "ncsc_uk"].includes(publisher.id)) return true;
+    if (publisher.verified_acquisition_status !== "acquired") return false;
+    return (publisher.interfaces || []).some(feed =>
+      (feed.evidence || []).length > 0 || Boolean(feed.conditional_evidence));
+  }
+  function qualifiedPublishers(publishers) {
+    return publishers.filter(isQualifiedPublisher);
+  }
   function map(publishers) {
     const nodes = $("map-nodes"), lines = $("map-edges");
     nodes.replaceChildren();
@@ -298,12 +307,15 @@
       mode.textContent=({live_store:c.live,mixed:c.mixed,verified_snapshot:c.snapshot})[data.mode] || c.offline;
       mode.dataset.state=data.mode==="live_store" ? "fresh" : "stale";
       status.textContent=c.checked + " " + localizedDate(data.observed_at);
+      const publishers=qualifiedPublishers(data.publishers);
       for (const metric of document.querySelectorAll("[data-stat]")) {
         const measured=data.totals?.[metric.dataset.stat];
-        metric.textContent=typeof measured==="number" ? numbers.format(measured) : "—";
+        const value=metric.dataset.stat === "publishers" ? publishers.length : measured;
+        metric.textContent=typeof value==="number" ? numbers.format(value) : "—";
       }
-      directory(data.publishers);map(data.publishers);
-      if (data.publishers.length) select(selection || data.publishers[0].id);
+      directory(publishers);map(publishers);
+      if (publishers.length) select(selection && publishers.some(item => item.id === selection)
+        ? selection : publishers[0].id);
       records();methodology(data.methodology);provenance();
     } catch {
       data=undefined;

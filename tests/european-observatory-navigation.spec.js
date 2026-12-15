@@ -1,0 +1,63 @@
+const { test, expect } = require("@playwright/test");
+const fixture = require("./fixtures/european-observatory-ireland-uk.json");
+
+const base = process.env.BASE_URL || "http://127.0.0.1:8000";
+
+async function mockObservatory(page) {
+  await page.route("**/v1/observatory/european-intelligence", async (route) => {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify(fixture) });
+  });
+}
+
+for (const language of ["en", "fr"]) {
+  test(`Ireland and UK map and directory selection (${language})`, async ({ page }) => {
+    await mockObservatory(page);
+    await page.goto(`${base}/european-intelligence${language === "fr" ? "-fr" : ""}.html`);
+    await expect(page.locator("#observatory-status")).toContainText(
+      language === "fr" ? "État au" : "Status as of",
+    );
+
+    const names = language === "fr"
+      ? ["NCSC Ireland / CSIRT-IE", "NCSC UK"]
+      : ["NCSC Ireland / CSIRT-IE", "NCSC UK"];
+    for (const name of names) {
+      await expect(page.locator("#publisher-directory")).toContainText(name);
+    }
+    await expect(page.locator("#publisher-directory .eu-publisher")).toHaveCount(2);
+    await expect(page.locator('#map-nodes g[data-source="ncsc_ie"]')).toHaveAttribute("aria-label", names[0]);
+    await expect(page.locator('#map-nodes g[data-source="ncsc_uk"]')).toHaveAttribute("aria-label", names[1]);
+
+    await page.locator('#publisher-directory button[data-source="ncsc_ie"]').click();
+    await expect(page.locator("#source-details > h3")).toHaveText(names[0]);
+    await page.locator('#map-nodes g[data-source="ncsc_uk"]').press("Enter");
+    await expect(page.locator("#source-details > h3")).toHaveText(names[1]);
+
+    for (const id of ["ncsc_ie", "ncsc_uk"]) {
+      const box = await page.locator(`#map-nodes g[data-source="${id}"]`).boundingBox();
+      expect(box, id).not.toBeNull();
+      await expect(page.locator(`#map-nodes g[data-source="${id}"]`)).toHaveAttribute("tabindex", "0");
+      await expect(page.locator(`#map-nodes g[data-source="${id}"]`)).toHaveAttribute("role", "button");
+    }
+    const irelandLabel = await page.locator('#map-nodes g[data-source="ncsc_ie"] text').boundingBox();
+    const ukLabel = await page.locator('#map-nodes g[data-source="ncsc_uk"] text').boundingBox();
+    expect(irelandLabel?.width).toBeGreaterThan(0);
+    expect(ukLabel?.width).toBeGreaterThan(0);
+    expect(irelandLabel.x + irelandLabel.width).toBeLessThan(ukLabel.x);
+  });
+}
+
+test("unqualified Ireland and UK candidates remain withheld", async ({ page }) => {
+  const pending = structuredClone(fixture);
+  pending.publishers = pending.publishers.map((publisher) => ({
+    ...publisher,
+    verified_acquisition_status: "pending_qualification",
+    interfaces: publisher.interfaces.map((feed) => ({ ...feed, evidence: [] })),
+  }));
+  await page.route("**/v1/observatory/european-intelligence", async (route) => {
+    await route.fulfill({ contentType: "application/json", body: JSON.stringify(pending) });
+  });
+  await page.goto(`${base}/european-intelligence.html`);
+  await expect(page.locator("#publisher-directory .eu-publisher")).toHaveCount(0);
+  await expect(page.locator("#map-nodes g[data-source]")).toHaveCount(0);
+  await expect(page.locator('[data-stat="publishers"]')).toHaveText("0");
+});
