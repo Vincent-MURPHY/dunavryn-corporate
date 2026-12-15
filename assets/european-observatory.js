@@ -17,6 +17,7 @@
     "www.ncsc.gov.uk",
     "messervices.cyber.gouv.fr", "www.cve.org",
   ]);
+  const publicStaticHosts = new Set(["dunavryn.com", "www.dunavryn.com"]);
   let data;
   let locations = {};
   let selection;
@@ -101,6 +102,30 @@
   }
   function qualifiedPublishers(publishers) {
     return publishers.filter(isQualifiedPublisher);
+  }
+  function publicSnapshot(payload) {
+    if (!publicStaticHosts.has(location.hostname)) return payload;
+    const snapshot = JSON.parse(JSON.stringify(payload));
+    for (const publisher of snapshot.publishers || []) {
+      if (publisher.id !== "ncsc_ie") continue;
+      publisher.interfaces = [];
+      publisher.publication_scope = "publisher_link_only";
+      publisher.verified_acquisition_status = "rights_restricted";
+    }
+    const nationalFeeds = (snapshot.publishers || [])
+      .filter(publisher => ["ncsc_ie", "ncsc_uk"].includes(publisher.id))
+      .flatMap(publisher => publisher.interfaces || []);
+    const nationalRecords = nationalFeeds.flatMap(feed => feed.records || []);
+    snapshot.totals = {
+      ...snapshot.totals,
+      current_window_interfaces: (snapshot.publishers || [])
+        .reduce((count, publisher) => count + (publisher.interfaces || []).length, 0),
+      national_advisory_records: nationalRecords.length,
+      national_advisory_identifier_groups: new Set(
+        nationalRecords.flatMap(record => record.identifiers?.cve || [])
+      ).size,
+    };
+    return snapshot;
   }
   function map(publishers) {
     const nodes = $("map-nodes"), lines = $("map-edges");
@@ -320,20 +345,27 @@
     status.dataset.tone="";
     try {
       const staticData = document.querySelector('meta[name="observatory-static-data"]')?.content;
-      const [response,coordinates]=await Promise.all([
-        fetch("/v1/observatory/european-intelligence",{cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(8000)}),
+      const loadData = async () => {
+        if (publicStaticHosts.has(location.hostname)) {
+          if (!staticData) throw new Error("public snapshot");
+          const fallback = await fetch(staticData,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+          if (!fallback.ok) throw new Error("static snapshot");
+          return publicSnapshot(await fallback.json());
+        }
+        const response = await fetch("/v1/observatory/european-intelligence",
+          {cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(8000)});
+        if (response.ok) return response.json();
+        if (!staticData) throw new Error("evidence service");
+        const fallback = await fetch(staticData,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+        if (!fallback.ok) throw new Error("static snapshot");
+        return fallback.json();
+      };
+      const [payload,coordinates]=await Promise.all([
+        loadData(),
         fetch("assets/europe-observatory-nodes.json",{signal:AbortSignal.timeout(8000)}),
       ]);
       if (!coordinates.ok) throw new Error("coordinates");
-      if (response.ok) {
-        data=await response.json();
-      } else if (staticData) {
-        const fallback = await fetch(staticData,{cache:"no-store",signal:AbortSignal.timeout(8000)});
-        if (!fallback.ok) throw new Error("static snapshot");
-        data=await fallback.json();
-      } else {
-        throw new Error("evidence service");
-      }
+      data=payload;
       locations=await coordinates.json();
       if (data.schema!=="dunavryn.european.observatory.v1" || !Array.isArray(data.publishers)) throw new Error("format");
       mode.textContent=({live_store:c.live,mixed:c.mixed,verified_snapshot:c.snapshot})[data.mode] || c.offline;
