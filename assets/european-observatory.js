@@ -348,7 +348,25 @@
       const loadData = async () => {
         if (publicStaticHosts.has(location.hostname)) {
           if (!staticData) throw new Error("public snapshot");
-          const fallback = await fetch(staticData,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+          const url = new URL(staticData, location.href);
+          const version = url.searchParams.get("v") || "";
+          if (url.origin !== location.origin || url.pathname !== "/assets/european-observatory-data.json"
+              || url.search !== `?v=${version}` || url.hash || !/^[0-9a-f]{64}$/.test(version)) {
+            throw new Error("invalid public snapshot version");
+          }
+          // Check the current publication before consulting the reusable snapshot body.
+          const current = new URL("/assets/european-observatory-version.json", location.href);
+          current.searchParams.set("check", crypto.getRandomValues(new Uint32Array(2)).join("-"));
+          const marker = await fetch(current, {
+            cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8000),
+          });
+          if (!marker.ok || (await marker.json()).sha256 !== version) {
+            throw new Error("public snapshot version out of date");
+          }
+          const digest = String.fromCharCode(...version.match(/../g).map(byte => parseInt(byte, 16)));
+          const fallback = await fetch(url, {
+            integrity: `sha256-${btoa(digest)}`, redirect: "error", signal: AbortSignal.timeout(8000),
+          });
           if (!fallback.ok) throw new Error("static snapshot");
           return publicSnapshot(await fallback.json());
         }
@@ -407,5 +425,14 @@
   $("clear-vulnerability-filter").addEventListener("click", () => {
     $("vulnerability-filter").value=""; records(); $("vulnerability-filter").focus();
   });
+  if (publicStaticHosts.has(location.hostname)) {
+    // A history restore can reuse the rendered DOM without running the publication check.
+    window.addEventListener("pagehide", event => {
+      if (event.persisted) $("intelligence").hidden = true;
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) location.reload();
+    });
+  }
   load();
 })();

@@ -73,7 +73,7 @@ test("Pages static snapshot preserves Ireland link while withholding its advisor
   await expect(ireland).toContainText("Official publisher link only");
   await ireland.click();
   await expect(page.locator("#source-details")).toContainText("Advisory content is withheld");
-  await expect(page.locator("#source-details a[href=\"https://www.ncsc.gov.ie/news/\"]")).toBeVisible();
+  await expect(page.locator("#source-details > .eu-refs a[href=\"https://www.ncsc.gov.ie/news/\"]")).toBeVisible();
   await expect(page.locator("#source-details")).not.toContainText("2612110249");
   await expect(page.locator('[data-stat="national_advisory_records"]')).toHaveText("2");
 });

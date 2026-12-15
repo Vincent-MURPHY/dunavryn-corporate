@@ -87,3 +87,21 @@ def test_public_snapshot_withholds_irish_advisories_but_preserves_publisher_link
     assert "https://www.ncsc.gov.ie/news/" in ireland["official_documentation_urls"]
     assert uk["interfaces"][0]["record_count"] == 2
     assert snapshot["provenance"]["public_snapshot_sha256"]
+
+
+def test_publication_pages_pin_exact_body_and_reuse_corporate_asset_keys():
+    from hashlib import sha256
+
+    assets = ROOT / "assets"
+    version = sha256((assets / "european-observatory-data.json").read_bytes()).hexdigest()
+    loader = sha256((assets / "european-observatory.js").read_bytes()).hexdigest()
+    assert json.loads((assets / "european-observatory-version.json").read_bytes()) == {"sha256": version}
+    for suffix in ("", "-fr"):
+        home = (ROOT / f"index{suffix}.html").read_text()
+        page = (ROOT / f"european-intelligence{suffix}.html").read_text()
+        assert f'name="observatory-static-data" content="assets/european-observatory-data.json?v={version}"' in page
+        assert f'src="assets/european-observatory.js?v={loader}"' in page
+        for asset in ("site.css", "navigation.js"):
+            shared = re.search(rf'"(assets/{re.escape(asset)}\?v=[^"]+)"', home)
+            assert shared is not None and f'"{shared[1]}"' in page
+    assert not list((ROOT / "evidence").glob("**/*.*"))
