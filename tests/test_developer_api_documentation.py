@@ -16,6 +16,7 @@ class Reference(HTMLParser):
         self.operations = []
         self.anchors = set()
         self.scripts = []
+        self.styles = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -26,6 +27,8 @@ class Reference(HTMLParser):
             self.anchors.add(attrs["id"])
         if tag == "script" and "src" in attrs:
             self.scripts.append(attrs["src"])
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.styles.append(attrs["href"])
 
 
 def test_catalogue_and_legacy_download_present_the_same_operations():
@@ -49,14 +52,25 @@ def test_catalogue_and_legacy_download_present_the_same_operations():
 
 
 def test_explorer_reads_the_canonical_contract_without_submitting_requests():
-    runner = (ROOT / "assets/developer-reference.js").read_text(encoding="utf-8")
+    runner_bytes = (ROOT / "assets/developer-reference.js").read_bytes()
+    runner = runner_bytes.decode("utf-8")
     for setting in ("supportedSubmitMethods: []", "tryItOutEnabled: false", "persistAuthorization: false", "validatorUrl: null"):
         assert setting in runner
     assert 'fetch(`openapi.json?v=${explorer.dataset.contractVersion}`, { credentials: "omit" })' in runner
+    assert 'asset.crossOrigin = "anonymous"' in runner and "asset.integrity = integrity" in runner
     version = sha256((ROOT / "docs/openapi.json").read_bytes()).hexdigest()[:16]
+    runner_version = sha256(runner_bytes).hexdigest()[:16]
     for suffix in ("", "-fr"):
         path = ROOT / f"docs/swagger{suffix}.html"
         assert f'data-contract-version="{version}"' in path.read_text(encoding="utf-8")
         page = Reference(path)
-        assert "swagger-ui" in page.anchors
-        assert "../assets/developer-reference.js" in page.scripts
+        assert {"swagger-ui", "swagger-load", "swagger-status"} <= page.anchors
+        assert f"../assets/developer-reference.js?v={runner_version}" in page.scripts
+        assert all("cdn.jsdelivr.net" not in url for url in page.scripts + page.styles)
+
+
+def test_access_pages_reuse_the_developer_pages_browser_cache_key():
+    version = sha256((ROOT / "assets/redesign-developers.js").read_bytes()).hexdigest()[:16]
+    for suffix in ("", "-fr"):
+        for path in (f"developers{suffix}.html", f"docs/index{suffix}.html", f"docs/access{suffix}.html"):
+            assert f"/assets/redesign-developers.js?v={version}" in Reference(ROOT / path).scripts
