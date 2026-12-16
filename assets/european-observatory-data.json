@@ -837,14 +837,14 @@
     ]
   },
   "mode": "verified_snapshot",
-  "observed_at": "2026-12-15T07:46:57.962807+00:00",
+  "observed_at": "2026-12-16T16:59:39.447906+00:00",
   "provenance": {
     "history_receipt_sha256": "38aa37eb5ddf3e366f942d2f08133e2e6a53efd7f99c4e13faf2e1dff489452c",
     "methodology_sha256": "62d97277cad795e448b13e8045177074542a2ca2fdd195c129f4b801d2853fb9",
     "national_base_snapshot_sha256": "f0e18f5feb01bca79ca28c927256e8c78a54a17138a78e1679d63d5a40675f1b",
     "national_source_register_sha256": "132e5aa33e2b5eb6959654b280584fd3f212def42a2b365345083d29f512fb12",
     "package_sha256": "4933da574f11dbcd7843e0306a428891f42347792798232e4b7c3dbcee0d9688",
-    "public_snapshot_sha256": "143a9746649518a9fa107282a5281849f18910ce8e195368d590cbb7a2516784",
+    "public_snapshot_sha256": "d4428c0fa59c1683581a3e8aab3b768c206b1ae28f585eafc6b7ac5432554542",
     "publication_filter": {
       "policy": "Irish advisory content withheld until feed-specific commercial rights are confirmed.",
       "publisher_link_preserved": "https://www.ncsc.gov.ie/news/",
@@ -876,153 +876,146 @@
       "id": "cert_fr",
       "interfaces": [
         {
-          "acquisition_freshness": "stale",
-          "conditional_evidence": {
-            "http_status": 304,
-            "retrieved_at": "2026-12-14T12:21:28.380852+00:00",
-            "source": "https://www.cert.cyber.gouv.fr/avis/json/"
-          },
-          "content_sha256": "sha256:b05fc7f57dead08ce1526aaaeebce95429ad9996dd7d0c9c52cfd5535f912a7f",
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:c4faa0d452b0f6d5d74ee348c44ae272279130a084052773ce9f766c3a65125a",
           "evidence": [
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:45.823327+00:00",
-              "sha256": "9227de035b008fe636393e5ef2f5c7ea660520a47639a8d15909c8d104e0733d",
+              "retrieved_at": "2026-12-16T16:59:18.322382+00:00",
+              "sha256": "0d503dd2972e25ff4a1f7357337865b338f41851f3e12fdc9e4f8f71d4c910be",
               "source": "https://www.cert.cyber.gouv.fr/avis/json/",
               "validators": {
-                "etag": "\"6d20e9304555b1f3744f311e9f03095f\"",
-                "last-modified": "Fri, 11 Dec 2026 14:39:38 GMT"
+                "etag": "\"ae74e46b801bdc1a0ad0c8d8a3a98b6c\"",
+                "last-modified": "Wed, 16 Dec 2026 16:15:33 GMT"
               }
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:45.998947+00:00",
+              "retrieved_at": "2026-12-16T16:59:18.765988+00:00",
+              "sha256": "36ffeb96d7e3322fe0aba760959aeecdbc22374ffad316608eda53a57cd76491",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:19.760892+00:00",
+              "sha256": "4dca740210cc4a875e6a02050fd61d1c49e9273d05523a245c7f4dbd8832bd44",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:20.774237+00:00",
+              "sha256": "9fee9256b22b3dd35838b97ea2ca7b0446ec1b296c0ab4c35e8c5f66ca4bda6c",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1622/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:25.370161+00:00",
+              "sha256": "fe1e54ca77115d6549b427d40c87c64a95bdf5b2b655a1bc26b0eae044ed34df",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:26.369867+00:00",
+              "sha256": "aff58ed84a0afc5d0980ebf6800bb17e9e533236e0af4aec61f4e646aaa29285",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1737/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:27.412235+00:00",
               "sha256": "577d6a89c10ee578c3b0462dd01f1243953b8daa68dc54d79f58352b889c3abe",
               "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1736/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:46.988822+00:00",
+              "retrieved_at": "2026-12-16T16:59:28.348101+00:00",
               "sha256": "4fb6a9a6047b9f545a3d588e791c637cb4ab50f1756dfa711f35b10179af0ab8",
               "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:47.997766+00:00",
+              "retrieved_at": "2026-12-16T16:59:29.349262+00:00",
               "sha256": "d25e995d19b824dc713eec52c80fceb1b8a53b24e2053a2252103b99b4f20963",
               "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1734/json/"
-            },
-            {
-              "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:49.055104+00:00",
-              "sha256": "507e702a2d4b49c406f8680ceff622148b85f9ed11f0fca175e37e09d84254ac",
-              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1733/json/"
-            },
-            {
-              "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:49.997896+00:00",
-              "sha256": "e654ebf1f556180341225e95dd66dba963e1c405315afbc735a929d29579e85f",
-              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1732/json/"
-            },
-            {
-              "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:50.962672+00:00",
-              "sha256": "5a72be71e81a09cd80d430ed7e91adc135c392338a64d235395b63352a59e185",
-              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1731/json/"
-            },
-            {
-              "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:51.961489+00:00",
-              "sha256": "20a7ff0fd2b36afe0883fc700a4fb3521ba57cf469ef58a74f42bd7796a8f28f",
-              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1730/json/"
-            },
-            {
-              "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:52.958102+00:00",
-              "sha256": "d54fcdb04a979698e37282739e70555958d40a6a759dc543b19d202cbdd16b94",
-              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1729/json/"
             }
           ],
           "failure_reason": null,
           "id": "anssi_avis",
           "kind": "verified_snapshot",
-          "last_attempt_at": "2026-12-14T12:21:28.276529+00:00",
-          "last_publisher_update": "2026-12-11T00:00:00+00:00",
-          "last_success_at": "2026-12-14T12:21:28.381191+00:00",
-          "new_count": 0,
+          "last_attempt_at": "2026-12-16T16:59:17.732604+00:00",
+          "last_publisher_update": "2026-12-16T00:00:00+00:00",
+          "last_success_at": "2026-12-16T16:59:29.354555+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
           "publisher_freshness": "stale",
           "quarantined_count": 0,
           "record_count": 8,
           "snapshot_generation": null,
           "snapshot_sha256": "317b8c3edcb9c1d316c10a0a3e610d13fffbc32df25841d6921295aee4a8c434",
-          "status": "not_modified",
+          "status": "success",
           "updated_count": 0,
           "window_record_count": 8
         },
         {
-          "acquisition_freshness": "stale",
-          "conditional_evidence": {
-            "http_status": 304,
-            "retrieved_at": "2026-12-14T12:21:29.364849+00:00",
-            "source": "https://www.cert.cyber.gouv.fr/alerte/json/"
-          },
-          "content_sha256": "sha256:305c8ab854338c70d32527aca221c3307f23b9132e60a1af8d1d67674e4f0a2a",
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:c884ab2f3f3774e6ba8647a4e1f1aae27124f344539e909846d5ce417f98b452",
           "evidence": [
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:54.036296+00:00",
-              "sha256": "0420153f767956223effbab33521329856431cd22a0e7c49718ef19a1a6edc9b",
+              "retrieved_at": "2026-12-16T16:59:30.349684+00:00",
+              "sha256": "bd73232ec50d68ae55a8f060302696d5ed12e1d9a41a59499da5cea18bb2af3b",
               "source": "https://www.cert.cyber.gouv.fr/alerte/json/",
               "validators": {
-                "etag": "\"abb1eb95f04320145897b1de190b9c48\"",
-                "last-modified": "Fri, 11 Dec 2026 14:36:17 GMT"
+                "etag": "\"93b14f93366226688e82f03c90af8505\"",
+                "last-modified": "Wed, 16 Dec 2026 16:12:02 GMT"
               }
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:54.987460+00:00",
-              "sha256": "14d8f903fd57e6a1dd87243565933a46b378f81cc75e91a037e1de1f125d370a",
+              "retrieved_at": "2026-12-16T16:59:31.345366+00:00",
+              "sha256": "a993752e98277c9e1b91c17c326d557d6f769d63e3f443840c90a9f6e449d9cb",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:55.960953+00:00",
+              "retrieved_at": "2026-12-16T16:59:32.352539+00:00",
               "sha256": "675b2c15162e2a802b2bbe9870bb91b3f566d906385a1d963f90caa8f794566a",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:56.968735+00:00",
+              "retrieved_at": "2026-12-16T16:59:33.403915+00:00",
               "sha256": "fb30fdcbd423b4a79d201a36c59fceb9fcb4b10552c34fe4f2f4e7f8c347414f",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:57.980472+00:00",
+              "retrieved_at": "2026-12-16T16:59:34.348974+00:00",
               "sha256": "97ebd304b4a04d9a0dd2a0f5bba38a96db1fd7b4d6d6e2cd87f5041ed1536382",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:58.979890+00:00",
+              "retrieved_at": "2026-12-16T16:59:35.366364+00:00",
               "sha256": "e6893e4b6f6e99b320b55250003d23176d112a28a9da0d028178f56d68d40bb5",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:20:59.974724+00:00",
+              "retrieved_at": "2026-12-16T16:59:36.429069+00:00",
               "sha256": "af3a12b882dd3f82fa6028dc626a7574ae84e64fb9bf36bd80968909174606eb",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-016/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:21:00.964023+00:00",
+              "retrieved_at": "2026-12-16T16:59:37.344341+00:00",
               "sha256": "4cdc7082e892e8adb745f61bbce47c05562606ceadc86601c97e05ac6989390c",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/json/"
             },
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:21:04.333829+00:00",
+              "retrieved_at": "2026-12-16T16:59:38.348221+00:00",
               "sha256": "17a64142bd68919f934097051770a3138855fa61ee00207004c0cbfe0081bbbb",
               "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/json/"
             }
@@ -1030,16 +1023,17 @@
           "failure_reason": null,
           "id": "anssi_alertes",
           "kind": "verified_snapshot",
-          "last_attempt_at": "2026-12-14T12:21:28.381235+00:00",
-          "last_publisher_update": "2026-12-11T00:00:00+00:00",
-          "last_success_at": "2026-12-14T12:21:29.365228+00:00",
-          "new_count": 0,
+          "last_attempt_at": "2026-12-16T16:59:29.358434+00:00",
+          "last_publisher_update": "2026-12-14T00:00:00+00:00",
+          "last_success_at": "2026-12-16T16:59:38.348681+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
           "publisher_freshness": "stale",
           "quarantined_count": 0,
           "record_count": 8,
           "snapshot_generation": null,
           "snapshot_sha256": "9f5e8502f973eb76cff69890f00277b1aec0426a460b1ee053526d5ec6dbd94f",
-          "status": "not_modified",
+          "status": "success",
           "updated_count": 0,
           "window_record_count": 8
         }
@@ -1082,14 +1076,14 @@
       "id": "euvd",
       "interfaces": [
         {
-          "acquisition_freshness": "stale",
+          "acquisition_freshness": "fresh",
           "conditional_evidence": null,
-          "content_sha256": "sha256:4c18e19c070bbc77294e90d742eba88fa851316e043e8332ad130eeefba82b16",
+          "content_sha256": "sha256:7d8ac5770e003595c129184fb1da00e90fd0e734af1465d70665049b9dd071b9",
           "evidence": [
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:21:29.520906+00:00",
-              "sha256": "83901c0cb1722a6236c7c2447d30c1f3ff27dfd03fc3a986a9d5ae32044e3db3",
+              "retrieved_at": "2026-12-16T16:59:38.491427+00:00",
+              "sha256": "a3922d99c663f45d6680abb9e520a3662f32b38f4755ef20833e451a78396eef",
               "source": "https://euvdservices.enisa.europa.eu/api/lastvulnerabilities",
               "validators": {}
             }
@@ -1097,13 +1091,14 @@
           "failure_reason": null,
           "id": "euvd",
           "kind": "verified_snapshot",
-          "last_attempt_at": "2026-12-14T12:21:29.365279+00:00",
-          "last_publisher_update": "2026-12-14T09:05:51+00:00",
-          "last_success_at": "2026-12-14T12:21:29.522738+00:00",
-          "new_count": 0,
+          "last_attempt_at": "2026-12-16T16:59:38.348928+00:00",
+          "last_publisher_update": "2026-12-16T09:34:43+00:00",
+          "last_success_at": "2026-12-16T16:59:38.493414+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
           "publisher_freshness": "stale",
           "quarantined_count": 0,
-          "record_count": 10,
+          "record_count": 8,
           "snapshot_generation": null,
           "snapshot_sha256": "73d00da961fc681353a7b15505e71859f88634569036825bf4616e02b2f69fa2",
           "status": "success",
@@ -1148,13 +1143,13 @@
       "id": "cert_eu",
       "interfaces": [
         {
-          "acquisition_freshness": "stale",
+          "acquisition_freshness": "fresh",
           "conditional_evidence": null,
-          "content_sha256": "sha256:285df796286d2cfa346712ebc98b08351736a2d3b31e6861e2b503230fce5684",
+          "content_sha256": "sha256:850125b27cfb6a503a84762aacccb8e59622099f8f3a7b560c12b63274791d0a",
           "evidence": [
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:21:29.902654+00:00",
+              "retrieved_at": "2026-12-16T16:59:38.832355+00:00",
               "sha256": "080fb9aab2eff8d34eeb4861282858f3d83a0f0a206550bf2e4b98dfcd9dc72a",
               "source": "https://cert.europa.eu/publications/security-advisories-rss",
               "validators": {}
@@ -1163,10 +1158,11 @@
           "failure_reason": null,
           "id": "cert_eu",
           "kind": "verified_snapshot",
-          "last_attempt_at": "2026-12-14T12:21:29.523536+00:00",
+          "last_attempt_at": "2026-12-16T16:59:38.493577+00:00",
           "last_publisher_update": "2026-12-10T23:19:17+00:00",
-          "last_success_at": "2026-12-14T12:21:29.907656+00:00",
-          "new_count": 0,
+          "last_success_at": "2026-12-16T16:59:38.842412+00:00",
+          "new_count": 10,
+          "next_scheduled_at": null,
           "publisher_freshness": "stale",
           "quarantined_count": 0,
           "record_count": 10,
@@ -1216,37 +1212,34 @@
       "id": "circl",
       "interfaces": [
         {
-          "acquisition_freshness": "stale",
-          "conditional_evidence": {
-            "http_status": 304,
-            "retrieved_at": "2026-12-14T12:21:30.364684+00:00",
-            "source": "https://vulnerability.circl.lu/api/vulnerability/last/10"
-          },
-          "content_sha256": "sha256:6d869372e6aa5cc4221f439fdb63bb9921473fa597b4f559d74abf58f196b032",
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:d27ccca6d184ab926cadaabbe8610830fb9a0591850306c80544caaea5b17b3e",
           "evidence": [
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-14T12:21:05.562768+00:00",
-              "sha256": "bcb8aa52eef89b1be933fc4872fced8561e86b26f8a05829a9cc7380affa333d",
+              "retrieved_at": "2026-12-16T16:59:39.164486+00:00",
+              "sha256": "9992bca72d866c00a4eaa90320816b0e995677dac3429f96657664e73902ab39",
               "source": "https://vulnerability.circl.lu/api/vulnerability/last/10",
               "validators": {
-                "last-modified": "Mon, 14 Dec 2026 11:55:02 GMT"
+                "last-modified": "Wed, 16 Dec 2026 16:57:26 GMT"
               }
             }
           ],
           "failure_reason": null,
           "id": "circl",
           "kind": "verified_snapshot",
-          "last_attempt_at": "2026-12-14T12:21:29.908715+00:00",
-          "last_publisher_update": "2026-12-09T17:05:10.659000+00:00",
-          "last_success_at": "2026-12-14T12:21:30.365029+00:00",
-          "new_count": 0,
+          "last_attempt_at": "2026-12-16T16:59:38.842592+00:00",
+          "last_publisher_update": "2026-12-16T16:39:55.641188+00:00",
+          "last_success_at": "2026-12-16T16:59:39.165097+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
           "publisher_freshness": "timestamp_anomaly_future",
           "quarantined_count": 2,
-          "record_count": 10,
+          "record_count": 8,
           "snapshot_generation": null,
           "snapshot_sha256": "48414afffc56be45b3c9b873cd30aa41d9fcb18850725529eb2c393a4128299e",
-          "status": "not_modified",
+          "status": "success",
           "updated_count": 0,
           "window_record_count": 8
         }
@@ -1552,38 +1545,35 @@
       "interfaces": [
         {
           "acquisition_freshness": "fresh",
-          "conditional_evidence": {
-            "http_status": 304,
-            "retrieved_at": "2026-12-15T07:06:04.279554+00:00",
-            "source": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml"
-          },
+          "conditional_evidence": null,
           "content_sha256": "sha256:df8104b458968e02e92eb1f4925d204900e6a3cc840f6d2d1836eeb51d7c240c",
           "evidence": [
             {
               "http_status": 200,
-              "retrieved_at": "2026-12-15T07:06:03.488030+00:00",
-              "sha256": "dac3398886eba6f5e868ea129bac5256e7021d55e78585646c7cdfa4c6ed47c2",
+              "retrieved_at": "2026-12-16T16:59:39.446373+00:00",
+              "sha256": "6e25d14b6a1a51f106fa7fe6db9e84acec710e8e0fd762cdf2dde702eb501765",
               "source": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
               "validators": {
-                "etag": "\"1797004202\"",
-                "last-modified": "Fri, 11 Dec 2026 15:50:02 GMT"
+                "etag": "\"1797438002\"",
+                "last-modified": "Wed, 16 Dec 2026 16:20:02 GMT"
               }
             }
           ],
           "failure_reason": null,
           "id": "ncsc_uk",
           "kind": "verified_snapshot",
-          "last_attempt_at": "2026-12-15T07:06:04.170713+00:00",
+          "last_attempt_at": "2026-12-16T16:59:39.171669+00:00",
           "last_publisher_update": "2026-12-09T12:00:00+00:00",
-          "last_success_at": "2026-12-15T07:06:04.279911+00:00",
-          "new_count": 0,
+          "last_success_at": "2026-12-16T16:59:39.447344+00:00",
+          "new_count": 2,
+          "next_scheduled_at": null,
           "publisher_freshness": "stale",
           "quarantined_count": 0,
           "record_count": 2,
           "record_scope": "exact_cve_mention_only",
           "records": [
             {
-              "acquired_at": "2026-12-15T07:06:03.336886+00:00",
+              "acquired_at": "2026-12-16T16:59:39.171669+00:00",
               "identifier_coverage": "bounded",
               "identifiers": {
                 "cve": [
@@ -1601,7 +1591,7 @@
               "url": "https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php"
             },
             {
-              "acquired_at": "2026-12-15T07:06:03.336886+00:00",
+              "acquired_at": "2026-12-16T16:59:39.171669+00:00",
               "identifier_coverage": "bounded",
               "identifiers": {
                 "cve": [
@@ -1620,7 +1610,7 @@
           ],
           "snapshot_generation": null,
           "snapshot_sha256": null,
-          "status": "not_modified",
+          "status": "success",
           "updated_count": 0,
           "window_record_count": 2
         }
@@ -1675,13 +1665,13 @@
   },
   "totals": {
     "current_window_interfaces": 6,
-    "fresh_acquisitions": 1,
+    "fresh_acquisitions": 6,
     "historical_cves": 6,
     "national_advisory_identifier_groups": 3,
     "national_advisory_records": 2,
     "publishers": 9,
     "shared_groups_in_snapshot": 7,
-    "unique_records": 544,
+    "unique_records": 440,
     "unique_records_scope": "original_european_collection"
   }
 }
