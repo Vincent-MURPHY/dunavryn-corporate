@@ -4,6 +4,8 @@
   const language = document.documentElement.lang === "fr" ? "fr" : "en";
   const c = europeanObservatoryCopy[language];
   const names = observatoryPublisherNames;
+  const collectionIntervalHours = 4;
+  const collectionIntervalMs = collectionIntervalHours * 60 * 60 * 1000;
   const $ = (id) => document.getElementById(id);
   const namespace = "http://www.w3.org/2000/svg";
   const dates = new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB",
@@ -57,6 +59,41 @@
     if (value === "unavailable") return c.unavailableSource;
     return c[value] || c.unknown;
   }
+  function successfulCollection(feed, now) {
+    const time = Date.parse(feed.last_success_at);
+    return Number.isFinite(time) && time <= now ? time : null;
+  }
+  function collectionTiming(feed, now) {
+    const lastSuccess = successfulCollection(feed, now);
+    if (lastSuccess === null) return "unknown";
+    return now - lastSuccess >= collectionIntervalMs ? "collectionDelayed" : "collectionWithinInterval";
+  }
+  function collectionFailed(feed, now) {
+    const attempt = Date.parse(feed.last_attempt_at);
+    return Number.isFinite(attempt) && attempt <= now && (
+      feed.status === "stale" || feed.status === "unavailable"
+    );
+  }
+  function showCollectionSummary(status, publishers, now) {
+    const feeds = publishers.flatMap(publisher => publisher.interfaces || []);
+    const successes = feeds.map(feed => successfulCollection(feed, now)).filter(time => time !== null);
+    status.textContent = c.lastCollection + " · ";
+    if (successes.length === 0) {
+      status.append(c.unknownDate);
+      return;
+    }
+    const latest = new Date(Math.max(...successes)).toISOString();
+    const stamp = el("time", localizedDate(latest));
+    stamp.dateTime = latest;
+    status.append(stamp);
+
+    // The release operator sets the interval only after qualifying the active schedule.
+    const scheduleAttested = status.dataset.refreshIntervalHours === String(collectionIntervalHours);
+    if (scheduleAttested && feeds.some(feed => {
+      const next = Date.parse(feed.next_scheduled_at);
+      return successfulCollection(feed, now) !== null && next > now && next - now <= collectionIntervalMs;
+    })) status.append(el("span", " · " + c.refreshInterval));
+  }
   function detailsList(entries, className = "") {
     const node = el("dl", null, className);
     for (const [label,value] of entries) {
@@ -109,6 +146,7 @@
     for (const publisher of snapshot.publishers || []) {
       if (publisher.id !== "ncsc_ie") continue;
       publisher.interfaces = [];
+      delete publisher.archive;
       publisher.publication_scope = "publisher_link_only";
       publisher.verified_acquisition_status = "rights_restricted";
     }
@@ -159,7 +197,7 @@
       nodes.append(group);
     }
   }
-  function directory(publishers) {
+  function directory(publishers, now) {
     const list = $("publisher-directory");
     list.replaceChildren();
     for (const publisher of publishers) {
@@ -171,14 +209,15 @@
       button.setAttribute("aria-pressed","false");
       const body = el("span");
       body.append(el("strong", names[publisher.id] || publisher.publisher));
-      const first = publisher.interfaces?.[0];
-      if (first) button.dataset.freshness = first.acquisition_freshness;
+      const feeds = publisher.interfaces || [];
       const type = publisher.publication_scope === "publisher_link_only"
         ? c.publisherLinkOnly
-        : first ? statusLabel(first.acquisition_freshness)
+        : feeds.length ? c.current
         : publisher.id === "cert_at" ? c.warnings : c.archive;
       const small = el("small");
-      small.append(el("i", null, first ? "eu-dot" : "eu-dot historical"), document.createTextNode(type));
+      small.append(el("i", null, feeds.length ? "eu-dot" : "eu-dot historical"), document.createTextNode(type));
+      if (feeds.some(feed => collectionFailed(feed, now))) small.append(" · " + c.collectionFailed);
+      else if (feeds.some(feed => collectionTiming(feed, now) === "collectionDelayed")) small.append(" · " + c.collectionDelayed);
       body.append(small);
       const arrow = el("span", "›", "arrow"); arrow.setAttribute("aria-hidden","true");
       button.append(el("span", locations[publisher.id]?.country || "—", "region"),body,arrow);
@@ -197,15 +236,20 @@
       links.append(official(url, linkLabel(url)));
     }
     const group = el("div", null, "eu-source-grid");
+    const now = Date.now();
     for (const feed of publisher.interfaces || []) {
       const box = el("article");
       const titles = observatoryInterfaces[feed.id] || [feed.id,feed.id];
-      const values = [statusLabel(feed.status),statusLabel(feed.acquisition_freshness),statusLabel(feed.publisher_freshness),
-        localizedDate(feed.last_attempt_at),localizedDate(feed.last_success_at),localizedDate(feed.last_publisher_update),
+      const values = [collectionFailed(feed, now) ? c.collectionFailed : statusLabel(feed.status),c[collectionTiming(feed, now)],
+        localizedDate(feed.last_attempt_at),localizedDate(successfulCollection(feed, now)),
+        localizedDate(feed.last_publisher_update),
         feed.record_count,feed.new_count,feed.updated_count];
       box.append(el("h4", titles[language === "fr" ? 1 : 0]),
         el("p", feed.kind === "live_store" ? c.live : c.replayed),
         detailsList(c.fields.map((label,i)=>[label,values[i]])));
+      if (feed.publisher_freshness === "timestamp_anomaly_future") {
+        box.append(el("p", c.timestamp_anomaly_future));
+      }
       const records=advisoryRecords(feed);
       if (records) box.append(records);
       if (feed.snapshot_sha256 || feed.content_sha256) box.append(el("p", c.proof),
@@ -216,7 +260,7 @@
     if (publisher.archive) {
       const a=publisher.archive, box=el("article");
       box.append(el("h4",publisher.id === "cert_at" ? c.warnings : c.archive),
-        detailsList([[c.historical,localizedDate(a.checked_at)],[c.fields[6],a.record_count],
+        detailsList([[c.historical,localizedDate(a.checked_at)],[c.fields[5],a.record_count],
           [c.scope,a.years?.length ? a.years.join(", ") : null]]),
         receiptEntries(a.receipts));
       for (const item of a.records || []) box.append(detailsList([[item.publisher_id,localizedDate(item.published_at)],
@@ -387,9 +431,10 @@
       locations=await coordinates.json();
       if (data.schema!=="dunavryn.european.observatory.v1" || !Array.isArray(data.publishers)) throw new Error("format");
       mode.textContent=({live_store:c.live,mixed:c.mixed,verified_snapshot:c.snapshot})[data.mode] || c.offline;
-      mode.dataset.state=data.mode==="live_store" ? "fresh" : "stale";
-      status.textContent=c.checked + " " + localizedDate(data.observed_at);
+      mode.dataset.state=data.mode || "";
       const publishers=qualifiedPublishers(data.publishers);
+      const now = Date.now();
+      showCollectionSummary(status, publishers, now);
       const metricLabels=language==="fr"
         ? {national_advisory_records:"Avis nationaux",national_advisory_identifier_groups:"Groupes d’identifiants nationaux"}
         : {national_advisory_records:"National advisory records",national_advisory_identifier_groups:"National advisory identifier groups"};
@@ -406,7 +451,7 @@
         const value=metric.dataset.stat === "publishers" ? publishers.length : measured;
         metric.textContent=typeof value==="number" ? numbers.format(value) : "—";
       }
-      directory(publishers);map(publishers);
+      directory(publishers, now);map(publishers);
       if (publishers.length) select(selection && publishers.some(item => item.id === selection)
         ? selection : publishers[0].id);
       records();methodology(data.methodology);provenance();

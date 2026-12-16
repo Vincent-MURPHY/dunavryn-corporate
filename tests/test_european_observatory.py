@@ -1,6 +1,11 @@
+from datetime import datetime
+from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 import json
 import re
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -90,18 +95,104 @@ def test_public_snapshot_withholds_irish_advisories_but_preserves_publisher_link
 
 
 def test_publication_pages_pin_exact_body_and_reuse_corporate_asset_keys():
-    from hashlib import sha256
-
     assets = ROOT / "assets"
     version = sha256((assets / "european-observatory-data.json").read_bytes()).hexdigest()
     loader = sha256((assets / "european-observatory.js").read_bytes()).hexdigest()
+    copy = sha256((assets / "european-observatory-copy.js").read_bytes()).hexdigest()
     assert json.loads((assets / "european-observatory-version.json").read_bytes()) == {"sha256": version}
     for suffix in ("", "-fr"):
         home = (ROOT / f"index{suffix}.html").read_text()
         page = (ROOT / f"european-intelligence{suffix}.html").read_text()
         assert f'name="observatory-static-data" content="assets/european-observatory-data.json?v={version}"' in page
         assert f'src="assets/european-observatory.js?v={loader}"' in page
+        assert f'src="assets/european-observatory-copy.js?v={copy}"' in page
+        assert 'data-refresh-interval-hours="4"' not in page
         for asset in ("site.css", "navigation.js"):
             shared = re.search(rf'"(assets/{re.escape(asset)}\?v=[^"]+)"', home)
             assert shared is not None and f'"{shared[1]}"' in page
     assert not list((ROOT / "evidence").glob("**/*.*"))
+
+
+@pytest.mark.parametrize("language", ["en", "fr"])
+def test_observatory_reports_collection_time_and_only_attested_cadence(language):
+    playwright = pytest.importorskip("playwright.sync_api")
+    published_path = "assets/european-observatory-data.json"
+    published = (ROOT / published_path).read_bytes()
+    original_digest = sha256(published).hexdigest()
+    snapshot = json.loads(published)
+    feeds = {feed["id"]: feed for publisher in snapshot["publishers"] for feed in publisher["interfaces"]}
+    feeds["anssi_avis"].update(
+        last_success_at="2026-12-16T08:30:00Z", last_attempt_at="2026-12-16T08:29:00Z",
+        next_scheduled_at="2026-12-16T12:30:00Z", last_publisher_update="2026-12-01T10:00:00Z",
+        acquisition_freshness="stale",
+    )
+    feeds["euvd"].update(status="stale", last_attempt_at="2026-12-16T11:30:00Z",
+                         last_success_at="2026-12-16T08:00:00Z", acquisition_freshness="fresh")
+    feeds["ncsc_uk"]["last_success_at"] = "2026-12-16T13:00:00Z"
+    ireland = next(publisher for publisher in snapshot["publishers"] if publisher["id"] == "ncsc_ie")
+    ireland["archive"] = {"checked_at": None, "records": [], "record_count": 99123}
+    scheduled_snapshot = json.dumps(snapshot).encode()
+    scheduled_digest = sha256(scheduled_snapshot).hexdigest()
+    suffix = "-fr" if language == "fr" else ""
+    page_path = f"european-intelligence{suffix}.html"
+    url = "https://dunavryn.com/" + page_path
+    phrase = "Cycle d'actualisation : toutes les 4 heures" if suffix else "Refresh interval: every 4 hours"
+    delayed = "Mise à jour de la collecte retardée" if suffix else "Collection update delayed"
+    failed = "Échec de la dernière tentative de collecte" if suffix else "Last collection attempt failed"
+    within_interval = "Dans l’intervalle de collecte" if suffix else "Within the collection interval"
+    active = False
+
+    def serve(route):
+        target = urlsplit(route.request.url)
+        if target.hostname != "dunavryn.com":
+            route.abort()
+            return
+        path = target.path.lstrip("/")
+        if path == "assets/european-observatory-version.json":
+            route.fulfill(json={"sha256": scheduled_digest if active else original_digest})
+        elif path == published_path and active:
+            route.fulfill(body=scheduled_snapshot, content_type="application/json")
+        elif path == page_path and active:
+            page = (ROOT / page_path).read_text().replace(original_digest, scheduled_digest)
+            route.fulfill(body=page.replace('id="observatory-status"', 'id="observatory-status" data-refresh-interval-hours="4"'),
+                          content_type="text/html; charset=utf-8")
+        elif (ROOT / path).is_file():
+            route.fulfill(path=ROOT / path)
+        else:
+            route.abort()
+
+    with playwright.sync_playwright() as pw, pw.chromium.launch() as browser:
+        page = browser.new_page(viewport={"width": 390 if suffix else 1440, "height": 900})
+        page.route("**/*", serve)
+        page.clock.set_fixed_time(datetime.fromisoformat("2026-12-16T12:00:00+00:00"))
+        page.goto(url)
+        summary = page.locator("#observatory-status")
+        stamp = summary.locator("time")
+        assert stamp.get_attribute("datetime") == "2026-12-15T07:06:04.279Z"
+        assert phrase not in summary.inner_text()
+        directory = page.locator("#publisher-directory")
+        assert directory.locator("button").count() == 9
+        assert delayed in directory.inner_text()
+        assert "Périmé" not in directory.inner_text() and "Stale" not in directory.inner_text()
+
+        active = True
+        page.reload()
+        assert stamp.get_attribute("datetime") == "2026-12-16T08:30:00.000Z"
+        assert phrase in summary.inner_text()
+        panel = page.locator("#source-details")
+        directory.locator("[data-source=cert_fr]").click()
+        assert within_interval in panel.inner_text()
+        assert "10:00 UTC" in panel.inner_text()
+        directory.locator("[data-source=euvd]").click()
+        assert delayed in panel.inner_text() and failed in panel.inner_text()
+        directory.locator("[data-source=ncsc_ie]").click()
+        assert panel.locator("a[href='https://www.ncsc.gov.ie/news/']").count()
+        assert panel.locator(".eu-source-grid article").count() == 0
+        directory.locator("[data-source=bsi]").click()
+        assert panel.locator(".eu-source-grid article").count() == 1
+        assert delayed not in panel.inner_text()
+
+        page.clock.set_fixed_time(datetime.fromisoformat("2026-12-16T12:31:00+00:00"))
+        page.reload()
+        assert stamp.get_attribute("datetime") == "2026-12-16T08:30:00.000Z"
+        assert phrase not in summary.inner_text()
