@@ -7,10 +7,9 @@
 .dashboard-intro h1{color:var(--forest);margin-bottom:16px!important}
 .dashboard-intro p{max-width:1000px;color:var(--muted);font-size:clamp(16px,1.3vw,19px);line-height:1.55}
 .dashboard-example{margin:0 auto;padding:0 0 30px}
-.dashboard-shot{container-type:inline-size;position:relative;display:block;width:100%;margin:0;background:#09100e;line-height:0;overflow:hidden}
+.dashboard-shot{position:relative;display:block;width:100%;margin:0;background:#09100e;line-height:0;overflow:hidden;cursor:zoom-in}
+.dashboard-shot:focus-visible{outline:3px solid #007b73;outline-offset:4px}
 .dashboard-shot img{display:block;width:100%;height:auto;filter:none!important;aspect-ratio:1902/1002}
-.tenant-title{position:absolute;left:50%;top:3.72%;width:13%;height:2.70%;transform:translateX(-50%);background:#09100e;color:#eef3f1;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;font-family:Arial,Helvetica,sans-serif;font-weight:400;font-size:1.035cqw}
-.tenant-title strong{color:#f5a777;font-weight:800;letter-spacing:.065em;margin-left:.23em}
 .dashboard-example figcaption{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media(max-width:1050px){.dashboard-intro{padding-block:24px 12px!important}.dashboard-example{padding-bottom:20px}}
 </style></head>
@@ -22,8 +21,8 @@
 <p>Dunavryn products are also accessible as headless APIs for local and customised integration, independently of any dashboard.</p>
 </section>
 <figure class="wrap dashboard-example">
-<div class="dashboard-shot"><img src="assets/ats-dashboard-example.webp" width="1902" height="1002" decoding="async" alt="Example ATS Command Centre dashboard for a fictional customer, with synthetic incident telemetry and simulated response actions."><div class="tenant-title" aria-hidden="true">Tenant <strong>CUSTOMER</strong></div></div>
-<figcaption>Illustrative ATS Command Centre. Synthetic data and simulated response actions.</figcaption>
+<a class="dashboard-shot" href="assets/ats-dashboard-example-en.webp" target="_blank" rel="noopener" aria-label="Open the English dashboard example at full size in a new tab"><img src="assets/ats-dashboard-example-en.webp" width="1902" height="1002" decoding="async" alt="English ATS Command Centre illustration for Tenant CUSTOMER: synthetic schema tampering incident and simulated response actions."></a>
+<figcaption>Illustrative ATS Command Centre. Synthetic data and simulated response actions. <a href="assets/ats-dashboard-example-en.webp" target="_blank" rel="noopener">Open full-size example ↗</a></figcaption>
 </figure>
 </main>
 <footer><div class="wrap foot"><div><a class="brand" href="/"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a></div><div><h4>Explore</h4><a href="how-it-works.html">How it works</a><a href="technology.html">Technology</a><a href="signal.html">ATS Platform</a><a href="solutions.html">Solutions</a><a href="developers.html">Developers</a></div><div><h4>About</h4><a href="research.html">Research</a><a href="company.html">Company</a><a href="investors.html">Investors</a></div></div><div class="wrap legal">© 2026 Dunavryn · Independent technology venture.</div></footer></body></html>
