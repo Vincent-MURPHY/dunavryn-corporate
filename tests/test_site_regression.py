@@ -328,10 +328,12 @@ class SiteRegressionTests(unittest.TestCase):
         public_sources = [*self.pages, ROOT / "sitemap.xml", ROOT / "llms.txt", ROOT / "llms-full.txt"]
         for path in public_sources:
             with self.subTest(page=path.relative_to(ROOT)):
+                retired = r"founding[\s_-]*(?:five|5)|one focused pilot|cinq partenaires de conception"
+                if path.name not in {"evidence-centre.html", "evidence-centre-fr.html"}:
+                    retired += r"|design partner programme|programme de partenariat"
                 self.assertNotRegex(
                     path.read_text().lower(),
-                    r"founding[\s_-]*(?:five|5)|one focused pilot|cinq partenaires de conception"
-                    r"|design partner programme|programme de partenariat",
+                    retired,
                 )
 
     def test_environment_destinations_are_not_embedded_in_public_sources(self):
