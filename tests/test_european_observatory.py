@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -120,7 +120,24 @@ def test_observatory_reports_collection_time_and_only_attested_cadence(language)
     published = (ROOT / published_path).read_bytes()
     original_digest = sha256(published).hexdigest()
     snapshot = json.loads(published)
+    published_latest = max(
+        datetime.fromisoformat(feed["last_success_at"].replace("Z", "+00:00"))
+        for publisher in snapshot["publishers"]
+        if publisher["id"] != "ncsc_ie"
+        for feed in publisher.get("interfaces", [])
+        if feed.get("last_success_at")
+    )
+    expected_published_stamp = published_latest.isoformat(
+        timespec="milliseconds"
+    ).replace("+00:00", "Z")
     feeds = {feed["id"]: feed for publisher in snapshot["publishers"] for feed in publisher["interfaces"]}
+    # Keep the synthetic schedule scenario independent of later publications.
+    for feed in feeds.values():
+        feed.update(
+            last_success_at="2026-12-15T07:06:04.279Z",
+            last_attempt_at="2026-12-15T07:06:04.279Z",
+            next_scheduled_at=None,
+        )
     feeds["anssi_avis"].update(
         last_success_at="2026-12-16T08:30:00Z", last_attempt_at="2026-12-16T08:29:00Z",
         next_scheduled_at="2026-12-16T12:30:00Z", last_publisher_update="2026-12-01T10:00:00Z",
@@ -164,11 +181,11 @@ def test_observatory_reports_collection_time_and_only_attested_cadence(language)
     with playwright.sync_playwright() as pw, pw.chromium.launch() as browser:
         page = browser.new_page(viewport={"width": 390 if suffix else 1440, "height": 900})
         page.route("**/*", serve)
-        page.clock.set_fixed_time(datetime.fromisoformat("2026-12-16T12:00:00+00:00"))
+        page.clock.set_fixed_time(published_latest + timedelta(hours=4, seconds=1))
         page.goto(url)
         summary = page.locator("#observatory-status")
         stamp = summary.locator("time")
-        assert stamp.get_attribute("datetime") == "2026-12-15T07:06:04.279Z"
+        assert stamp.get_attribute("datetime") == expected_published_stamp
         assert phrase not in summary.inner_text()
         directory = page.locator("#publisher-directory")
         assert directory.locator("button").count() == 9
@@ -176,6 +193,7 @@ def test_observatory_reports_collection_time_and_only_attested_cadence(language)
         assert "Périmé" not in directory.inner_text() and "Stale" not in directory.inner_text()
 
         active = True
+        page.clock.set_fixed_time(datetime.fromisoformat("2026-12-16T12:00:00+00:00"))
         page.reload()
         assert stamp.get_attribute("datetime") == "2026-12-16T08:30:00.000Z"
         assert phrase in summary.inner_text()
