@@ -36,6 +36,9 @@ def test_draft_evidence_pages_have_bilingual_interactive_demo():
         assert f"docs/api{suffix}.html" in page.links
         assert f"free-scanner{suffix}.html" in page.links
         language = "fr" if suffix else "en"
-        assert page.downloads == [f"assets/mcp-assessment-sample-{language}.txt"]
-        report = (ROOT / page.downloads[0]).read_text(encoding="utf-8")
-        assert ("DONNÉES FICTIVES" if suffix else "FICTIONAL DATA") in report
+        assert page.downloads == [f"assets/mcp-assessment-sample-{language}.pdf"]
+        report = (ROOT / page.downloads[0]).read_bytes()
+        assert report.startswith(b"%PDF-")
+        assert b"%%EOF" in report[-1024:]
+        home = EvidencePage(ROOT / f"index{suffix}.html")
+        assert f"evidence-centre{suffix}.html" in home.links
