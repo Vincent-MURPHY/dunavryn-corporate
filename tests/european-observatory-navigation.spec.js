@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const fixture = require("./fixtures/european-observatory-ireland-uk.json");
+const publicSnapshot = require("../assets/european-observatory-data.json");
 
 const base = process.env.BASE_URL || "http://127.0.0.1:8000";
 
@@ -14,7 +15,10 @@ for (const language of ["en", "fr"]) {
     await mockObservatory(page);
     await page.goto(`${base}/european-intelligence${language === "fr" ? "-fr" : ""}.html`);
     await expect(page.locator("#observatory-status")).toContainText(
-      language === "fr" ? "État au" : "Status as of",
+      language === "fr" ? "Dernière collecte réussie" : "Last successful collection",
+    );
+    await expect(page.locator("#observatory-status > time")).toHaveAttribute(
+      "datetime", "2026-12-15T07:00:00.000Z",
     );
 
     const names = language === "fr"
@@ -67,7 +71,12 @@ test("Pages static snapshot preserves Ireland link while withholding its advisor
     await route.fulfill({ status: 404, body: "not available on static Pages" });
   });
   await page.goto(`${base}/european-intelligence.html`);
-  await expect(page.locator("#observatory-status")).toContainText("Status as of");
+  await expect(page.locator("#observatory-status")).toContainText("Last successful collection");
+  const collectionTimes = publicSnapshot.publishers.flatMap(({ interfaces }) =>
+    interfaces.filter(({ last_success_at }) => last_success_at).map(({ last_success_at }) => Date.parse(last_success_at)),
+  );
+  const latestSuccess = new Date(Math.max(...collectionTimes)).toISOString();
+  await expect(page.locator("#observatory-status > time")).toHaveAttribute("datetime", latestSuccess);
   await expect(page.locator("#publisher-directory .eu-publisher")).toHaveCount(9);
   const ireland = page.locator('#publisher-directory button[data-source="ncsc_ie"]');
   await expect(ireland).toContainText("Official publisher link only");

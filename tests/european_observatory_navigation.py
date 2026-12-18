@@ -42,8 +42,10 @@ def assert_qualified_publishers(page, language):
     assert ireland_label and uk_label
     assert ireland_label["width"] > 0 and uk_label["width"] > 0
     assert ireland_label["x"] + ireland_label["width"] < uk_label["x"]
-    expected_status = "État au" if language == "fr" else "Status as of"
-    assert expected_status in page.locator("#observatory-status").inner_text()
+    expected_status = "Dernière collecte réussie" if language == "fr" else "Last successful collection"
+    status = page.locator("#observatory-status")
+    assert expected_status in status.inner_text()
+    assert status.locator("time").get_attribute("datetime") == "2026-12-15T07:00:00.000Z"
 
 
 def run_browser(browser_type, language):
