@@ -145,6 +145,27 @@ body:not(.lab) > :is(main,section,.hero) .actions{margin-top:20px}
 body:not(.lab) > :is(main,section) .detail article,body:not(.lab) > section.detail article{padding-block:16px}
 body:not(.lab) > :is(main,section,.hero,.subhero) .cards article > *{margin-bottom:0}
 
+.ats-signal-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 32px;
+}
+.ats-signal-hero > img {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 900px) {
+  .ats-signal-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
 .ats-product-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border:0}
 .ats-product-cards article,.ats-product-cards article:not(:has(>.num)){display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:24px;border:1px solid var(--rule);background:var(--paper)}
 .ats-product-cards article a{margin-top:auto}
