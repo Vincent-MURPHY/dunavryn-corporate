@@ -1,0 +1,60 @@
+name: Build reviewed homepage DEV image
+on:
+  push:
+    branches: [ci/homepage-image-20261219]
+    paths: [.github/workflows/homepage-image-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SITE_SHA: 3d0c206e71fd46d9c029e1f427511c5ac61534b8
+      IMAGE: dunavryn-corporate-homepage:3d0c206
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SITE_SHA }}
+          persist-credentials: false
+      - name: Confirm exact reviewed source and run existing regression suites
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SITE_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          python3 -m unittest discover -s tests -p test_site_regression.py -v
+          python3 -m unittest discover -s tests -p test_sandbox_gateway.py -v
+      - name: Build and verify container
+        run: |
+          set -euo pipefail
+          docker build --label "org.opencontainers.image.revision=$SITE_SHA" -t "$IMAGE" .
+          test "$(docker image inspect --format '{{.Config.User}}' "$IMAGE")" = 65532:65532
+          trap 'docker rm -f homepage-preview >/dev/null 2>&1 || true' EXIT
+          suffix=308629595069.europe-west1.run.app
+          docker run -d --name homepage-preview \
+            -p 127.0.0.1:8080:8080 \
+            -e DUNAVRYN_SITE_ENVIRONMENT=dev \
+            -e DUNAVRYN_SITE_ORIGIN="https://dunavryn-corporate-sandbox-$suffix" \
+            -e DUNAVRYN_REGISTRATION_UPSTREAM="https://ats-customer-registration-$suffix" \
+            -e DUNAVRYN_DEVELOPER_ORIGIN="https://ats-developer-onboarding-$suffix" \
+            -e DUNAVRYN_CUSTOMER_ORIGIN="https://ats-customer-portal-$suffix" \
+            -e DUNAVRYN_CUSTOMER_PORTAL_ORIGIN="https://ats-customer-portal-$suffix" \
+            -e DUNAVRYN_DEVELOPER_API_ORIGIN="https://ats-developer-api-$suffix" "$IMAGE"
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 http://127.0.0.1:8080/health | jq -e '.status == "ok" and .environment == "dev"'
+          curl -fsS -D "$RUNNER_TEMP/en.headers" http://127.0.0.1:8080/ > "$RUNNER_TEMP/en.html"
+          curl -fsS -D "$RUNNER_TEMP/fr.headers" http://127.0.0.1:8080/index-fr.html > "$RUNNER_TEMP/fr.html"
+          grep -Fq 'Before connecting an AI agent to an MCP server or another agent, find out whether you can trust it.' "$RUNNER_TEMP/en.html"
+          grep -Fq 'Avant de connecter un agent IA à un serveur MCP ou à un autre agent, vérifiez si vous pouvez lui faire confiance.' "$RUNNER_TEMP/fr.html"
+          grep -Fiq 'X-Robots-Tag: noindex, nofollow' "$RUNNER_TEMP/en.headers"
+          grep -Fiq 'X-Robots-Tag: noindex, nofollow' "$RUNNER_TEMP/fr.headers"
+          mkdir -p "$RUNNER_TEMP/homepage-image"
+          docker save "$IMAGE" -o "$RUNNER_TEMP/homepage-image/site.tar"
+          (cd "$RUNNER_TEMP/homepage-image" && sha256sum site.tar > site.tar.sha256)
+          printf '%s\n' "$SITE_SHA" > "$RUNNER_TEMP/homepage-image/source-sha.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homepage-dev-image
+          path: ${{ runner.temp }}/homepage-image
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
