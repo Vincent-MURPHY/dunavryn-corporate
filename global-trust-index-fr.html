@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Indice mondial de confiance | DUNAVRYN</title>
+  <meta name="description" content="Recherchez dans un échantillon relu de déclarations publiques de serveurs MCP. Comparez les versions du registre et voyez quand DUNAVRYN les a observées pour la première fois.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DUNAVRYN">
+  <meta property="og:title" content="Indice mondial de confiance | DUNAVRYN">
+  <meta property="og:description" content="Recherchez dans un échantillon relu de déclarations publiques de serveurs MCP. Comparez les versions du registre et voyez quand DUNAVRYN les a observées pour la première fois.">
+  <meta property="og:url" content="https://dunavryn.com/global-trust-index-fr.html">
+  <link rel="canonical" href="https://dunavryn.com/global-trust-index-fr.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/global-trust-index.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/global-trust-index-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/global-trust-index.html">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1">
+  <link rel="stylesheet" href="assets/site.css?v=ats-signal-hero">
+  <link rel="stylesheet" href="assets/global-trust-index.css">
+  <script defer src="assets/navigation.js?v=signin20261213c"></script>
+  <script defer src="assets/global-trust-index.js"></script>
+</head>
+<body>
+<div class="utility"><div class="wrap">Dunavryn · Initiative technologique européenne indépendante <span>Renseignement de sécurité sur les dépendances de l’IA</span></div></div><header><nav class="wrap"><a class="brand" href="index-fr.html"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><div class="links"><details><summary>Plateforme</summary><div><a href="signal-fr.html">Agent Trust Signal</a><a href="how-it-works-fr.html">Comment ça marche</a></div></details><details><summary>Solutions</summary><div><a href="solutions-fr.html">Sécurité en entreprise</a><a href="business-value-fr.html">Valeur métier et ROI</a></div></details><a href="technology-fr.html">Technologie</a><details><summary>Ressources</summary><div><a href="observatory-fr.html">Observatoire de sécurité</a><a href="developers-fr.html">Développeurs</a><a href="research-fr.html">Recherche</a><a href="docs/index-fr.html">Documentation API</a><a href="docs/access-fr.html">Accès sandbox et production</a><a href="register/?lang=fr">Inscription client</a></div></details><details><summary>Entreprise</summary><div><a href="company-fr.html">À propos</a><a href="investors-fr.html">Investisseurs</a></div></details></div><a class="navcta" href="developers-fr.html">Construisons ensemble ↗</a><a class="lang-switch" href="global-trust-index.html" lang="en" hreflang="en" aria-label="English">EN</a><span class="lang-current" aria-current="true">FR</span></nav></header>
+<main class="gti">
+  <section class="subhero">
+    <div class="wrap">
+      <h1>Indice mondial de confiance</h1>
+      <p class="gti-intro">Recherchez dans un échantillon relu de déclarations publiques de serveurs MCP. Comparez les versions du registre et voyez quand DUNAVRYN les a observées pour la première fois.</p>
+      <p class="gti-scope">Instantané partiel du registre MCP officiel. DUNAVRYN a observé les métadonnées publiées. L’inventaire des outils, les vulnérabilités et le comportement à l’exécution restent non évalués.</p>
+      <dl class="gti-capture" id="gti-capture" hidden></dl>
+    </div>
+  </section>
+  <div class="wrap gti-layout">
+    <section class="gti-index" aria-labelledby="gti-search-title">
+      <h2 id="gti-search-title">Rechercher un serveur</h2>
+      <div role="search" aria-labelledby="gti-search-title">
+        <label for="gti-query">Nom du serveur, espace de noms ou version</label>
+        <input type="search" id="gti-query" maxlength="160" autocomplete="off" spellcheck="false"
+               aria-describedby="gti-query-hint" aria-controls="gti-results" disabled>
+        <p id="gti-query-hint" class="gti-caption">Par exemple, ac.tandem ou 0.2.0.</p>
+      </div>
+      <p id="gti-status" role="status" aria-atomic="true" data-unavailable="L’indice est actuellement indisponible. Le scanner MCP gratuit reste accessible." data-loading="Chargement de l’instantané du registre…"></p>
+      <noscript><p>Activez JavaScript pour rechercher dans l’instantané statique.</p></noscript>
+      <ul class="gti-results" id="gti-results"></ul>
+    </section>
+    <aside class="gti-scanner">
+      <h2>Vous cherchez un autre serveur MCP ?</h2>
+      <p>Si un serveur ne figure pas dans cet échantillon, vous pouvez examiner les métadonnées de ses outils avec le scanner existant.</p>
+      <a class="btn primary" href="free-scanner-fr.html">Ouvrir le scanner MCP gratuit</a>
+    </aside>
+  </div>
+  <section class="wrap gti-provenance" aria-labelledby="gti-source-title">
+    <h2 id="gti-source-title">Source et méthode</h2>
+    <p>Les éditeurs fournissent leurs déclarations au registre MCP sous licence CC0. Chaque empreinte SHA-256 identifie la déclaration canonique d’une version du registre. L’historique présente les versions antérieures observées dans cet instantané. Le suivi des changements exige d’autres observations.</p>
+    <ul class="gti-source-links">
+      <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers">API officielle du registre</a></li>
+      <li><a href="https://github.com/modelcontextprotocol/registry/blob/4fff315d9cf2fddd9816d54b41f6d5999712f173/docs/modelcontextprotocol-io/terms-of-service.mdx">Conditions du registre (CC0)</a></li>
+      <li><a href="assets/gti-registry-snapshot.json" download>Télécharger l’instantané JSON</a></li>
+      <li><a href="mailto:vincent@dunavryn.com?subject=Global%20Trust%20Index">Signaler une correction</a></li>
+    </ul>
+    <details id="gti-provenance-details" hidden>
+      <summary>Provenance de l’instantané et empreintes des pages</summary>
+      <dl class="gti-facts" id="gti-provenance-facts"></dl>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="index-fr.html"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a></div><div><h4>Explorer</h4><a href="how-it-works-fr.html">Comment ça marche</a><a href="technology-fr.html">Technologie</a><a href="signal-fr.html">Plateforme ATS</a><a href="solutions-fr.html">Solutions</a><a href="developers-fr.html">Développeurs</a></div><div><h4>À propos</h4><a href="research-fr.html">Recherche</a><a href="company-fr.html">Entreprise</a><a href="investors-fr.html">Investisseurs</a></div></div><div class="wrap"><a href="mailto:vincent@dunavryn.com">vincent@dunavryn.com</a></div><div class="wrap legal">© 2026 Dunavryn · Initiative technologique indépendante.</div></footer>
+</body>
+</html>

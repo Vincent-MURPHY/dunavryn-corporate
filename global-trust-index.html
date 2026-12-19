@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Global Trust Index | DUNAVRYN</title>
+  <meta name="description" content="Search a reviewed sample of public MCP server declarations. Compare Registry versions and see when DUNAVRYN first observed them.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DUNAVRYN">
+  <meta property="og:title" content="Global Trust Index | DUNAVRYN">
+  <meta property="og:description" content="Search a reviewed sample of public MCP server declarations. Compare Registry versions and see when DUNAVRYN first observed them.">
+  <meta property="og:url" content="https://dunavryn.com/global-trust-index.html">
+  <link rel="canonical" href="https://dunavryn.com/global-trust-index.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/global-trust-index.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/global-trust-index-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/global-trust-index.html">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1">
+  <link rel="stylesheet" href="assets/site.css?v=ats-signal-hero">
+  <link rel="stylesheet" href="assets/global-trust-index.css">
+  <script defer src="assets/navigation.js?v=signin20261213c"></script>
+  <script defer src="assets/global-trust-index.js"></script>
+</head>
+<body>
+<div class="utility"><div class="wrap">Dunavryn · Independent European technology initiative <span>AI dependency security intelligence</span></div></div><header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><div class="links"><details><summary>Platform</summary><div><a href="signal.html">Agent Trust Signal</a><a href="how-it-works.html">How it works</a></div></details><details><summary>Solutions</summary><div><a href="solutions.html">Enterprise security</a><a href="business-value.html">Business value &amp; ROI</a></div></details><a href="technology.html">Technology</a><details><summary>Resources</summary><div><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="docs/index.html">API documentation</a><a href="docs/access.html">Sandbox and production access</a><a href="register/">Customer registration</a></div></details><details><summary>Company</summary><div><a href="company.html">About us</a><a href="investors.html">Investors</a></div></details></div><a class="navcta" href="developers.html">Build with us ↗</a><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="global-trust-index-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
+<main class="gti">
+  <section class="subhero">
+    <div class="wrap">
+      <h1>Global Trust Index</h1>
+      <p class="gti-intro">Search a reviewed sample of public MCP server declarations. Compare Registry versions and see when DUNAVRYN first observed them.</p>
+      <p class="gti-scope">Partial snapshot of the official MCP Registry. DUNAVRYN observed published metadata. Tool inventories, vulnerabilities and runtime behaviour remain unassessed.</p>
+      <dl class="gti-capture" id="gti-capture" hidden></dl>
+    </div>
+  </section>
+  <div class="wrap gti-layout">
+    <section class="gti-index" aria-labelledby="gti-search-title">
+      <h2 id="gti-search-title">Find a server</h2>
+      <div role="search" aria-labelledby="gti-search-title">
+        <label for="gti-query">Server name, namespace or version</label>
+        <input type="search" id="gti-query" maxlength="160" autocomplete="off" spellcheck="false"
+               aria-describedby="gti-query-hint" aria-controls="gti-results" disabled>
+        <p id="gti-query-hint" class="gti-caption">For example, ac.tandem or 0.2.0.</p>
+      </div>
+      <p id="gti-status" role="status" aria-atomic="true" data-unavailable="The index is currently unavailable. You can still open the free MCP scanner." data-loading="Loading the Registry snapshot…"></p>
+      <noscript><p>Enable JavaScript to search the static snapshot.</p></noscript>
+      <ul class="gti-results" id="gti-results"></ul>
+    </section>
+    <aside class="gti-scanner">
+      <h2>Looking for another MCP server?</h2>
+      <p>If a server is missing from this sample, you can review its tool metadata with the existing scanner.</p>
+      <a class="btn primary" href="free-scanner.html">Open the free MCP scanner</a>
+    </aside>
+  </div>
+  <section class="wrap gti-provenance" aria-labelledby="gti-source-title">
+    <h2 id="gti-source-title">Source and methodology</h2>
+    <p>Publishers supply the declarations to the MCP Registry under CC0. Each SHA-256 fingerprint identifies a version’s canonical Registry declaration. The history shows earlier published versions observed in this snapshot. Any change over time would require further observations.</p>
+    <ul class="gti-source-links">
+      <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers">Official Registry API</a></li>
+      <li><a href="https://github.com/modelcontextprotocol/registry/blob/4fff315d9cf2fddd9816d54b41f6d5999712f173/docs/modelcontextprotocol-io/terms-of-service.mdx">Registry terms (CC0)</a></li>
+      <li><a href="assets/gti-registry-snapshot.json" download>Download the JSON snapshot</a></li>
+      <li><a href="mailto:vincent@dunavryn.com?subject=Global%20Trust%20Index">Report a correction</a></li>
+    </ul>
+    <details id="gti-provenance-details" hidden>
+      <summary>Snapshot provenance and page digests</summary>
+      <dl class="gti-facts" id="gti-provenance-facts"></dl>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a></div><div><h4>Explore</h4><a href="how-it-works.html">How it works</a><a href="technology.html">Technology</a><a href="signal.html">ATS Platform</a><a href="solutions.html">Solutions</a><a href="developers.html">Developers</a></div><div><h4>About</h4><a href="research.html">Research</a><a href="company.html">Company</a><a href="investors.html">Investors</a></div></div><div class="wrap"><a href="mailto:vincent@dunavryn.com">vincent@dunavryn.com</a></div><div class="wrap legal">© 2026 Dunavryn · Independent technology venture.</div></footer>
+</body>
+</html>
