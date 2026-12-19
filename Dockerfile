@@ -4,7 +4,6 @@ COPY sandbox/serve.py /app/serve.py
 COPY *.html *.svg *.png *.xml *.txt /app/site/
 COPY assets /app/site/assets
 COPY docs /app/site/docs
-COPY evidence /app/site/evidence
 COPY register /app/site/register
 COPY adversarial-lab /app/site/adversarial-lab
 COPY telecom-lab /app/site/telecom-lab
