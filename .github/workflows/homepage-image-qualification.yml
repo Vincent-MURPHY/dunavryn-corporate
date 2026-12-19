@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      SITE_SHA: 3d0c206e71fd46d9c029e1f427511c5ac61534b8
-      IMAGE: dunavryn-corporate-homepage:3d0c206
+      SITE_SHA: 704b74946a3dfe6952e95ea0ffbaa7304ed1dc04
+      IMAGE: dunavryn-corporate-homepage:704b749
     steps:
       - uses: actions/checkout@v4
         with:
