@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base='http://127.0.0.1:8000';
 const labs=['telecom-lab','murphy-rentals','stripe-mcp','adversarial-lab'];
-function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
+function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests','qualification'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
 for(const file of pages())test('Page '+file,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const response=await page.goto(base+'/'+file);expect(response.status()).toBe(200);
@@ -74,6 +74,18 @@ for(const width of [390,1440])test('Customer registration navigation on all shar
  }
 });
 
+for(const fr of [false,true])for(const width of [390,1440])test('Authenticated portal navigation '+(fr?'fr':'en')+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto(base+'/'+(fr?'index-fr.html':'index.html'));
+ if(width<1051)await page.locator('header .mobile-toggle').click();
+ const menu=page.locator('header .links > details').filter({has:page.locator('summary').getByText(fr?'Se connecter':'Sign in',{exact:true})});
+ await menu.locator(':scope > summary').click();
+ await expect(menu.getByRole('link',{name:fr?'Portail développeur':'Developer Portal',exact:true})).toHaveAttribute('href','https://developers.dunavryn.com/');
+ await expect(menu.getByRole('link',{name:fr?'Espace client':'Customer Portal',exact:true})).toHaveAttribute('href','https://customers.dunavryn.com/');
+ await expect(menu.locator('a')).toHaveCount(2);
+ await expect(page.locator('header a[href*="founder"],header a[href*="admin"]')).toHaveCount(0);
+});
+
 const registrationOutcomes=[
  {label:'new',response:{status:'pending_approval',existing_registration:false},messages:[
   'Your email has been verified. Your registration is awaiting approval.',
@@ -82,8 +94,8 @@ const registrationOutcomes=[
   'Your organisation is already registered. Your request is awaiting approval.',
   'Votre organisation est déjà enregistrée. Votre demande est en attente de validation.']},
  {label:'approved',response:{status:'approved',existing_registration:true},messages:[
-  'Your organisation is already registered and approved. You can sign in to customer administration.',
-  "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder à votre espace d'administration client."]},
+  'Your organisation is already registered and approved. You can sign in to the Customer Portal.',
+  'Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder au Portail client.']},
  {label:'provisioning',response:{status:'provisioning',existing_registration:true},messages:[
   'Your request has been approved. We are setting up your customer portal access.',
   'Votre demande a été validée. Nous préparons votre accès au portail client.']},
@@ -104,6 +116,15 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  });
  await page.goto(base+'/register/'+(fr?'?lang=fr':''));
  await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
+ await expect(page.locator('#customer-portal-sign-in')).toBeVisible();
+ await expect(page.locator('#customer-portal-sign-in')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
+ const portalDestination='https://customers.dunavryn.com/?lang='+(fr?'fr':'en');
+ await expect(page.locator('#customer-portal-sign-in')).toHaveAttribute('href',portalDestination);
+ await expect(page.locator('#customer-admin-link')).toHaveAttribute('href',portalDestination);
+ await expect(page.locator('#register-form')).toBeHidden();
+ await expect(page.locator('#show-registration')).toBeVisible();
+ await page.locator('#show-registration').click();
+ await expect(page.locator('#register-form')).toBeVisible();
  await page.locator('#first').fill('Test');
  await page.locator('#last').fill('User');
  await page.locator('#company').fill('Example');
@@ -118,6 +139,7 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  if(outcome.label==='approved'){
   await expect(page.locator('#approval-guidance')).toBeHidden();
   await expect(page.locator('#customer-admin-link')).toHaveAttribute('href','https://customers.dunavryn.com/?lang='+(fr?'fr':'en'));
+  await expect(page.locator('#customer-admin-link')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
  }
  expect(requests[1]).toEqual({url:'/v1/customers/verify-email',body:{challenge:'a'.repeat(64),code:'123456'}});
 });

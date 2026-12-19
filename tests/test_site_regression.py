@@ -84,7 +84,10 @@ def html_pages():
     return sorted(
         path
         for path in ROOT.rglob("*.html")
-        if not any(part.startswith(".") or part == "node_modules" for part in path.relative_to(ROOT).parts)
+        if not any(
+            part.startswith(".") or part in {"node_modules", "worktrees", "evidence", "qualification"}
+            for part in path.relative_to(ROOT).parts
+        )
     )
 
 
@@ -227,6 +230,82 @@ class SiteRegressionTests(unittest.TestCase):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://dunavryn.com/sitemap.xml", robots)
 
+    def test_shared_cta_system_covers_corporate_action_surfaces(self):
+        site_css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+        developer_css = (ROOT / "assets/redesign-developers.css").read_text(encoding="utf-8")
+        for selector in (
+            ".button,.outline",
+            ".dev-actions>a:not(.button):not(.outline)",
+            ".actions>a:not(.button):not(.outline)",
+            ".page-actions>a:not(.button):not(.outline)",
+        ):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, site_css)
+        for state in ("min-height:46px", "border:1px solid var(--forest)", ":focus-visible", ":active"):
+            with self.subTest(state=state):
+                self.assertIn(state, site_css)
+        self.assertIn(".dev-panel button", developer_css)
+        self.assertIn("main p a:not(.button):not(.outline)", developer_css)
+
+    def test_scanner_ui_preserves_partial_status_and_inventory_baseline_boundaries(self):
+        scanner_js = (ROOT / "assets/free-scanner.js").read_text(encoding="utf-8")
+        for marker in (
+            "assessment_status",
+            "authentication-required",
+            "protocol-incompatible",
+            "saveBaseline.disabled = !hasInventory",
+            "response_structure",
+            "navigator.clipboard.writeText",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, scanner_js)
+        for page in ("free-scanner.html", "free-scanner-fr.html"):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn('id="save-baseline"', source)
+            self.assertIn('id="download-json"', source)
+        english = (ROOT / "free-scanner.html").read_text(encoding="utf-8")
+        french = (ROOT / "free-scanner-fr.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "I confirm that I am authorised to assess this endpoint's published metadata "
+            "and will use the scanner responsibly.",
+            english,
+        )
+        self.assertIn(
+            "Je confirme disposer de l'autorisation d'évaluer les métadonnées publiées "
+            "de cet endpoint et m'engage à utiliser le scanner de manière responsable.",
+            french,
+        )
+
+    def test_homepage_scanner_ctas_are_public_and_bilingual(self):
+        english = (ROOT / "index.html").read_text(encoding="utf-8")
+        french = (ROOT / "index-fr.html").read_text(encoding="utf-8")
+        self.assertIn('href="free-scanner.html">Free MCP Scanner', english)
+        self.assertIn('href="free-scanner-fr.html">Scanner MCP gratuit', french)
+        self.assertNotIn("portal.dunavryn.com", english)
+        self.assertNotIn("portal.dunavryn.com", french)
+
+    def test_scanner_seo_surfaces_are_bilingual_and_indexable(self):
+        for page, title, canonical, alternate in (
+            ("mcp-scanner.html", "Free MCP Security Scanner", "https://dunavryn.com/mcp-scanner.html", "mcp-scanner-fr.html"),
+            ("mcp-scanner-fr.html", "Scanner de sécurité MCP gratuit", "https://dunavryn.com/mcp-scanner-fr.html", "mcp-scanner.html"),
+            ("free-scanner.html", "Free MCP Scanner", "https://dunavryn.com/free-scanner.html", "free-scanner-fr.html"),
+            ("free-scanner-fr.html", "Scanner MCP gratuit", "https://dunavryn.com/free-scanner-fr.html", "free-scanner.html"),
+        ):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            with self.subTest(page=page):
+                self.assertIn(f"<title>{title} | DUNAVRYN</title>", source)
+                self.assertIn(f'<link rel="canonical" href="{canonical}">', source)
+                self.assertIn(f'hreflang="{("fr" if page.endswith("-fr.html") else "en")}"', source)
+                self.assertIn(f'href="https://dunavryn.com/{alternate}"', source)
+                self.assertIn('property="og:title"', source)
+                self.assertIn('property="og:description"', source)
+                self.assertIn('application/ld+json', source)
+                self.assertNotIn("portal.dunavryn.com", source)
+
+        business_value_fr = (ROOT / "business-value-fr.html").read_text(encoding="utf-8")
+        self.assertIn("Sécurité IA en entreprise : valeur métier et ROI", business_value_fr)
+        self.assertIn("valeur métier d’une sécurité IA en entreprise", business_value_fr)
+
     def test_local_links_and_assets_resolve_within_the_site(self):
         root = ROOT.resolve()
         for path, document in self.documents.items():
@@ -263,6 +342,8 @@ class SiteRegressionTests(unittest.TestCase):
             and path.suffix in {".html", ".js", ".py", ".md", ".json", ".xml", ".txt", ".yml", ".yaml", ".sh"}
             and ".git" not in path.parts
             and "tests" not in path.parts
+            and "evidence" not in path.parts
+            and "qualification" not in path.parts
         ]
         forbidden_destination = re.compile(
             r"https://(?:ats-(?:customer-registration|developer-onboarding)-[a-z0-9-]+"

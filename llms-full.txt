@@ -1,8 +1,8 @@
 # DUNAVRYN — Agent Trust Signal (ATS)
 
-> DUNAVRYN builds independent security intelligence for agentic AI, MCP servers, API integrations and declared software dependencies.
+> DUNAVRYN is a European AI security platform for MCP tool integrity, suspicious metadata review and vulnerability intelligence for declared dependencies.
 
-Updated: 2026-12-02. This page is a public machine-readable reference, not an offer of unrestricted API access, a certification or an independent validation.
+Engineering evidence reviewed 2026-12-18. This reference describes public resources, approval-gated operations and qualification boundaries.
 
 ## What ATS does
 
@@ -13,20 +13,25 @@ Current demonstrated scope:
 - Indicators in tool descriptions, including attempted instruction overrides and requests for secrets.
 - Optional baseline comparison; changes result in review requirements.
 - Structured API response and public OpenAPI specification.
-- Restricted developer preview with email verification and time-limited personal sandbox keys; access, quotas and operational availability are subject to deployment constraints.
+- Production developer access uses email verification and approval, with separate scopes, service entitlements and quotas.
 
 A fingerprint change is evidence of changed metadata, not proof of malicious activity. Absence of indicators is not evidence that an agent is safe. Assessment does not execute MCP tools, establish tool permissions, inspect live runtime behaviour or independently certify providers.
 
 ## API and availability
 
-The public restricted developer preview contract is version 0.1.0, distinct from the private v0.3.0 engine milestone reported on the corporate site. The preview API exposes GET /health and POST /v1/assessments/mcp/tools. Requests require a personal sandbox Bearer credential when hosted; an authorised, currently available base URL must be confirmed before integration. Do not send customer secrets or unauthorised data.
+The Developer API production base URL is https://developer-api.dunavryn.com. OpenAPI 3.1 contract version 1.0.0 describes ATS Signal inventory assessment, heuristic review of metadata, ATS Intelligence exact package and CVE correlation, MCP Scanner and discovery, health and capabilities. The recorded production capability response reports semantic inference off. Protected requests use a server-side Developer API Bearer key with the required scope and entitlement. The Playground shows illustrative responses without live calls. The European Observatory publishes a separate rights-filtered snapshot.
 
+- Free MCP Scanner: https://dunavryn.com/free-scanner.html
 - API specification: https://dunavryn.com/docs/openapi.json
 - Markdown API reference: https://dunavryn.com/docs/api.md
 - Markdown quickstart: https://dunavryn.com/docs/quickstart.md
 - Markdown security guidance: https://dunavryn.com/docs/security.md
-- Sandbox registration and production access: https://dunavryn.com/docs/access.html
+- Developer registration and production access: https://dunavryn.com/docs/access.html
 - French access: https://dunavryn.com/docs/access-fr.html
+- Dashboard example and integration options: https://dunavryn.com/ats-dashboard.html
+- Capability and availability matrix: https://dunavryn.com/evidence-centre.html#maturity
+
+The separate Unified Trust API passed local R4 qualification for declared MCP tool integrity, OpenAPI declarations, A2A Agent Cards and package correlation. Local monitoring qualification covered baseline persistence, drift detection, alert deduplication, rebaselining and archive recovery. Hosted R4 scheduling, customer entitlements and end-to-end acceptance remain pending. Metadata signals and declared protocol coverage do not establish remote runtime behaviour or comprehensive API or A2A security.
 
 ## Measured engineering evidence and limits
 
@@ -38,10 +43,10 @@ Separate Stripe MCP controlled lab: 36 controlled cases, 27/27 integrity mutatio
 
 A private ATS v0.3.0 synthetic end-to-end integration milestone on 1 December 2026 recorded an authenticated assessment HTTP 200, two SHA-256 fingerprints and an HTTP 401 for a revoked key. External access and independent security efficacy are not established by this internal result.
 
-Continuous monitoring, independent external benchmarking, a widely adopted reputation network and measured production false-positive rates are research or development objectives, not claims of currently proven capability.
+An offline deterministic ASE replay on 180 previously evaluated cases (90 positive, 90 negative) recorded 100% precision and recall, 0% observed false positives, zero unknown verdicts and zero observed critical misses. The replay uses historical fixtures. Independent external benchmarking, measured production false-positive rates and a widely adopted reputation network remain unverified. Hosted continuous monitoring remains subject to deployment qualification.
 
 - Research and benchmark discussion: https://dunavryn.com/research.html
-- Structured evidence record: https://dunavryn.com/evidence/latest.json
+- Public coverage and methodology: https://dunavryn.com/observatory.html
 - Developer portal: https://dunavryn.com/developers.html
 
 ## Use cases and experimental references

@@ -2,8 +2,19 @@
 .dev-panel { border: 1px solid #d5e0dc; border-radius: 12px; background: #fff; padding: clamp(16px, 3vw, 30px); }
 .dev-panel label { display: block; font-weight: 650; margin-bottom: .35rem; }
 .dev-panel :is(button, select) { min-height: 44px; font: inherit; background: #fff; color: #102b38; border: 1px solid #829c94; border-radius: 6px; padding: .5rem .75rem; max-width: 100%; }
-.dev-panel button { cursor: pointer; }
-.dev-panel button:hover { background: #e8f4ef; }
+.dev-panel button {
+  cursor: pointer;
+  min-height: 46px;
+  padding: 12px 20px;
+  border-color: var(--forest);
+  border-radius: 0;
+  background: transparent;
+  color: var(--forest);
+  font-weight: 600;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.dev-panel button:hover { background: #e2e8df; color: var(--forest); }
+.dev-panel button:active { transform: translateY(1px); }
 .dev-panel :focus-visible { outline: 2px solid #007b73; outline-offset: 3px; }
 .dev-panel pre { margin-block: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 .dev-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
@@ -21,4 +32,4 @@
 @media (max-width: 920px) { .api-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .api-layout .api-index { grid-column: 1 / -1; } }
 @media (max-width: 660px) { .api-layout, .dev-grid { grid-template-columns: minmax(0, 1fr); } }
 
-main p a:not(.button) { text-decoration: underline; text-underline-offset: .15em; }
+main p a:not(.button):not(.outline) { text-decoration: underline; text-underline-offset: .15em; }

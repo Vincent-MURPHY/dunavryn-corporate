@@ -1,33 +1,23 @@
-# DUNAVRYN ATS API — restricted developer preview
+# DUNAVRYN Unified Developer API — Production
 
-Public contract: version **0.1.0**. Last reviewed against published OpenAPI source on 2026-12-02. This is separate from the private ATS engine version 0.3.0.
+Base URL `https://developer-api.dunavryn.com`. The OpenAPI 3.1 contract version is `1.0.0`. Keep the published `/v1/` paths. See the [production OpenAPI](https://developer-api.dunavryn.com/developer/openapi.json), [published JSON](https://dunavryn.com/docs/openapi.json), and REST reference [in English](https://dunavryn.com/docs/api.html) or [in French](https://dunavryn.com/docs/api-fr.html).
 
-Authoritative machine-readable contract: https://dunavryn.com/docs/openapi.json
-Registration: https://dunavryn.com/docs/access.html
+| Method and path | Required scope or access |
+| --- | --- |
+| `GET /health` | Public |
+| `GET /v1/capabilities` | Public |
+| `POST /v1/assessments/mcp/tools` | `ats.signal.assessment.write` |
+| `POST /v1/semantic/analyze` | `ase.assessment` |
+| `POST /v1/assessments/package` | `atsi.package.assess` |
+| `GET /v1/intelligence/cve/{cve}` | `atsi.cve.read` |
+| `POST /v1/mcp/scanner/free` | Public, explicit consent and rate limits |
+| `POST /v1/mcp/scanner/discover` | `ats.signal.assessment.write`, approved tenant target and explicit consent |
+| `POST /v1/mcp/scanner/discover-public` | `ats.signal.assessment.write`, eligible public HTTPS target and explicit consent |
 
-## Service access
+Use a server-side Developer API key as `Authorization: Bearer <developer-key>` for protected operations. The catalogue describes implemented routes and scopes. Check actual grants in the Developer Portal. Check `/v1/capabilities` for the current semantic mode. The production capability response verified on 15 December 2026 reported semantic inference off and model availability unverified. The ASE route documents heuristic review.
 
-Email-code verification completes registration. Personal Sandbox API keys are handled separately after approval. The access page and service URL are distinct; obtain the currently confirmed assessment base URL before sending any assessment requests. Hosted assessments require a personal Bearer API key in the HTTP Authorization header. Never put this key into browser-side JavaScript, query strings or public logs. External production access is reviewed individually.
+ATS Signal accepts 1–20 declared tools with unique, nonempty names and an optional map of approved tool names to lowercase SHA-256 fingerprints. The assessment requires Content-Length and a body no larger than 32,768 bytes. Inspect `fingerprints`, `drift`, `findings`, `status` and `limitations`. Retain `X-Request-ID` for support. When supplied, respect `Retry-After` on rate-limited responses.
 
-## Endpoints
+Both authenticated discovery operations accept `format=json|markdown`. They inspect declared metadata. The CVE contract lists NVD, CISA KEV and EPSS and reports source availability, evidence and coverage. Package assessment correlates declared exact versions with OSV. The [European Observatory](https://dunavryn.com/european-intelligence.html) is a separate public snapshot. The deployed Developer API contract exposes no Observatory route or European CVE response.
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | /health | Return status, service and preview version |
-| POST | /v1/assessments/mcp/tools | Assess MCP tool inventory metadata |
-
-The assessment POST takes Content-Type: application/json and a JSON object with tools (1–20 objects with unique nonempty names) and an optional baseline map of tool name to lowercase 64-character SHA-256 fingerprint. The request size limit is 32,768 bytes; Content-Length is required for POST in the restricted preview.
-
-Example synthetic request:
-
-    {
-      "tools": [
-        {"name": "quote", "description": "Calculate a synthetic rental quote"}
-      ]
-    }
-
-Response fields: fingerprints, drift (null without baseline, or added/removed/modified arrays), findings (tool/rule identifiers), status ("review_required" or "no_observed_indicators") and limitations.
-
-Indicative errors: HTTP 401 invalid/expired/revoked key; 413 Content-Length/body cap; 422 malformed inventory or baseline; 429 rate limit. Infrastructure authentication can also fail independently of API authentication.
-
-Do not infer tool runtime behaviour, permissions, tool provenance or overall safety from fingerprints and heuristics. See https://dunavryn.com/docs/security.md
+Illustrative shell examples appear in the [Quickstart](https://dunavryn.com/docs/quickstart.html). Use the [security guide](https://dunavryn.com/docs/security.html) to interpret results.
