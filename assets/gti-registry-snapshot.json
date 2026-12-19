@@ -7,7 +7,7 @@
     "terms_revision": "4fff315d9cf2fddd9816d54b41f6d5999712f173",
     "api_schema": "v0.1/2025-12-01",
     "canonicalization": "ats-canonical-json/1",
-    "collector_commit": "66134b77b8c01f59606178f6bff19fbe666f43f0"
+    "collector_commit": "11baa9029ce73d77411df560f6f78116fa048611"
   },
   "capture": {
     "coverage": "PARTIAL",
@@ -18,15 +18,36 @@
         "page_number": 1,
         "records": 12,
         "observed_at": "2026-12-19T20:25:27.094405Z",
-        "raw_sha256": "2d46eedc18b51ab8986a47ad5e5dbd1626b01274b6b2b1dffbbf53db72e1e2bf"
+        "raw_sha256": "2d46eedc18b51ab8986a47ad5e5dbd1626b01274b6b2b1dffbbf53db72e1e2bf",
+        "fetched_at": "2026-12-19T20:25:27.090218+00:00",
+        "source_page_number": 1,
+        "coverage": "PAGE_ONLY"
       },
       {
         "page_number": 2,
         "records": 12,
         "observed_at": "2026-12-19T20:25:27.650435Z",
-        "raw_sha256": "e3d7c10b0277f09dd8a326a5489218a972733ff7f4fe5b0927579590151ffb89"
+        "raw_sha256": "e3d7c10b0277f09dd8a326a5489218a972733ff7f4fe5b0927579590151ffb89",
+        "fetched_at": "2026-12-19T20:25:27.644573+00:00",
+        "source_page_number": 2,
+        "coverage": "PAGE_ONLY"
+      },
+      {
+        "page_number": 3,
+        "records": 24,
+        "observed_at": "2026-12-19T21:01:48.921735Z",
+        "raw_sha256": "de5e8a899c8f025cfc58c25b026c40e71a3c5857b229966129a679b89512bf24",
+        "fetched_at": "2026-12-19T21:01:48.907723+00:00",
+        "source_page_number": 1,
+        "coverage": "PAGE_ONLY"
       }
-    ]
+    ],
+    "eligible_servers": 12,
+    "eligible_versions": 22,
+    "reviewed_servers": 8,
+    "reviewed_versions": 15,
+    "assessed_servers": 0,
+    "assessed_tools": 0
   },
   "servers": [
     {
@@ -43,8 +64,11 @@
           "source_published_at": "2026-12-19T09:34:45.961138Z",
           "source_updated_at": "2026-12-19T09:34:45.961138Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "8bc91e922a4ec48013a8032261a3eed4a2dad439161ef03c002778e805097600",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         }
       ]
     },
@@ -62,8 +86,11 @@
           "source_published_at": "2026-12-13T05:34:20.064657Z",
           "source_updated_at": "2026-12-13T05:34:20.064657Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "4b9ad5ef7ee5f1c192ce7bdcc20dd6b8f80669fd85574092fa78e0d754744299",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         },
         {
           "version": "1.1.0",
@@ -71,8 +98,11 @@
           "source_published_at": "2026-11-30T02:53:33.592743Z",
           "source_updated_at": "2026-11-30T02:53:33.592743Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "99f69685b2405c88d12450eeabb84f87e8f21ca7831e7c8d1e433a86a1b61da2",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         },
         {
           "version": "1.0.0",
@@ -80,8 +110,11 @@
           "source_published_at": "2026-11-26T09:35:04.346359Z",
           "source_updated_at": "2026-11-26T09:35:04.346359Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "a78ed93a8a636579b7b3a5c2ee7aeba86df772475b358c471355fef09a76d791",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         }
       ]
     },
@@ -99,8 +132,11 @@
           "source_published_at": "2026-07-27T10:44:51.359634Z",
           "source_updated_at": "2026-07-27T10:44:51.359634Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "b6adcacabe4982a5621580a57372d5f616aa4b655562d57dc7e6c0bb948d7e3e",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         },
         {
           "version": "2.0.0",
@@ -108,8 +144,11 @@
           "source_published_at": "2026-07-20T18:02:33.295284Z",
           "source_updated_at": "2026-07-20T18:02:33.295284Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "c06f8db165d9f55edce4abb4612e81d0c689e74a2ccbad4377ac796376fbc725",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         },
         {
           "version": "1.0.1",
@@ -117,8 +156,11 @@
           "source_published_at": "2026-04-13T17:33:26.613537Z",
           "source_updated_at": "2026-04-13T17:33:26.613537Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "e4a6aadc52b82c91429ce3bd3e0dc61609c36ca405d7b36a05f42e120b4cdcd6",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         },
         {
           "version": "1.0.0",
@@ -126,8 +168,11 @@
           "source_published_at": "2026-04-13T17:32:20.852269Z",
           "source_updated_at": "2026-04-13T17:32:20.852269Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "ac1afa48647fc0a8721b5b18cf598ba8092143614096ebdea771a86312b41921",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         }
       ]
     },
@@ -145,8 +190,11 @@
           "source_published_at": "2026-09-09T10:35:53.194664Z",
           "source_updated_at": "2026-09-09T10:35:53.194664Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "4de8b0b3f3a0daecc32516c57b98831edfd3f25b35ab07f6b98ddf17680e33e6",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         }
       ]
     },
@@ -164,8 +212,11 @@
           "source_published_at": "2026-04-22T21:06:34.500049Z",
           "source_updated_at": "2026-04-22T21:06:34.500049Z",
           "first_observed_at": "2026-12-19T20:25:27.650435Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "3bae5d0f2cb1b34788e024aad08ec9f771e126a2d40a06177f0e3a0428a07c80",
-          "page": 2
+          "page": 3,
+          "first_page": 2,
+          "sightings": 2
         },
         {
           "version": "0.3.1",
@@ -173,8 +224,11 @@
           "source_published_at": "2026-04-02T11:40:41.429277Z",
           "source_updated_at": "2026-04-02T11:40:41.429277Z",
           "first_observed_at": "2026-12-19T20:25:27.650435Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "5570ae3eb2c1fbf5c4d4ea742647c01d4efa4867bfb4c1db174e3a2566774054",
-          "page": 2
+          "page": 3,
+          "first_page": 2,
+          "sightings": 2
         },
         {
           "version": "0.3.0",
@@ -182,8 +236,11 @@
           "source_published_at": "2026-04-02T11:22:40.005172Z",
           "source_updated_at": "2026-04-02T11:22:40.005172Z",
           "first_observed_at": "2026-12-19T20:25:27.094405Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "edf5541bcda1d597e93151a8d627e27fd05ac4b8165414317fa97b9dd069923d",
-          "page": 1
+          "page": 3,
+          "first_page": 1,
+          "sightings": 2
         }
       ]
     },
@@ -201,8 +258,11 @@
           "source_published_at": "2026-10-22T20:23:57.545065Z",
           "source_updated_at": "2026-10-22T20:23:57.545065Z",
           "first_observed_at": "2026-12-19T20:25:27.650435Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "fb90742957a223e8ca148359259e2e41cd2c7e643955287697b820069556fc16",
-          "page": 2
+          "page": 3,
+          "first_page": 2,
+          "sightings": 2
         }
       ]
     },
@@ -220,8 +280,11 @@
           "source_published_at": "2026-12-19T00:06:15.003688Z",
           "source_updated_at": "2026-12-19T00:06:15.003688Z",
           "first_observed_at": "2026-12-19T20:25:27.650435Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "7d11e39f8d31d7d146a5a1cea490097920c12ad2432dd2a8359e7801ed89b531",
-          "page": 2
+          "page": 3,
+          "first_page": 2,
+          "sightings": 2
         }
       ]
     },
@@ -239,8 +302,11 @@
           "source_published_at": "2026-11-21T18:01:37.133183Z",
           "source_updated_at": "2026-11-21T18:01:37.133183Z",
           "first_observed_at": "2026-12-19T20:25:27.650435Z",
+          "last_observed_at": "2026-12-19T21:01:48.921735Z",
           "declaration_sha256": "d081cbe2f65f4067c8df5e46baa3fc7bb8da389fbc083a4c119708f8ce881879",
-          "page": 2
+          "page": 3,
+          "first_page": 2,
+          "sightings": 2
         }
       ]
     }

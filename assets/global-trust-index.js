@@ -12,6 +12,9 @@
     previous: "Version antérieure selon le registre",
     history: count => count === 1 ? "1 version observée" : `${count} versions observées`,
     firstSeen: "Première observation (UTC)",
+    lastSeen: "Dernière observation (UTC)",
+    sightings: "Observations réussies",
+    unavailableDate: "Indisponible",
     published: "Publication par le registre (UTC)",
     updated: "Mise à jour par le registre (UTC)",
     signature: "Empreinte de la déclaration (SHA-256)",
@@ -31,6 +34,9 @@
     previous: "Earlier Registry version",
     history: count => count === 1 ? "1 version observed" : `${count} versions observed`,
     firstSeen: "First observed (UTC)",
+    lastSeen: "Last observed (UTC)",
+    sightings: "Successful observations",
+    unavailableDate: "Unavailable",
     published: "Registry publication (UTC)",
     updated: "Registry update (UTC)",
     signature: "Declaration fingerprint (SHA-256)",
@@ -58,6 +64,7 @@
   }
 
   function timestamp(value) {
+    if (!value) return text.unavailableDate;
     const node = element("time", dateFormat.format(new Date(value)));
     node.dateTime = value;
     node.title = value;
@@ -81,6 +88,14 @@
       fact(text.published, timestamp(version.source_published_at)),
       fact(text.updated, timestamp(version.source_updated_at)),
       fact(text.firstSeen, timestamp(version.first_observed_at)),
+    );
+    if (version.last_observed_at) {
+      details.append(fact(text.lastSeen, timestamp(version.last_observed_at)));
+    }
+    if (Number.isInteger(version.sightings)) {
+      details.append(fact(text.sightings, String(version.sightings)));
+    }
+    details.append(
       fact(text.signature, element("code", version.declaration_sha256)),
       fact(text.page, String(version.page)),
     );
@@ -140,6 +155,7 @@
     sourceFacts.replaceChildren(...provenance);
     capture.replaceChildren(
       fact(text.observed, timestamp(pages[0].observed_at)),
+      fact(text.lastSeen, timestamp(pages.at(-1).observed_at)),
       fact(text.count, String(servers.length)),
     );
     capture.hidden = false;
