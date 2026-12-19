@@ -2,7 +2,7 @@
   "use strict";
 
   const text = document.documentElement.lang === "fr" ? {
-    observed: "Observation (UTC)",
+    observed: "Début de l’observation (UTC)",
     count: "Serveurs dans l’échantillon",
     results: count => count === 1 ? "1 serveur trouvé" : `${count} serveurs trouvés`,
     empty: "Aucun serveur correspondant dans cet échantillon. Essayez un autre terme ou ouvrez le scanner MCP gratuit.",
@@ -21,7 +21,7 @@
     canonicalization: "Canonicalisation",
     schema: "Schéma de l’API du registre",
   } : {
-    observed: "Observed (UTC)",
+    observed: "Observation started (UTC)",
     count: "Servers in this sample",
     results: count => count === 1 ? "1 server found" : `${count} servers found`,
     empty: "No matching servers in this sample. Try another term or open the free MCP scanner.",
@@ -95,7 +95,9 @@
     const summary = element("summary");
     const badge = element("span", text.unassessed);
     badge.className = "gti-state";
-    summary.append(element("strong", server.name), " ", badge, " ", text.history(server.versions.length));
+    const historyCount = element("span", text.history(server.versions.length));
+    historyCount.className = "gti-history-count";
+    summary.append(element("strong", server.name), " ", badge, " ", historyCount);
     const history = element("ol");
     history.className = "gti-version-list";
     history.append(...server.versions.map(renderVersion));
@@ -112,13 +114,15 @@
 
     const { source, servers } = snapshot;
     const { pages } = snapshot.capture;
-    const observations = element("span");
-    observations.append(timestamp(pages[0].observed_at), " – ", timestamp(pages.at(-1).observed_at));
     const provenance = [
       fact(text.schema, source.api_schema),
       fact(text.canonicalization, source.canonicalization),
       fact(text.collector, element("code", source.collector_commit)),
-      ...pages.map(page => fact(text.pageDigest(page.page_number), element("code", page.raw_sha256))),
+      ...pages.map(page => {
+        const observation = element("span");
+        observation.append(timestamp(page.observed_at), " · ", element("code", page.raw_sha256));
+        return fact(text.pageDigest(page.page_number), observation);
+      }),
     ];
 
     const records = servers.map(server => ({
@@ -134,7 +138,10 @@
     }
 
     sourceFacts.replaceChildren(...provenance);
-    capture.replaceChildren(fact(text.observed, observations), fact(text.count, String(servers.length)));
+    capture.replaceChildren(
+      fact(text.observed, timestamp(pages[0].observed_at)),
+      fact(text.count, String(servers.length)),
+    );
     capture.hidden = false;
     sourceDetails.hidden = false;
     query.addEventListener("input", search);

@@ -24,7 +24,7 @@
   padding: 1.25rem;
 }
 .gti .gti-layout .gti-scanner h2 { font-size: 1.35rem; }
-.gti .gti-scanner .btn { max-width: 100%; white-space: normal; }
+.gti .gti-scanner .button { max-width: 100%; white-space: normal; }
 .gti label { display: block; font-weight: 700; }
 .gti input {
   display: block;
@@ -64,6 +64,7 @@
   color: #484031;
   font-size: .78rem;
 }
+.gti-history-count { display: inline-block; }
 .gti-record p, .gti-record .gti-version-list { margin-inline: 1rem; }
 .gti-version {
   padding: .8rem 0;
