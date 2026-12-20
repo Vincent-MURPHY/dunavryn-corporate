@@ -153,7 +153,7 @@
   };
 
   const sha256 = /^[a-f0-9]{64}$/;
-  const registryPin = { bytes: 1487, sha256: "b624f7b824edf26bfdccb9e046684de25c098004340ee1bf3b98348afbda36f4" };
+  const registryPin = { bytes: 1487, sha256: "42b5fe33e432025383b68e4d2ad1d78ae9032e486c5bb9e4af4390b8e1747ca3" };
   const filterPattern = /^[a-f0-9]{512}$/;
   const registryEndpoint = "https://registry.modelcontextprotocol.io/v0.1/servers";
 
