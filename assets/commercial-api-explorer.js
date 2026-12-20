@@ -19,8 +19,8 @@
     "/v1/european-intelligence/advisories": {source: "cert_eu", limit: 10},
     "/v1/european-intelligence/cve": {cve: "CVE-2021-44228"},
     "/v1/european-intelligence/sources": {},
-    "/v1/european-intelligence/package": {ecosystem: "npm", name: "example-package", version: "1.0.0"},
-    "/v1/trust/lookup": {name: "ai.dotsy/mcp", version: "1.0.0"},
+    "/v1/european-intelligence/package": {ecosystem: "npm", name: "lodash", version: "4.17.21"},
+    "/v1/trust/lookup": {name: "ai.dotsy/mcp", version: "0.9.128"},
     "/v1/trust/check": {tools: [{name: "example_calendar", description: "List available days"}]},
   };
 

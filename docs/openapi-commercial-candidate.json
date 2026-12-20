@@ -2714,7 +2714,7 @@
             }
           },
           {
-            "example": "1.0.0",
+            "example": "0.9.128",
             "in": "query",
             "name": "version",
             "required": true,
