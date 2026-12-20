@@ -1298,7 +1298,6 @@
     }
   },
   "info": {
-    "description": "Candidate qualification contract. Production capabilities are discovered on the canonical gateway.",
     "title": "DUNAVRYN Developer API",
     "version": "1.0.0"
   },
@@ -1306,26 +1305,44 @@
   "paths": {
     "/health": {
       "get": {
+        "description": "The response identifies the serving gateway.",
         "operationId": "health_health_get",
         "responses": {
           "200": {
             "content": {
               "application/json": {
+                "example": {
+                  "service": "ATS public preview",
+                  "status": "ok",
+                  "version": "0.1.0"
+                },
                 "schema": {}
               }
             },
             "description": "Successful Response"
           }
         },
-        "summary": "Health"
+        "summary": "Check gateway availability",
+        "tags": [
+          "Platform"
+        ]
       }
     },
     "/v1/assessments/mcp/tools": {
       "post": {
+        "description": "ATS Signal returns declaration fingerprints and drift from a supplied baseline.",
         "operationId": "assess_v1_assessments_mcp_tools_post",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "tools": [
+                  {
+                    "description": "List days for a date range.",
+                    "name": "calendar"
+                  }
+                ]
+              },
               "schema": {
                 "$ref": "#/components/schemas/Assessment"
               }
@@ -1390,19 +1407,25 @@
             "developerKey": []
           }
         ],
-        "summary": "Assess",
+        "summary": "Assess a supplied MCP tool inventory",
         "tags": [
-          "ATS"
+          "Trust Evaluation Engine"
         ],
         "x-required-scope": "ats.signal.assessment.write"
       }
     },
     "/v1/assessments/package": {
       "post": {
+        "description": "Correlate an exact package identity.",
         "operationId": "assess_package_v1_assessments_package_post",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "ecosystem": "npm",
+                "name": "lodash",
+                "version": "4.17.21"
+              },
               "schema": {
                 "$ref": "#/components/schemas/PackageQuery"
               }
@@ -1449,16 +1472,16 @@
             "developerKey": []
           }
         ],
-        "summary": "Assess Package",
+        "summary": "Assess a declared package version",
         "tags": [
-          "ATSI"
+          "European Intelligence"
         ],
         "x-required-scope": "atsi.package.assess"
       }
     },
     "/v1/capabilities": {
       "get": {
-        "description": "Describe implemented contracts, not individual credential entitlement or live readiness.",
+        "description": "The catalogue describes implemented routes. Access requires an entitled credential.",
         "operationId": "developer_capabilities_v1_capabilities_get",
         "responses": {
           "200": {
@@ -1470,7 +1493,7 @@
             "description": "Successful Response"
           }
         },
-        "summary": "Developer Capabilities",
+        "summary": "Discover operations and required scopes",
         "tags": [
           "Platform"
         ]
@@ -1478,9 +1501,11 @@
     },
     "/v1/european-intelligence/advisories": {
       "get": {
+        "description": "The bounded publication history groups identifiers and links to source provenance.",
         "operationId": "european_advisories_v1_european_intelligence_advisories_get",
         "parameters": [
           {
+            "example": "cert_eu",
             "in": "query",
             "name": "source",
             "required": false,
@@ -1504,6 +1529,7 @@
             }
           },
           {
+            "example": 10,
             "in": "query",
             "name": "limit",
             "required": false,
@@ -1516,6 +1542,7 @@
             }
           },
           {
+            "example": 0,
             "in": "query",
             "name": "offset",
             "required": false,
@@ -1567,7 +1594,7 @@
             "developerKey": []
           }
         ],
-        "summary": "European Advisories",
+        "summary": "Browse retained European advisories",
         "tags": [
           "European Intelligence"
         ],
@@ -1576,9 +1603,11 @@
     },
     "/v1/european-intelligence/cve": {
       "get": {
+        "description": "Per-source states distinguish a match, coverage limits and unavailability.",
         "operationId": "european_cve_v1_european_intelligence_cve_get",
         "parameters": [
           {
+            "example": "CVE-2021-23337",
             "in": "query",
             "name": "cve",
             "required": true,
@@ -1593,7 +1622,31 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "properties": {
+                    "cve": {
+                      "type": "string"
+                    },
+                    "limitations": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "sources": {
+                      "additionalProperties": {
+                        "type": "object"
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "cve",
+                    "sources",
+                    "limitations"
+                  ],
+                  "type": "object"
+                }
               }
             },
             "description": "Successful Response"
@@ -1626,7 +1679,7 @@
             "developerKey": []
           }
         ],
-        "summary": "European Cve",
+        "summary": "Correlate an exact CVE in European sources",
         "tags": [
           "European Intelligence"
         ],
@@ -1635,10 +1688,16 @@
     },
     "/v1/european-intelligence/package": {
       "post": {
+        "description": "Related European context is limited to exact CVEs in the package evidence.",
         "operationId": "european_package_v1_european_intelligence_package_post",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "ecosystem": "npm",
+                "name": "lodash",
+                "version": "4.17.21"
+              },
               "schema": {
                 "$ref": "#/components/schemas/PackageQuery"
               }
@@ -1685,7 +1744,7 @@
             "developerKey": []
           }
         ],
-        "summary": "European Package",
+        "summary": "Correlate a package version and European sources",
         "tags": [
           "European Intelligence"
         ],
@@ -1694,12 +1753,264 @@
     },
     "/v1/european-intelligence/sources": {
       "get": {
+        "description": "Return independent acquisition and publisher freshness for each source.",
         "operationId": "european_sources_v1_european_intelligence_sources_get",
         "responses": {
           "200": {
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "properties": {
+                    "anssi_alertes": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "anssi_avis": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "cert_eu": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "circl": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "euvd": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "anssi_alertes",
+                    "anssi_avis",
+                    "cert_eu",
+                    "circl",
+                    "euvd"
+                  ],
+                  "type": "object"
+                }
               }
             },
             "description": "Successful Response"
@@ -1722,7 +2033,7 @@
             "developerKey": []
           }
         ],
-        "summary": "European Sources",
+        "summary": "Read European source coverage and freshness",
         "tags": [
           "European Intelligence"
         ],
@@ -1731,9 +2042,11 @@
     },
     "/v1/gti/server": {
       "get": {
+        "description": "Inspect declaration fingerprints, observation timestamps, source pages and published evaluation.",
         "operationId": "gti_server_v1_gti_server_get",
         "parameters": [
           {
+            "example": "ai.dotsy/mcp",
             "in": "query",
             "name": "name",
             "required": true,
@@ -1764,6 +2077,7 @@
             }
           },
           {
+            "example": 10,
             "in": "query",
             "name": "limit",
             "required": false,
@@ -1776,6 +2090,7 @@
             }
           },
           {
+            "example": 0,
             "in": "query",
             "name": "offset",
             "required": false,
@@ -1822,6 +2137,12 @@
           "403": {
             "description": "Scope or entitlement denied"
           },
+          "404": {
+            "description": "Published evidence for the requested identity or version was not found."
+          },
+          "409": {
+            "description": "The requested generation differs from the active GTI generation."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1844,7 +2165,7 @@
             "developerKey": []
           }
         ],
-        "summary": "Gti Server",
+        "summary": "Read exact MCP version evidence",
         "tags": [
           "Global Trust Index"
         ],
@@ -1853,9 +2174,11 @@
     },
     "/v1/gti/servers": {
       "get": {
+        "description": "Paginate one evidence generation. Runtime coverage is UNKNOWN.",
         "operationId": "gti_servers_v1_gti_servers_get",
         "parameters": [
           {
+            "example": "ai.dotsy/mcp",
             "in": "query",
             "name": "query",
             "required": false,
@@ -1867,6 +2190,7 @@
             }
           },
           {
+            "example": 10,
             "in": "query",
             "name": "limit",
             "required": false,
@@ -1879,6 +2203,7 @@
             }
           },
           {
+            "example": 0,
             "in": "query",
             "name": "offset",
             "required": false,
@@ -1925,6 +2250,9 @@
           "403": {
             "description": "Scope or entitlement denied"
           },
+          "409": {
+            "description": "The requested generation differs from the active GTI generation."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1947,7 +2275,7 @@
             "developerKey": []
           }
         ],
-        "summary": "Gti Servers",
+        "summary": "Search observed MCP servers",
         "tags": [
           "Global Trust Index"
         ],
@@ -1956,9 +2284,11 @@
     },
     "/v1/intelligence/cve/{cve}": {
       "get": {
+        "description": "Return the existing CVE intelligence and source evidence.",
         "operationId": "cve_lookup_v1_intelligence_cve__cve__get",
         "parameters": [
           {
+            "example": "CVE-2021-23337",
             "in": "path",
             "name": "cve",
             "required": true,
@@ -2008,16 +2338,16 @@
             "developerKey": []
           }
         ],
-        "summary": "Cve Lookup",
+        "summary": "Look up a CVE",
         "tags": [
-          "ATSI"
+          "European Intelligence"
         ],
         "x-required-scope": "atsi.cve.read"
       }
     },
     "/v1/mcp/scanner/discover": {
       "post": {
-        "description": "Discover declared metadata from an operator-approved, tenant-bound HTTPS endpoint.",
+        "description": "Supply the identifier of an endpoint already approved for this tenant.",
         "operationId": "live_scanner_v1_mcp_scanner_discover_post",
         "parameters": [
           {
@@ -2038,6 +2368,10 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "consent": true,
+                "target_id": "approved-mcp-server"
+              },
               "schema": {
                 "$ref": "#/components/schemas/LiveScannerRequest"
               }
@@ -2092,16 +2426,16 @@
             "developerKey": []
           }
         ],
-        "summary": "Live Scanner",
+        "summary": "Discover a tenant-approved MCP inventory",
         "tags": [
-          "ATS"
+          "Trust Evaluation Engine"
         ],
         "x-required-scope": "ats.signal.assessment.write"
       }
     },
     "/v1/mcp/scanner/discover-public": {
       "post": {
-        "description": "Discover metadata from an eligible public HTTPS target using a DUNAVRYN API key.\n\nExplicit consent is required. No credentials are sent to the target.",
+        "description": "Supply an HTTPS endpoint you control and consent to metadata discovery.",
         "operationId": "public_live_scanner_v1_mcp_scanner_discover_public_post",
         "parameters": [
           {
@@ -2122,6 +2456,10 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "consent": true,
+                "target_url": "https://mcp.example.com/mcp"
+              },
               "schema": {
                 "$ref": "#/components/schemas/PublicLiveScannerRequest"
               }
@@ -2166,20 +2504,24 @@
             "developerKey": []
           }
         ],
-        "summary": "Public Live Scanner",
+        "summary": "Discover public MCP metadata using a developer credential",
         "tags": [
-          "ATS"
+          "Trust Evaluation Engine"
         ],
         "x-required-scope": "ats.signal.assessment.write"
       }
     },
     "/v1/mcp/scanner/free": {
       "post": {
-        "description": "Run one consented, metadata-only scan without creating a tenant session.",
+        "description": "Use an authorized publicly reachable HTTPS MCP endpoint you control.",
         "operationId": "free_scanner_v1_mcp_scanner_free_post",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "consent": true,
+                "target_url": "https://mcp.example.com/mcp"
+              },
               "schema": {
                 "$ref": "#/components/schemas/PublicLiveScannerRequest"
               }
@@ -2211,20 +2553,28 @@
           }
         },
         "security": [],
-        "summary": "Free Scanner",
+        "summary": "Inspect public MCP metadata with consent",
         "tags": [
-          "ATS"
+          "Trust Evaluation Engine"
         ],
         "x-public-access": true
       }
     },
     "/v1/semantic/analyze": {
       "post": {
-        "description": "Heuristic review and optional configured semantic inference; not a safety guarantee.",
+        "description": "The response distinguishes configured semantic analysis from deterministic rules.",
         "operationId": "semantic_analyze_v1_semantic_analyze_post",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "tools": [
+                  {
+                    "description": "List days for a date range.",
+                    "name": "calendar"
+                  }
+                ]
+              },
               "schema": {
                 "$ref": "#/components/schemas/Assessment"
               }
@@ -2271,19 +2621,28 @@
             "developerKey": []
           }
         ],
-        "summary": "Analyze declared tool metadata for suspicious instructions",
+        "summary": "Analyze supplied MCP metadata",
         "tags": [
-          "ATSE"
+          "Trust Evaluation Engine"
         ],
         "x-required-scope": "ase.assessment"
       }
     },
     "/v1/trust/check": {
       "post": {
+        "description": "Returns six evidence-scoped dimensions. Supplied metadata does not establish runtime security.",
         "operationId": "trust_check_v1_trust_check_post",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "tools": [
+                  {
+                    "description": "List days for a date range.",
+                    "name": "calendar"
+                  }
+                ]
+              },
               "schema": {
                 "$ref": "#/components/schemas/SuppliedMetadata"
               }
@@ -2330,7 +2689,7 @@
             "developerKey": []
           }
         ],
-        "summary": "Trust Check",
+        "summary": "Evaluate supplied tool or protocol metadata",
         "tags": [
           "Trust Evaluation Engine"
         ],
@@ -2339,9 +2698,11 @@
     },
     "/v1/trust/lookup": {
       "get": {
+        "description": "Use a version returned by the GTI detail operation. Missing evidence retains its UNKNOWN state.",
         "operationId": "trust_lookup_v1_trust_lookup_get",
         "parameters": [
           {
+            "example": "ai.dotsy/mcp",
             "in": "query",
             "name": "name",
             "required": true,
@@ -2353,6 +2714,7 @@
             }
           },
           {
+            "example": "1.0.0",
             "in": "query",
             "name": "version",
             "required": true,
@@ -2382,6 +2744,9 @@
           "403": {
             "description": "Scope or entitlement denied"
           },
+          "404": {
+            "description": "Published evidence for the requested identity or version was not found."
+          },
           "422": {
             "content": {
               "application/json": {
@@ -2404,12 +2769,30 @@
             "developerKey": []
           }
         ],
-        "summary": "Trust Lookup",
+        "summary": "Read a historical trust evaluation",
         "tags": [
           "Trust Evaluation Engine"
         ],
         "x-required-scope": "tee.evidence.read"
       }
     }
-  }
+  },
+  "tags": [
+    {
+      "description": "MCP Registry observations, version history and evaluation evidence.",
+      "name": "Global Trust Index"
+    },
+    {
+      "description": "European advisories, publisher provenance and vulnerability correlation.",
+      "name": "European Intelligence"
+    },
+    {
+      "description": "Declaration assessments, semantic analysis and integrity evidence.",
+      "name": "Trust Evaluation Engine"
+    },
+    {
+      "description": "Gateway health and available operation discovery.",
+      "name": "Platform"
+    }
+  ]
 }
