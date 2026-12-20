@@ -47,6 +47,92 @@
     schema: "Registry API schema",
   };
 
+  const evidenceText = document.documentElement.lang === "fr" ? {
+    evaluated: "Évaluation des éléments disponibles (UTC)",
+    temporal: "Historique observé",
+    dependencies: "Avis sur les dépendances déclarées",
+    checked: "Dernière corrélation des dépendances (UTC)",
+    receipt: "Empreinte du rapport (SHA-256)",
+    quality: "Couverture des éléments disponibles",
+    limited: "Limitée",
+    verified: "Vérifiée dans le périmètre observé",
+    stale: "Dernier résultat connu, à actualiser",
+    changes: "Catégories de changement observé",
+    identifiers: "Identifiants des avis",
+    states: {
+      BASELINE_ONLY: "Première observation",
+      NO_OBSERVED_CHANGE: "Aucun changement observé",
+      OBSERVED_CHANGE: "Changement observé",
+      OBSERVED_DELETED: "Retrait signalé par le registre",
+      COMPARISON_UNAVAILABLE: "Comparaison indisponible",
+      NO_MATCH_IN_DECLARED_PACKAGES: "Aucun avis correspondant aux versions vérifiées",
+      MATCH_FOUND: "Avis correspondant à une dépendance déclarée",
+      STALE: "Dernier résultat connu, à actualiser",
+      PARTIAL: "Couverture partielle",
+      UNKNOWN: "Inconnue",
+      SCHEMA: "Schéma",
+      DESCRIPTION_OR_INSTRUCTIONS: "Description ou instructions",
+      CAPABILITY_OR_ANNOTATION: "Capacité ou annotation",
+      DEPENDENCY_DECLARATION: "Dépendance déclarée",
+      TRANSPORT: "Transport",
+      SOURCE_LIFECYCLE: "État dans le registre",
+      PROVENANCE_OR_PRESENTATION: "Provenance ou présentation",
+      PUBLISHER_VERSION: "Version de l’éditeur",
+      UNCLASSIFIED: "Changement non classé",
+    },
+    reasons: {
+      TOOL_COVERAGE_UNKNOWN: "Inventaire des outils inconnu",
+      REGISTRY_SOURCE_UNKNOWN: "Disponibilité actuelle du registre inconnue",
+      ADVISORY_SOURCE_UNKNOWN: "Disponibilité actuelle de la source d’avis inconnue",
+      DEPENDENCY_EVIDENCE_INCOMPLETE: "Dépendances partiellement documentées",
+      INCOMPLETE_CHANGE_EVIDENCE: "Comparaison historique partielle",
+    },
+  } : {
+    evaluated: "Evidence evaluated (UTC)",
+    temporal: "Observed history",
+    dependencies: "Declared dependency advisories",
+    checked: "Last dependency correlation (UTC)",
+    receipt: "Evaluation fingerprint (SHA-256)",
+    quality: "Evidence coverage",
+    limited: "Limited",
+    verified: "Verified within observed scope",
+    stale: "Last known result needs refresh",
+    changes: "Observed change categories",
+    identifiers: "Advisory identifiers",
+    states: {
+      BASELINE_ONLY: "First observation",
+      NO_OBSERVED_CHANGE: "No observed change",
+      OBSERVED_CHANGE: "Observed change",
+      OBSERVED_DELETED: "Registry-reported withdrawal",
+      COMPARISON_UNAVAILABLE: "Comparison unavailable",
+      NO_MATCH_IN_DECLARED_PACKAGES: "No matching advisories for the checked versions",
+      MATCH_FOUND: "Advisory matches a declared dependency",
+      STALE: "Last known result needs refresh",
+      PARTIAL: "Partial coverage",
+      UNKNOWN: "Unknown",
+      SCHEMA: "Schema",
+      DESCRIPTION_OR_INSTRUCTIONS: "Description or instructions",
+      CAPABILITY_OR_ANNOTATION: "Capability or annotation",
+      DEPENDENCY_DECLARATION: "Declared dependency",
+      TRANSPORT: "Transport",
+      SOURCE_LIFECYCLE: "Registry lifecycle",
+      PROVENANCE_OR_PRESENTATION: "Provenance or presentation",
+      PUBLISHER_VERSION: "Publisher version",
+      UNCLASSIFIED: "Unclassified change",
+    },
+    reasons: {
+      TOOL_COVERAGE_UNKNOWN: "Tool inventory unknown",
+      REGISTRY_SOURCE_UNKNOWN: "Current Registry availability unknown",
+      ADVISORY_SOURCE_UNKNOWN: "Current advisory source availability unknown",
+      DEPENDENCY_EVIDENCE_INCOMPLETE: "Dependency evidence incomplete",
+      INCOMPLETE_CHANGE_EVIDENCE: "Historical comparison incomplete",
+    },
+  };
+
+  const sha256 = /^[a-f0-9]{64}$/;
+  const evidenceHash = "6b0d9bfacd2542d66467c391cbcf3ca1e65939703a23a2cddd88b1f80d4c8b8f";
+  const evidenceKey = (name, version, digest) => JSON.stringify([name, version, digest]);
+
   const query = document.getElementById("gti-query");
   const status = document.getElementById("gti-status");
   const results = document.getElementById("gti-results");
@@ -79,7 +165,28 @@
     return row;
   }
 
-  function renderVersion(version) {
+  function renderEvaluation(details, evidence) {
+    const reasons = evidence.confidence_reasons.map(reason => evidenceText.reasons[reason]).filter(Boolean);
+    const quality = evidence.confidence === "VERIFIED_IN_SCOPE" ? evidenceText.verified : evidenceText.limited;
+    const historyState = evidenceText.states[evidence.temporal] || evidenceText.states.UNKNOWN;
+    const dependencyState = evidenceText.states[evidence.dependencies] || evidenceText.states.UNKNOWN;
+    const expired = evidence.dependency_checked_at && Date.now() - Date.parse(evidence.dependency_checked_at) > 86400000;
+    const changes = evidence.change_categories.map(item => evidenceText.states[item]).filter(Boolean);
+    details.append(
+      fact(evidenceText.evaluated, timestamp(evidence.evaluated_at)),
+      fact(evidenceText.quality, [quality, ...reasons].join(" · ")),
+      fact(evidenceText.temporal, historyState),
+      fact(evidenceText.dependencies, expired ? [dependencyState, evidenceText.stale].join(" · ") : dependencyState),
+    );
+    if (evidence.dependency_checked_at) details.append(fact(evidenceText.checked, timestamp(evidence.dependency_checked_at)));
+    if (changes.length) details.append(fact(evidenceText.changes, changes.join(" · ")));
+    if (evidence.advisory_identifiers.length) {
+      details.append(fact(evidenceText.identifiers, evidence.advisory_identifiers.join(" · ")));
+    }
+    details.append(fact(evidenceText.receipt, evidence.receipt_sha256));
+  }
+
+  function renderVersion(version, assessment) {
     const row = element("li");
     row.className = "gti-version";
     const details = element("dl");
@@ -99,11 +206,12 @@
       fact(text.signature, element("code", version.declaration_sha256)),
       fact(text.page, String(version.page)),
     );
+    if (assessment) renderEvaluation(details, assessment);
     row.append(element("h3", `${version.version} · ${version.source_latest ? text.latest : text.previous}`), details);
     return row;
   }
 
-  function renderServer(server) {
+  function renderServer(server, evidence) {
     const item = element("li");
     const card = element("details");
     card.className = "gti-record";
@@ -115,13 +223,14 @@
     summary.append(element("strong", server.name), " ", badge, " ", historyCount);
     const history = element("ol");
     history.className = "gti-version-list";
-    history.append(...server.versions.map(renderVersion));
+    history.append(...server.versions.map(version =>
+      renderVersion(version, evidence.get(evidenceKey(server.name, version.version, version.declaration_sha256)))));
     card.append(summary, element("p", text.coverage), history);
     item.append(card);
     return item;
   }
 
-  function setUp(snapshot) {
+  function setUp(snapshot, evidence) {
     if (snapshot.schema_version !== 1 || snapshot.capture.coverage !== "PARTIAL" ||
         !snapshot.capture.pages.length || !snapshot.servers.length) {
       throw new Error("Unrecognized Registry snapshot");
@@ -141,7 +250,7 @@
     ];
 
     const records = servers.map(server => ({
-      node: renderServer(server),
+      node: renderServer(server, evidence),
       searchable: [server.name, ...server.versions.map(version => version.version)].map(value => value.toLowerCase()),
     }));
 
@@ -165,12 +274,43 @@
     search();
   }
 
+  async function digest(bytes) {
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function evaluationSnapshot() {
+    if (!globalThis.crypto?.subtle) return null;
+    const response = await fetch("assets/gti-evaluation.json?v=" + evidenceHash.slice(0, 12), {
+      credentials: "same-origin", redirect: "error", signal: AbortSignal.timeout(2500),
+    });
+    if (!response.ok || Number(response.headers.get("content-length")) > 262144) return null;
+    const bytes = await response.arrayBuffer();
+    if (bytes.byteLength > 262144 || await digest(bytes) !== evidenceHash) return null;
+    const source = JSON.parse(new TextDecoder().decode(bytes));
+    if (source.schema_version !== 1 || source.policy !== "dunavryn-gti-evaluation/1"
+        || !Array.isArray(source.records) || source.records.length > 1000) return null;
+    return source;
+  }
+
+  async function load() {
+    const evaluations = evaluationSnapshot().catch(() => null);
+    const response = await fetch("assets/gti-registry-snapshot.json", { credentials: "same-origin", redirect: "error" });
+    if (!response.ok) throw new Error("Registry snapshot unavailable");
+    const bytes = await response.arrayBuffer();
+    const snapshot = JSON.parse(new TextDecoder().decode(bytes));
+    const document = await evaluations;
+    const records = new Map();
+    if (document && await digest(bytes) === document.registry_snapshot_sha256) {
+      for (const row of document.records) {
+        if (row.runtime_inventory !== "UNKNOWN" || !sha256.test(row.receipt_sha256) ||
+            !sha256.test(row.declaration_sha256) || !Number.isFinite(Date.parse(row.evaluated_at))) continue;
+        records.set(evidenceKey(row.name, row.version, row.declaration_sha256), row);
+      }
+    }
+    setUp(snapshot, records);
+  }
+
   status.textContent = status.dataset.loading;
-  fetch("assets/gti-registry-snapshot.json", { credentials: "same-origin", redirect: "error" })
-    .then(response => {
-      if (!response.ok) throw new Error("Registry snapshot unavailable");
-      return response.json();
-    })
-    .then(setUp)
-    .catch(() => { status.textContent = status.dataset.unavailable; });
+  load().catch(() => { status.textContent = status.dataset.unavailable; });
 })();
