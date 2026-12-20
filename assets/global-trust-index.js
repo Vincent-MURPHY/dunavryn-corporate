@@ -1,9 +1,15 @@
 (() => {
   "use strict";
 
+  const ASSET_LIMIT = 256 * 1024;
+  const SERVERS_PER_PART = 100;
+  const MAX_PARTS = 10;
+  const ASSET_OPTIONS = { credentials: "same-origin", redirect: "error" };
   const text = document.documentElement.lang === "fr" ? {
     observed: "Début de l’observation (UTC)",
     count: "Serveurs dans l’échantillon",
+    more: "Afficher plus de serveurs",
+    manifest: "Télécharger le manifeste JSON",
     results: count => count === 1 ? "1 serveur trouvé" : `${count} serveurs trouvés`,
     empty: "Aucun serveur correspondant dans cet échantillon. Essayez un autre terme ou ouvrez le scanner MCP gratuit.",
     unassessed: "Non évalué",
@@ -26,6 +32,8 @@
   } : {
     observed: "Observation started (UTC)",
     count: "Servers in this sample",
+    more: "Show more servers",
+    manifest: "Download the JSON manifest",
     results: count => count === 1 ? "1 server found" : `${count} servers found`,
     empty: "No matching servers in this sample. Try another term or open the free MCP scanner.",
     unassessed: "Unassessed",
@@ -130,7 +138,8 @@
   };
 
   const sha256 = /^[a-f0-9]{64}$/;
-  const evidenceHash = "6b0d9bfacd2542d66467c391cbcf3ca1e65939703a23a2cddd88b1f80d4c8b8f";
+  const registryPin = { bytes: 6041, sha256: "b46f42e6b949b256297499dc9351a81cf709bd1c0fdfd824396505d7e33f4c42" };
+  const evidencePin = { bytes: 222581, sha256: "ee73c562c9186026dcc56470ca4fa8b670344e2d678f791cbe0cd36fb1fd6a54" };
   const evidenceKey = (name, version, digest) => JSON.stringify([name, version, digest]);
 
   const query = document.getElementById("gti-query");
@@ -231,8 +240,8 @@
   }
 
   function setUp(snapshot, evidence) {
-    if (snapshot.schema_version !== 1 || snapshot.capture.coverage !== "PARTIAL" ||
-        !snapshot.capture.pages.length || !snapshot.servers.length) {
+    if (snapshot.capture.coverage !== "PARTIAL" || !snapshot.capture.pages.length ||
+        !snapshot.servers.length || snapshot.servers.length > SERVERS_PER_PART * MAX_PARTS) {
       throw new Error("Unrecognized Registry snapshot");
     }
 
@@ -250,15 +259,41 @@
     ];
 
     const records = servers.map(server => ({
-      node: renderServer(server, evidence),
+      node: null,
+      server,
       searchable: [server.name, ...server.versions.map(version => version.version)].map(value => value.toLowerCase()),
     }));
 
+    const more = element("button", text.more);
+    more.type = "button";
+    more.className = "button";
+    more.hidden = true;
+    more.setAttribute("aria-controls", results.id);
+    results.after(more);
+    let matches = [];
+    let shown = 0;
+
+    function displayMore() {
+      const next = matches.slice(shown, shown + SERVERS_PER_PART);
+      for (const record of next) {
+        record.node ||= renderServer(record.server, evidence);
+        results.append(record.node);
+      }
+      shown += next.length;
+      more.hidden = shown >= matches.length;
+    }
+
     function search() {
       const term = query.value.trim().toLowerCase();
-      const matches = records.filter(record => record.searchable.some(value => value.includes(term)));
-      results.replaceChildren(...matches.map(record => record.node));
+      matches = records.filter(record => record.searchable.some(value => value.includes(term)));
+      shown = 0;
+      results.replaceChildren();
+      displayMore();
       status.textContent = matches.length ? text.results(matches.length) : text.empty;
+    }
+    more.addEventListener("click", displayMore);
+    if (snapshot.schema_version === 2) {
+      document.querySelector('a[download][href="assets/gti-registry-snapshot.json"]').textContent = text.manifest;
     }
 
     sourceFacts.replaceChildren(...provenance);
@@ -274,34 +309,81 @@
     search();
   }
 
-  async function digest(bytes) {
-    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-    return Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+  async function getAsset(path, signal, part) {
+    const response = await fetch(`assets/${path}`, { ...ASSET_OPTIONS, signal });
+    if (!response.ok || !response.body) throw new Error("Registry snapshot unavailable");
+    const reader = response.body.getReader();
+    const limit = part ? part.bytes : ASSET_LIMIT;
+    const bytes = new Uint8Array(limit);
+    let used = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value.length > limit - used) {
+        await reader.cancel();
+        throw new Error("Registry snapshot exceeds its byte limit");
+      }
+      bytes.set(value, used);
+      used += value.length;
+    }
+    const body = bytes.subarray(0, used);
+    if (part) {
+      if (used !== part.bytes) throw new Error("Unexpected snapshot part size");
+      const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", body));
+      const digest = Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+      if (digest !== part.sha256) throw new Error("Unexpected snapshot part digest");
+    }
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
+  }
+
+  async function readSnapshot() {
+    const signal = AbortSignal.timeout(15000);
+    const snapshot = await getAsset("gti-registry-snapshot.json?v=" + registryPin.sha256.slice(0, 12),
+                                    signal, registryPin);
+    if (snapshot.schema_version === 1) return snapshot;
+    const parts = snapshot.shards;
+    if (snapshot.schema_version !== 2 || !Array.isArray(parts) || parts.length < 2 || parts.length > MAX_PARTS ||
+        !parts.every((part, index) =>
+          part.path === `gti-registry-part-${String(index + 1).padStart(2, "0")}.json` &&
+          Number.isInteger(part.bytes) && part.bytes > 0 && part.bytes <= ASSET_LIMIT &&
+          typeof part.sha256 === "string" && /^[a-f0-9]{64}$/.test(part.sha256) &&
+          Number.isInteger(part.server_count) && part.server_count > 0 && part.server_count <= SERVERS_PER_PART
+        )) throw new Error("Unrecognized Registry manifest");
+    const servers = [];
+    // Bound the concurrent static reads through the existing origin.
+    for (let index = 0; index < parts.length; index += 2) {
+      const group = parts.slice(index, index + 2);
+      const bodies = await Promise.all(group.map(part => getAsset(part.path, signal, part)));
+      for (const [member, body] of bodies.entries()) {
+        if (body.schema_version !== 2 || !Array.isArray(body.servers) ||
+            body.servers.length !== group[member].server_count) throw new Error("Unrecognized Registry part");
+        servers.push(...body.servers);
+      }
+    }
+    if (servers.length !== snapshot.capture.reviewed_servers ||
+        new Set(servers.map(server => server.name)).size !== servers.length ||
+        servers.reduce((total, server) => total + server.versions.length, 0) !== snapshot.capture.reviewed_versions) {
+      throw new Error("Registry manifest totals differ from its parts");
+    }
+    return { ...snapshot, servers };
   }
 
   async function evaluationSnapshot() {
     if (!globalThis.crypto?.subtle) return null;
-    const response = await fetch("assets/gti-evaluation.json?v=" + evidenceHash.slice(0, 12), {
-      credentials: "same-origin", redirect: "error", signal: AbortSignal.timeout(2500),
-    });
-    if (!response.ok || Number(response.headers.get("content-length")) > 262144) return null;
-    const bytes = await response.arrayBuffer();
-    if (bytes.byteLength > 262144 || await digest(bytes) !== evidenceHash) return null;
-    const source = JSON.parse(new TextDecoder().decode(bytes));
+    const source = await getAsset("gti-evaluation.json?v=" + evidencePin.sha256.slice(0, 12),
+                                  AbortSignal.timeout(2500), evidencePin);
     if (source.schema_version !== 1 || source.policy !== "dunavryn-gti-evaluation/1"
+        || source.registry_snapshot_sha256 !== registryPin.sha256
         || !Array.isArray(source.records) || source.records.length > 1000) return null;
     return source;
   }
 
   async function load() {
     const evaluations = evaluationSnapshot().catch(() => null);
-    const response = await fetch("assets/gti-registry-snapshot.json", { credentials: "same-origin", redirect: "error" });
-    if (!response.ok) throw new Error("Registry snapshot unavailable");
-    const bytes = await response.arrayBuffer();
-    const snapshot = JSON.parse(new TextDecoder().decode(bytes));
+    const snapshot = await readSnapshot();
     const document = await evaluations;
     const records = new Map();
-    if (document && await digest(bytes) === document.registry_snapshot_sha256) {
+    if (document && document.records.length === snapshot.capture.reviewed_versions) {
       for (const row of document.records) {
         if (row.runtime_inventory !== "UNKNOWN" || !sha256.test(row.receipt_sha256) ||
             !sha256.test(row.declaration_sha256) || !Number.isFinite(Date.parse(row.evaluated_at))) continue;
