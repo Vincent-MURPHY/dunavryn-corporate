@@ -6,6 +6,12 @@
   const request = document.getElementById("commercial-request");
   const result = document.getElementById("commercial-output");
   const french = document.documentElement.lang === "fr";
+  const languageLink = document.querySelector("header [data-reference-language]");
+  if (languageLink) {
+    languageLink.href = french ? "/docs/commercial-apis.html" : "/docs/commercial-apis-fr.html";
+    languageLink.title = french ? "English" : "Français";
+  }
+
   const liveGateway = "https://developer-api.dunavryn.com";
   const examples = {
     "/v1/gti/servers": {query: "dotsy", limit: 10},
