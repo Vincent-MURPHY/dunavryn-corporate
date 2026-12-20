@@ -322,6 +322,88 @@
         "title": "Dimensions",
         "type": "object"
       },
+      "DiscoveryEvidence": {
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "text/event-stream"
+            ],
+            "title": "Media Type",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sha256",
+          "media_type",
+          "bytes"
+        ],
+        "title": "DiscoveryEvidence",
+        "type": "object"
+      },
+      "DiscoveryPage": {
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "text/event-stream"
+            ],
+            "title": "Media Type",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "tools": {
+            "title": "Tools",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sha256",
+          "media_type",
+          "bytes",
+          "number",
+          "tools"
+        ],
+        "title": "DiscoveryPage",
+        "type": "object"
+      },
+      "DiscoveryServer": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ],
+        "title": "DiscoveryServer",
+        "type": "object"
+      },
       "EuropeanPackage": {
         "properties": {
           "european_context": {
@@ -488,6 +570,174 @@
           "modified"
         ],
         "title": "InventoryDrift",
+        "type": "object"
+      },
+      "LiveScannerReport": {
+        "properties": {
+          "initialize": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inventory": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory"
+          },
+          "inventory_capture": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory Capture"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryPage"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "protocol_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Version"
+          },
+          "schema_version": {
+            "const": "r3.scanner.discovery.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryServer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Url"
+          }
+        },
+        "required": [
+          "schema_version",
+          "status",
+          "target_id",
+          "observed_at",
+          "protocol_version",
+          "server",
+          "initialize",
+          "pages",
+          "inventory",
+          "limitations"
+        ],
+        "title": "LiveScannerReport",
+        "type": "object"
+      },
+      "LiveScannerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "baseline_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^(?:sha256:)?[a-fA-F0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Sha256"
+          },
+          "consent": {
+            "const": true,
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "target_id": {
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_id",
+          "consent"
+        ],
+        "title": "LiveScannerRequest",
         "type": "object"
       },
       "PackageAssessment": {
@@ -1763,6 +2013,164 @@
           "ATSI"
         ],
         "x-required-scope": "atsi.cve.read"
+      }
+    },
+    "/v1/mcp/scanner/discover": {
+      "post": {
+        "description": "Discover declared metadata from an operator-approved, tenant-bound HTTPS endpoint.",
+        "operationId": "live_scanner_v1_mcp_scanner_discover_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "json",
+              "enum": [
+                "json",
+                "markdown"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiveScannerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveScannerReport"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "404": {
+            "description": "Discovery disabled or target unavailable to this tenant."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Live Scanner",
+        "tags": [
+          "ATS"
+        ],
+        "x-required-scope": "ats.signal.assessment.write"
+      }
+    },
+    "/v1/mcp/scanner/discover-public": {
+      "post": {
+        "description": "Discover metadata from an eligible public HTTPS target using a DUNAVRYN API key.\n\nExplicit consent is required. No credentials are sent to the target.",
+        "operationId": "public_live_scanner_v1_mcp_scanner_discover_public_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "json",
+              "enum": [
+                "json",
+                "markdown"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicLiveScannerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveScannerReport"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "description": "The endpoint is not an eligible public HTTPS target."
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Public Live Scanner",
+        "tags": [
+          "ATS"
+        ],
+        "x-required-scope": "ats.signal.assessment.write"
       }
     },
     "/v1/mcp/scanner/free": {
