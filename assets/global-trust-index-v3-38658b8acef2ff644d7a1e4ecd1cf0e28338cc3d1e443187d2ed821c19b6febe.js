@@ -319,7 +319,7 @@
         cache.set(ref.sha256, cached);
         return cached.node;
       }
-      const node = await getAsset(`gti-partitions/${ref.sha256}.json`,
+      const node = await getAsset(`gti-partitions-${registryPin.sha256}/${ref.sha256}.json`,
         AbortSignal.any([signal, AbortSignal.timeout(10000)]), ref);
       signal.throwIfAborted();
       checkNode(node, ref, kind);
