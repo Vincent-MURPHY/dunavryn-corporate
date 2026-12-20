@@ -501,7 +501,7 @@
     const { bar, back, more } = navigation(text.back, text.more, results);
     const retry = button(text.retry, results);
     retry.hidden = true;
-    bar.after(retry);
+    results.after(bar, retry);
     let locations = [0];
     let page = 0;
     let next = 0;
