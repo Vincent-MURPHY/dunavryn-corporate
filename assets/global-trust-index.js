@@ -572,8 +572,10 @@
       operation?.abort();
       locations = [0];
       clearTimeout(debounce);
-      back.disabled = true;
-      more.disabled = true;
+      results.replaceChildren();
+      results.setAttribute("aria-busy", "true");
+      status.textContent = status.dataset.loading;
+      bar.hidden = true;
       retry.hidden = true;
       debounce = setTimeout(() => search(0), 120);
     });
