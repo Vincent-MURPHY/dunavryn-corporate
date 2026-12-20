@@ -3,20 +3,12 @@
 
   const ASSET_LIMIT = 256 * 1024;
   const SERVERS_PER_PART = 100;
-  const FANOUT = 16;
-  const CACHE_SIZE = 8;
+  const MAX_PARTS = 10;
   const ASSET_OPTIONS = { credentials: "same-origin", redirect: "error" };
   const text = document.documentElement.lang === "fr" ? {
     observed: "Début de l’observation (UTC)",
     count: "Serveurs dans l’échantillon",
     more: "Afficher plus de serveurs",
-    back: "Serveurs précédents",
-    earlier: "Page précédente",
-    later: "Page suivante",
-    range: (first, last) => `Serveurs ${first} à ${last}`,
-    evidenceUnavailable: "Éléments indisponibles.",
-    retry: "Réessayer",
-    completed: "Pagination du registre MCP officiel terminée. DUNAVRYN a observé les métadonnées publiées. L’inventaire des outils et leur comportement à l’exécution restent non évalués.",
     manifest: "Télécharger le manifeste JSON",
     results: count => count === 1 ? "1 serveur trouvé" : `${count} serveurs trouvés`,
     empty: "Aucun serveur correspondant dans cet échantillon. Essayez un autre terme ou ouvrez le scanner MCP gratuit.",
@@ -41,13 +33,6 @@
     observed: "Observation started (UTC)",
     count: "Servers in this sample",
     more: "Show more servers",
-    back: "Previous servers",
-    earlier: "Previous page",
-    later: "Next page",
-    range: (first, last) => `Servers ${first} to ${last}`,
-    evidenceUnavailable: "Evidence unavailable.",
-    retry: "Retry",
-    completed: "Official MCP Registry pagination completed. DUNAVRYN observed published metadata. Tool inventories and runtime behaviour remain unassessed.",
     manifest: "Download the JSON manifest",
     results: count => count === 1 ? "1 server found" : `${count} servers found`,
     empty: "No matching servers in this sample. Try another term or open the free MCP scanner.",
@@ -153,9 +138,9 @@
   };
 
   const sha256 = /^[a-f0-9]{64}$/;
-  const registryPin = { bytes: 1487, sha256: "42b5fe33e432025383b68e4d2ad1d78ae9032e486c5bb9e4af4390b8e1747ca3" };
-  const filterPattern = /^[a-f0-9]{512}$/;
-  const registryEndpoint = "https://registry.modelcontextprotocol.io/v0.1/servers";
+  const registryPin = { bytes: 6041, sha256: "b46f42e6b949b256297499dc9351a81cf709bd1c0fdfd824396505d7e33f4c42" };
+  const evidencePin = { bytes: 222581, sha256: "ee73c562c9186026dcc56470ca4fa8b670344e2d678f791cbe0cd36fb1fd6a54" };
+  const evidenceKey = (name, version, digest) => JSON.stringify([name, version, digest]);
 
   const query = document.getElementById("gti-query");
   const status = document.getElementById("gti-status");
@@ -235,6 +220,95 @@
     return row;
   }
 
+  function renderServer(server, evidence) {
+    const item = element("li");
+    const card = element("details");
+    card.className = "gti-record";
+    const summary = element("summary");
+    const badge = element("span", text.unassessed);
+    badge.className = "gti-state";
+    const historyCount = element("span", text.history(server.versions.length));
+    historyCount.className = "gti-history-count";
+    summary.append(element("strong", server.name), " ", badge, " ", historyCount);
+    const history = element("ol");
+    history.className = "gti-version-list";
+    history.append(...server.versions.map(version =>
+      renderVersion(version, evidence.get(evidenceKey(server.name, version.version, version.declaration_sha256)))));
+    card.append(summary, element("p", text.coverage), history);
+    item.append(card);
+    return item;
+  }
+
+  function setUp(snapshot, evidence) {
+    if (snapshot.capture.coverage !== "PARTIAL" || !snapshot.capture.pages.length ||
+        !snapshot.servers.length || snapshot.servers.length > SERVERS_PER_PART * MAX_PARTS) {
+      throw new Error("Unrecognized Registry snapshot");
+    }
+
+    const { source, servers } = snapshot;
+    const { pages } = snapshot.capture;
+    const provenance = [
+      fact(text.schema, source.api_schema),
+      fact(text.canonicalization, source.canonicalization),
+      fact(text.collector, element("code", source.collector_commit)),
+      ...pages.map(page => {
+        const observation = element("span");
+        observation.append(timestamp(page.observed_at), " · ", element("code", page.raw_sha256));
+        return fact(text.pageDigest(page.page_number), observation);
+      }),
+    ];
+
+    const records = servers.map(server => ({
+      node: null,
+      server,
+      searchable: [server.name, ...server.versions.map(version => version.version)].map(value => value.toLowerCase()),
+    }));
+
+    const more = element("button", text.more);
+    more.type = "button";
+    more.className = "button";
+    more.hidden = true;
+    more.setAttribute("aria-controls", results.id);
+    results.after(more);
+    let matches = [];
+    let shown = 0;
+
+    function displayMore() {
+      const next = matches.slice(shown, shown + SERVERS_PER_PART);
+      for (const record of next) {
+        record.node ||= renderServer(record.server, evidence);
+        results.append(record.node);
+      }
+      shown += next.length;
+      more.hidden = shown >= matches.length;
+    }
+
+    function search() {
+      const term = query.value.trim().toLowerCase();
+      matches = records.filter(record => record.searchable.some(value => value.includes(term)));
+      shown = 0;
+      results.replaceChildren();
+      displayMore();
+      status.textContent = matches.length ? text.results(matches.length) : text.empty;
+    }
+    more.addEventListener("click", displayMore);
+    if (snapshot.schema_version === 2) {
+      document.querySelector('a[download][href="assets/gti-registry-snapshot.json"]').textContent = text.manifest;
+    }
+
+    sourceFacts.replaceChildren(...provenance);
+    capture.replaceChildren(
+      fact(text.observed, timestamp(pages[0].observed_at)),
+      fact(text.lastSeen, timestamp(pages.at(-1).observed_at)),
+      fact(text.count, String(servers.length)),
+    );
+    capture.hidden = false;
+    sourceDetails.hidden = false;
+    query.addEventListener("input", search);
+    query.disabled = false;
+    search();
+  }
+
   async function getAsset(path, signal, part) {
     const response = await fetch(`assets/${path}`, { ...ASSET_OPTIONS, signal });
     if (!response.ok || !response.body) throw new Error("Registry snapshot unavailable");
@@ -262,338 +336,63 @@
     return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
   }
 
-  function positive(value, maximum = Number.MAX_SAFE_INTEGER) {
-    return Number.isSafeInteger(value) && value > 0 && value <= maximum;
-  }
-
-  function validRef(ref, kind) {
-    return ref && positive(ref.bytes, ASSET_LIMIT) && positive(ref.count) && sha256.test(ref.sha256) &&
-      (kind === "provenance" || filterPattern.test(ref.search));
-  }
-
-  function searchFilter(term) {
-    if (!/^[\x00-\x7f]{3,}$/.test(term)) return [];
-    const bits = new Set();
-    for (let index = 0; index + 2 < term.length; index += 1) {
-      const a = term.charCodeAt(index);
-      const b = term.charCodeAt(index + 1);
-      const c = term.charCodeAt(index + 2);
-      for (const multiplier of [31, 131]) {
-        bits.add(((a * multiplier + b) * multiplier + c) % 2048);
+  async function readSnapshot() {
+    const signal = AbortSignal.timeout(15000);
+    const snapshot = await getAsset("gti-registry-snapshot.json?v=" + registryPin.sha256.slice(0, 12),
+                                    signal, registryPin);
+    if (snapshot.schema_version === 1) return snapshot;
+    const parts = snapshot.shards;
+    if (snapshot.schema_version !== 2 || !Array.isArray(parts) || parts.length < 2 || parts.length > MAX_PARTS ||
+        !parts.every((part, index) =>
+          part.path === `gti-registry-part-${String(index + 1).padStart(2, "0")}.json` &&
+          Number.isInteger(part.bytes) && part.bytes > 0 && part.bytes <= ASSET_LIMIT &&
+          typeof part.sha256 === "string" && /^[a-f0-9]{64}$/.test(part.sha256) &&
+          Number.isInteger(part.server_count) && part.server_count > 0 && part.server_count <= SERVERS_PER_PART
+        )) throw new Error("Unrecognized Registry manifest");
+    const servers = [];
+    // Bound the concurrent static reads through the existing origin.
+    for (let index = 0; index < parts.length; index += 2) {
+      const group = parts.slice(index, index + 2);
+      const bodies = await Promise.all(group.map(part => getAsset(part.path, signal, part)));
+      for (const [member, body] of bodies.entries()) {
+        if (body.schema_version !== 2 || !Array.isArray(body.servers) ||
+            body.servers.length !== group[member].server_count) throw new Error("Unrecognized Registry part");
+        servers.push(...body.servers);
       }
     }
-    return [...bits];
-  }
-
-  function maybeMatches(ref, filter) {
-    return filter.every(bit => Number.parseInt(ref.search[511 - Math.floor(bit / 4)], 16) & (1 << (bit % 4)));
-  }
-
-  function partitionReader() {
-    const cache = new Map();
-
-    function checkNode(node, ref, kind) {
-      if (node.schema_version !== 3 || node.kind !== kind || ("entries" in node) === ("children" in node)) {
-        throw new Error("Unrecognized GTI partition");
-      }
-      if ("entries" in node) {
-        if (!Array.isArray(node.entries) || !positive(node.entries.length, SERVERS_PER_PART) ||
-            node.entries.length !== ref.count) throw new Error("Unexpected GTI partition size");
-        return;
-      }
-      if (!Array.isArray(node.children) || node.children.length < 2 || node.children.length > FANOUT ||
-          !node.children.every(child => validRef(child, kind) && child.count < ref.count) ||
-          node.children.reduce((total, child) => total + child.count, 0) !== ref.count) {
-        throw new Error("Invalid GTI child references");
-      }
+    if (servers.length !== snapshot.capture.reviewed_servers ||
+        new Set(servers.map(server => server.name)).size !== servers.length ||
+        servers.reduce((total, server) => total + server.versions.length, 0) !== snapshot.capture.reviewed_versions) {
+      throw new Error("Registry manifest totals differ from its parts");
     }
-
-    async function read(ref, kind, signal) {
-      signal.throwIfAborted();
-      const cached = cache.get(ref.sha256);
-      if (cached) {
-        if (cached.bytes !== ref.bytes) throw new Error("Unexpected cached GTI partition size");
-        checkNode(cached.node, ref, kind);
-        cache.delete(ref.sha256);
-        cache.set(ref.sha256, cached);
-        return cached.node;
-      }
-      const node = await getAsset(`gti-partitions/${ref.sha256}.json`,
-        AbortSignal.any([signal, AbortSignal.timeout(10000)]), ref);
-      signal.throwIfAborted();
-      checkNode(node, ref, kind);
-      cache.set(ref.sha256, { node, bytes: ref.bytes });
-      if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value);
-      return node;
-    }
-
-    return async function* walk(ref, kind, start, filter, signal, base = 0) {
-      signal.throwIfAborted();
-      if (start >= base + ref.count || !maybeMatches(ref, filter)) return;
-      const node = await read(ref, kind, signal);
-      if (node.entries) {
-        for (let index = Math.max(0, start - base); index < node.entries.length; index += 1) {
-          signal.throwIfAborted();
-          yield [node.entries[index], base + index];
-        }
-        return;
-      }
-      for (const child of node.children) {
-        yield* walk(child, kind, start, filter, signal, base);
-        base += child.count;
-      }
-    };
+    return { ...snapshot, servers };
   }
 
-  function button(label, target) {
-    const control = element("button", label);
-    control.type = "button";
-    control.className = "button";
-    control.setAttribute("aria-controls", target.id);
-    return control;
+  async function evaluationSnapshot() {
+    if (!globalThis.crypto?.subtle) return null;
+    const source = await getAsset("gti-evaluation.json?v=" + evidencePin.sha256.slice(0, 12),
+                                  AbortSignal.timeout(2500), evidencePin);
+    if (source.schema_version !== 1 || source.policy !== "dunavryn-gti-evaluation/1"
+        || source.registry_snapshot_sha256 !== registryPin.sha256
+        || !Array.isArray(source.records) || source.records.length > 1000) return null;
+    return source;
   }
 
-  function navigation(previous, next, target) {
-    const bar = element("div");
-    bar.className = "gti-pagination";
-    const back = button(previous, target);
-    const more = button(next, target);
-    bar.append(back, more);
-    bar.hidden = true;
-    return { bar, back, more };
-  }
-
-  function evidencePager(host, render, ref, pageSize, kind, walk, signal) {
-    const { bar, back, more } = navigation(text.earlier, text.later, host);
-    const error = element("p");
-    error.setAttribute("role", "status");
-    error.hidden = true;
-    const retry = button(text.retry, host);
-    retry.hidden = true;
-    host.after(error, retry, bar);
-    let offset = 0;
-
-    async function go(start) {
-      back.disabled = true;
-      more.disabled = true;
-      retry.disabled = true;
-      host.setAttribute("aria-busy", "true");
-      try {
-        const rows = [];
-        const limit = Math.min(pageSize, ref.count - start);
-        for await (const [row, index] of walk(ref, kind, start, [], signal)) {
-          rows.push(render(row, index));
-          if (rows.length === limit) break;
-        }
-        if (rows.length !== limit) throw new Error("GTI evidence page is incomplete");
-        host.replaceChildren(...rows);
-        offset = start;
-        error.hidden = true;
-        retry.hidden = true;
-        bar.hidden = ref.count <= pageSize;
-      } catch {
-        if (signal.aborted) return;
-        error.textContent = text.evidenceUnavailable;
-        error.hidden = false;
-        retry.hidden = false;
-        retry.onclick = () => go(start);
-      } finally {
-        if (!signal.aborted) {
-          host.removeAttribute("aria-busy");
-          back.disabled = offset === 0;
-          more.disabled = offset + pageSize >= ref.count;
-          retry.disabled = false;
-        }
+  async function load() {
+    const evaluations = evaluationSnapshot().catch(() => null);
+    const snapshot = await readSnapshot();
+    const document = await evaluations;
+    const records = new Map();
+    if (document && document.records.length === snapshot.capture.reviewed_versions) {
+      for (const row of document.records) {
+        if (row.runtime_inventory !== "UNKNOWN" || !sha256.test(row.receipt_sha256) ||
+            !sha256.test(row.declaration_sha256) || !Number.isFinite(Date.parse(row.evaluated_at))) continue;
+        records.set(evidenceKey(row.name, row.version, row.declaration_sha256), row);
       }
     }
-    back.addEventListener("click", () => go(offset - pageSize));
-    more.addEventListener("click", () => go(offset + pageSize));
-    go(0);
-  }
-
-  function renderServer(server, ordinal, walk, signal) {
-    const item = element("li");
-    const card = element("details");
-    card.className = "gti-record";
-    const summary = element("summary");
-    const badge = element("span", text.unassessed);
-    badge.className = "gti-state";
-    const historyCount = element("span", text.history(server.version_count));
-    historyCount.className = "gti-history-count";
-    summary.append(element("strong", server.name), " ", badge, " ", historyCount);
-    const history = element("ol");
-    history.id = `gti-history-${ordinal}`;
-    history.className = "gti-version-list";
-    card.append(summary, element("p", text.coverage), history);
-    const render = version => renderVersion(version, version.evaluation);
-    if (server.versions) {
-      history.append(...server.versions.map(render));
-    } else {
-      const expand = () => {
-        if (!card.open) return;
-        card.removeEventListener("toggle", expand);
-        evidencePager(history, render, server.history, 12, "history", walk, signal);
-      };
-      card.addEventListener("toggle", expand);
-    }
-    item.append(card);
-    return item;
-  }
-
-  function showProvenance(snapshot, walk) {
-    const facts = element("dl");
-    facts.id = "gti-source-pages";
-    facts.className = "gti-facts";
-    sourceFacts.replaceChildren(
-      fact(text.schema, snapshot.source.api_schema),
-      fact(text.canonicalization, snapshot.source.canonicalization),
-      fact(text.collector, element("code", snapshot.source.collector_commit)),
-    );
-    sourceFacts.after(facts);
-    const pageFact = (page, index) => {
-      if (page.page_number !== index + 1 || !sha256.test(page.raw_sha256)) throw new Error("Invalid GTI page");
-      const observation = element("span");
-      observation.append(timestamp(page.observed_at), " · ", element("code", page.raw_sha256));
-      return fact(text.pageDigest(page.page_number), observation);
-    };
-    const expand = () => {
-      if (!sourceDetails.open) return;
-      sourceDetails.removeEventListener("toggle", expand);
-      evidencePager(facts, pageFact, snapshot.provenance, 25, "provenance", walk, new AbortController().signal);
-    };
-    sourceDetails.addEventListener("toggle", expand);
-    if (sourceDetails.open) expand();
-    sourceDetails.hidden = false;
-  }
-
-  function validateServer(server) {
-    if (typeof server.name !== "string" || !positive(server.version_count) ||
-        server.coverage?.tool_inventory !== "UNOBSERVED" || server.coverage?.assessment !== "NOT_ASSESSED" ||
-        (server.versions
-          ? server.history || !Array.isArray(server.versions) || server.versions.length !== server.version_count ||
-            server.versions.length > 12
-          : !validRef(server.history, "history") || server.history.count !== server.version_count)) {
-      throw new Error("Invalid GTI catalog entry");
-    }
-  }
-
-  async function serverMatches(server, term, filter, walk, signal) {
-    if (server.name.toLowerCase().includes(term)) return true;
-    if (server.versions) return server.versions.some(version => version.version.toLowerCase().includes(term));
-    for await (const [version] of walk(server.history, "history", 0, filter, signal)) {
-      if (version.version.toLowerCase().includes(term)) return true;
-    }
-    return false;
-  }
-
-  function setUp(snapshot) {
-    const { catalog, provenance } = snapshot;
-    const scope = snapshot.capture;
-    if (snapshot.schema_version !== 3 || snapshot.policy !== "dunavryn-gti-evaluation/1" ||
-        snapshot.source?.endpoint !== registryEndpoint || !["PARTIAL", "COMPLETE"].includes(scope?.coverage) ||
-        !validRef(catalog, "catalog") || !validRef(provenance, "provenance") ||
-        catalog.count !== scope.reviewed_servers || provenance.count !== scope.page_count ||
-        !positive(scope.reviewed_versions) || scope.assessed_servers !== 0 || scope.assessed_tools !== 0) {
-      throw new Error("Unrecognized Registry manifest");
-    }
-
-    const walk = partitionReader();
-    const { bar, back, more } = navigation(text.back, text.more, results);
-    const retry = button(text.retry, results);
-    retry.hidden = true;
-    results.after(bar, retry);
-    let locations = [0];
-    let page = 0;
-    let next = 0;
-    let operation;
-
-    async function search(target, pageNavigation = false) {
-      operation?.abort();
-      operation = new AbortController();
-      const { signal } = operation;
-      const term = query.value.trim().toLowerCase();
-      const filter = searchFilter(term);
-      const rows = [];
-      const start = locations[target];
-      let following = catalog.count;
-      back.disabled = true;
-      more.disabled = true;
-      retry.hidden = true;
-      results.setAttribute("aria-busy", "true");
-      status.textContent = status.dataset.loading;
-      try {
-        for await (const [server, index] of walk(catalog, "catalog", start, filter, signal)) {
-          validateServer(server);
-          if (term && !await serverMatches(server, term, filter, walk, signal)) continue;
-          if (rows.length === SERVERS_PER_PART) {
-            following = index;
-            break;
-          }
-          rows.push(renderServer(server, index, walk, signal));
-          if (!term && rows.length === SERVERS_PER_PART) {
-            following = index + 1;
-            break;
-          }
-        }
-        signal.throwIfAborted();
-        page = target;
-        next = following;
-        const hasMore = next < catalog.count;
-        results.replaceChildren(...rows);
-        back.disabled = page === 0;
-        more.disabled = !hasMore;
-        bar.hidden = back.disabled && more.disabled;
-        if (pageNavigation) {
-          results.tabIndex = -1;
-          results.focus();
-        }
-        const prior = page * SERVERS_PER_PART;
-        status.textContent = !rows.length ? text.empty : !term ? text.results(catalog.count) :
-          hasMore ? text.range(prior + 1, prior + rows.length) : text.results(prior + rows.length);
-      } catch {
-        if (signal.aborted) return;
-        results.replaceChildren();
-        bar.hidden = true;
-        status.textContent = status.dataset.unavailable;
-        retry.hidden = false;
-        retry.onclick = () => search(target);
-      } finally {
-        if (!signal.aborted) results.removeAttribute("aria-busy");
-      }
-    }
-
-    back.addEventListener("click", () => search(page - 1, true));
-    more.addEventListener("click", () => {
-      locations[page + 1] = next;
-      search(page + 1, true);
-    });
-    let debounce;
-    query.addEventListener("input", () => {
-      operation?.abort();
-      locations = [0];
-      clearTimeout(debounce);
-      results.replaceChildren();
-      results.setAttribute("aria-busy", "true");
-      status.textContent = status.dataset.loading;
-      bar.hidden = true;
-      retry.hidden = true;
-      debounce = setTimeout(() => search(0), 120);
-    });
-    document.querySelector('a[download][href="assets/gti-registry-snapshot.json"]').textContent = text.manifest;
-    if (scope.coverage === "COMPLETE") document.querySelector(".gti-scope").textContent = text.completed;
-    capture.replaceChildren(
-      fact(text.observed, timestamp(scope.first_observed_at)),
-      fact(text.lastSeen, timestamp(scope.last_observed_at)),
-      fact(text.count, String(catalog.count)),
-    );
-    capture.hidden = false;
-    showProvenance(snapshot, walk);
-    query.disabled = false;
-    search(0);
+    setUp(snapshot, records);
   }
 
   status.textContent = status.dataset.loading;
-  getAsset("gti-registry-snapshot.json?v=" + registryPin.sha256.slice(0, 12), AbortSignal.timeout(15000), registryPin)
-    .then(setUp)
-    .catch(() => { status.textContent = status.dataset.unavailable; });
+  load().catch(() => { status.textContent = status.dataset.unavailable; });
 })();

@@ -86,16 +86,3 @@
   .gti-layout { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; }
   .gti-facts > div { grid-template-columns: minmax(0, 1fr); }
 }
-
-.gti-pagination {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem;
-  margin-block: .75rem;
-}
-.gti-pagination[hidden] { display: none; }
-.gti-pagination .button:disabled {
-  cursor: default;
-  opacity: .65;
-}
-.gti-record .gti-pagination { margin-inline: 1rem; }
