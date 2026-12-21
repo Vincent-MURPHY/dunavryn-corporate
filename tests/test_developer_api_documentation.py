@@ -31,15 +31,23 @@ class Reference(HTMLParser):
             self.styles.append(attrs["href"])
 
 
-def test_catalogue_and_legacy_download_present_the_same_operations():
-    raw = (ROOT / "docs/openapi.json").read_bytes()
-    assert (ROOT / "docs/openapi-r2.json").read_bytes() == raw
-    spec = json.loads(raw)
-    assert spec["openapi"] == "3.1.0" and spec["info"]["version"] == "1.0.0"
-    operations = {
+def catalogue_operations(spec):
+    return {
         f"{method.upper()} {path}" for path, methods in spec["paths"].items()
         for method in methods if method in METHODS
     }
+
+
+def test_catalogue_exposes_the_release_operations_and_preserves_the_legacy_download():
+    raw = (ROOT / "docs/openapi.json").read_bytes()
+    assert (ROOT / "docs/openapi-commercial-candidate.json").read_bytes() == raw
+    legacy = (ROOT / "docs/openapi-r2.json").read_bytes()
+    assert sha256(legacy).hexdigest() == "c3d3c865e8b114efe40f62f14cc9de32714d49bbfd57f08696e76c0415fc3770"
+    spec = json.loads(raw)
+    assert spec["openapi"] == "3.1.0" and spec["info"]["version"] == "1.0.0"
+    operations = catalogue_operations(spec)
+    assert len(operations) == 17
+    assert catalogue_operations(json.loads(legacy)) < operations
     assert "/v1/trust" not in spec["paths"]
     assert spec["paths"]["/v1/mcp/scanner/free"]["post"]["security"] == []
     for suffix in ("", "-fr"):

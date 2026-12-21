@@ -46,7 +46,7 @@ for (const language of ['en', 'fr']) {
         await expect(badge).toHaveCSS('border-top-width', '1px');
         await expect(badge.locator('pre')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       }
-      await expect(explorer.locator('.opblock')).toHaveCount(9);
+      await expect(explorer.locator('.opblock')).toHaveCount(17);
       await expect(explorer.getByRole('button', { name: 'Authorize', exact: true })).toBeHidden();
       await explorer.locator('.opblock-summary-control').first().click();
       await expect(explorer.getByRole('button', { name: 'Try it out', exact: true })).toBeHidden();

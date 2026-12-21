@@ -1,8 +1,8 @@
 # API · GTI / European Intelligence / Trust Evaluation Engine
 
-Contrat candidat. Définissez `DUNAVRYN_API_BASE` sur un environnement autorisé et chargez
+En production, définissez `DUNAVRYN_API_BASE` sur `https://developer-api.dunavryn.com` et chargez
 `DUNAVRYN_API_KEY` depuis le gestionnaire de secrets de votre serveur. Consultez
-`GET /v1/capabilities` avant d’appeler une opération candidate.
+`GET /v1/capabilities` avant d’appeler une opération.
 
 ```bash
 curl -fsS -H "Authorization: Bearer $DUNAVRYN_API_KEY" \

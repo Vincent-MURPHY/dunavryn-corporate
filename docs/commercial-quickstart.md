@@ -1,8 +1,8 @@
 # API · GTI / European Intelligence / Trust Evaluation Engine
 
-Candidate contract. Set `DUNAVRYN_API_BASE` to an authorized environment and load
+For production, set `DUNAVRYN_API_BASE` to `https://developer-api.dunavryn.com` and load
 `DUNAVRYN_API_KEY` from your server-side secret store. Check `GET /v1/capabilities`
-before calling a candidate operation.
+before calling an operation.
 
 ```bash
 curl -fsS -H "Authorization: Bearer $DUNAVRYN_API_KEY" \
