@@ -104,3 +104,36 @@ for (const language of ["en", "fr"]) {
     await expect(page).toHaveURL(`${base}/index${suffix}.html`);
   });
 }
+
+for (const language of ["en", "fr"]) {
+  test("production freshness is independent per source (" + language + ")", async ({page}) => {
+    const success = "2026-12-21T20:06:00Z";
+    const snapshot = {
+      schema: "dunavryn.european-production-freshness.v1",
+      verified_at: "2026-12-21T20:07:00Z",
+      freshness_ttl_seconds: 3600,
+      sources: {},
+    };
+    for (const id of ["anssi_avis", "anssi_alertes", "cert_eu", "euvd", "circl"]) {
+      snapshot.sources[id] = {
+        status: id === "cert_eu" ? "stale" : "verified",
+        last_success_at: success, snapshot_sha256: "a".repeat(64), window_records: 8,
+      };
+    }
+    await page.route("https://raw.githubusercontent.com/**/european-production-freshness.json", route =>
+      route.fulfill({ json: snapshot, headers: { "Access-Control-Allow-Origin": "*" } }));
+    await page.clock.setFixedTime(new Date("2026-12-21T20:10:00Z"));
+    await page.goto(base + (language === "en" ? "/european-intelligence.html" : "/european-intelligence-fr.html"));
+    const rows = page.locator("#production-source-freshness li");
+    const fresh = language === "en" ? "Fresh" : "Actualisé";
+    const stale = language === "en" ? "Retained stale snapshot" : "Instantané périmé conservé";
+    await expect(rows).toHaveCount(5);
+    await expect(rows.filter({hasText: "CERT-EU"})).toContainText(stale);
+    await expect(rows.filter({hasText: "CIRCL"})).toContainText(fresh);
+    await expect(rows.filter({hasText: "CERT-EU"}).locator("time")).toHaveAttribute("datetime", success);
+    await page.clock.setFixedTime(new Date("2026-12-21T21:07:00Z"));
+    await page.reload();
+    await expect(rows.filter({hasText: "CIRCL"})).toContainText(stale);
+    await expect(rows.filter({hasText: "CIRCL"}).locator("time")).toHaveAttribute("datetime", success);
+  });
+}
