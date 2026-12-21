@@ -95,7 +95,7 @@ for(const french of pages().filter(file=>file.endsWith('-fr.html'))){
  });
 }
 
-for(const file of pages())for(const width of [390,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
+for(const file of pages())for(const width of [390,768,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
  await page.setViewportSize({width,height:900});
  await page.goto(base+'/'+file);
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
