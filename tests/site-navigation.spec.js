@@ -3,6 +3,60 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base='http://127.0.0.1:8000';
 const labs=['telecom-lab','murphy-rentals','stripe-mcp','adversarial-lab'];
+
+for (const language of ['en', 'fr']) {
+  for (const width of [1440, 768, 390]) {
+    test(`Read-only Swagger header ${language} at ${width}px`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 900 });
+      const suffix = language === 'fr' ? '-fr' : '';
+      const response = await page.goto(`${base}/docs/swagger${suffix}.html`);
+      expect(response.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await page.locator('#swagger-load').click();
+      const explorer = page.locator('#swagger-ui');
+      const header = explorer.locator('.info');
+      const title = header.locator('.title');
+      const badges = title.locator('small');
+      await expect(title).toContainText('DUNAVRYN Developer API');
+      await expect(badges).toHaveText(['1.0.0', 'OAS 3.1']);
+      const text = await title.evaluate(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element.firstChild);
+        return Array.from(range.getClientRects(), line => line.toJSON());
+      });
+      const [version, openApi, bounds] = await Promise.all([
+        badges.nth(0).boundingBox(), badges.nth(1).boundingBox(), header.boundingBox(),
+      ]);
+      expect(Math.abs(version.y - openApi.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(version.height - openApi.height)).toBeLessThanOrEqual(1);
+      expect(version.x + version.width).toBeLessThan(openApi.x);
+      for (const box of [...text, version, openApi]) {
+        expect(box.x).toBeGreaterThanOrEqual(bounds.x - 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+      }
+      if (width <= 600) {
+        expect(version.y).toBeGreaterThan(Math.max(...text.map(line => line.bottom)));
+      } else {
+        expect(text).toHaveLength(1);
+        expect(text[0].right).toBeLessThan(version.x);
+        expect(Math.abs(text[0].y + text[0].height / 2 - version.y - version.height / 2)).toBeLessThanOrEqual(4);
+      }
+      for (const badge of await badges.all()) {
+        await expect(badge).toHaveCSS('border-radius', '4px');
+        await expect(badge).toHaveCSS('border-top-width', '1px');
+        await expect(badge.locator('pre')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      }
+      await expect(explorer.locator('.opblock')).toHaveCount(9);
+      await expect(explorer.getByRole('button', { name: 'Authorize', exact: true })).toBeHidden();
+      await explorer.locator('.opblock-summary-control').first().click();
+      await expect(explorer.getByRole('button', { name: 'Try it out', exact: true })).toBeHidden();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 2);
+      await title.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: testInfo.outputPath('swagger.png'), animations: 'disabled' });
+    });
+  }
+}
+
 function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests','qualification'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
 for(const file of pages())test('Page '+file,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
