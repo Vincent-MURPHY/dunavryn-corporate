@@ -60,4 +60,22 @@
 
 @media (max-width: 600px) {
   #swagger-ui .info .title { flex-direction: column; align-items: flex-start; }
+
+  #swagger-ui .opblock-tag {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4px 12px;
+  }
+
+  #swagger-ui .opblock-tag > small {
+    grid-column: 1;
+    margin: 0;
+    padding: 0;
+  }
+
+  #swagger-ui .opblock-tag > .expand-operation {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }

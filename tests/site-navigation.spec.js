@@ -36,6 +36,11 @@ for (const language of ['en', 'fr']) {
       }
       if (width <= 600) {
         expect(version.y).toBeGreaterThan(Math.max(...text.map(line => line.bottom)));
+        const section = explorer.locator('.opblock-tag').first();
+        const sectionTitle = await section.locator('a').first().boundingBox();
+        const description = await section.locator('small').boundingBox();
+        expect(description.y).toBeGreaterThanOrEqual(sectionTitle.y + sectionTitle.height - 1);
+        expect(description.width).toBeGreaterThan(180);
       } else {
         expect(text).toHaveLength(1);
         expect(text[0].right).toBeLessThan(version.x);
