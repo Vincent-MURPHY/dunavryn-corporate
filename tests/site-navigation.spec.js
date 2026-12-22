@@ -426,3 +426,21 @@ test('Corporate content images use optimized formats, dimensions and lazy loadin
   }
  }
 });
+
+for (const suffix of ['', '-fr']) {
+  test('Research priorities and collapsed evidence archive ' + (suffix || 'en'), async ({page}) => {
+    await page.goto(base + '/research' + suffix + '.html');
+    await expect(page.locator('main h1')).toContainText('Trust Evaluation Engine');
+    await expect(page.locator('#research-programme article')).toHaveCount(6);
+    await expect(page.locator('#benchmark-programme table tbody tr')).toHaveCount(6);
+    await expect(page.locator('#benchmark-programme a[href$="internal-holdout-20261222.json"]')).toBeVisible();
+
+    await expect(page.locator('#historical-research details')).toHaveCount(1);
+    const archive = page.locator('#benchmark-execution');
+    await expect(archive.locator('p').first()).toBeHidden();
+    await expect(page.locator('main').locator('p:visible').filter({hasText: /144|v0\.3\.0/})).toHaveCount(0);
+    await archive.locator('summary').click();
+    await expect(archive.locator('p').first()).toContainText('144');
+    await expect(archive.locator('a[href*="46310377579"]')).toBeVisible();
+  });
+}
