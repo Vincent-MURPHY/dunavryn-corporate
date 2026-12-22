@@ -432,6 +432,10 @@ for (const suffix of ['', '-fr']) {
     await page.goto(base + '/research' + suffix + '.html');
     await expect(page.locator('main h1')).toContainText('Trust Evaluation Engine');
     await expect(page.locator('#research-programme article')).toHaveCount(6);
+    await expect(page.locator('#benchmark-explorer')).toHaveCount(0);
+    await expect(page.locator('script[src*="redesign-explorers.js"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="stripe-mcp/"],a[href*="telecom-lab/"],a[href*="murphy-rentals/"]')).toHaveCount(0);
+
     await expect(page.locator('#benchmark-programme table tbody tr')).toHaveCount(6);
     await expect(page.locator('#benchmark-programme a[href$="internal-holdout-20261222.json"]')).toBeVisible();
 
@@ -442,5 +446,7 @@ for (const suffix of ['', '-fr']) {
     await archive.locator('summary').click();
     await expect(archive.locator('p').first()).toContainText('144');
     await expect(archive.locator('a[href*="46310377579"]')).toBeVisible();
+    await page.goto(base + '/observatory' + suffix + '.html');
+    await expect(page.locator('#coverage-explorer')).toBeVisible();
   });
 }

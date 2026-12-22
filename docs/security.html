@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://dunavryn.com/docs/security.html"><link rel="alternate" hreflang="fr" href="https://dunavryn.com/docs/security-fr.html"><link rel="alternate" hreflang="x-default" href="https://dunavryn.com/docs/security.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1"><link rel="stylesheet" href="../assets/site.css?v=header20261204b">
 <link rel="stylesheet" href="../assets/developer-reference.css">
-<script defer src="../assets/navigation.js?v=signin20261213c"></script><script defer src="../assets/developer-reference.js"></script>
+<script defer src="../assets/navigation.js?v=7f555d686403"></script><script defer src="../assets/developer-reference.js"></script>
 </head><body><header><nav class="wrap"><a class="brand" href="../"><img src="../assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><a href="./">API documentation</a><a class="lang-switch" data-reference-language href="security-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
 <main class="wrap section developer-reference"><h1>API security</h1>
 <section id="authentication"><h2>Authentication and entitlements</h2><p>For protected operations, send <code>Authorization: Bearer &lt;developer-key&gt;</code> from your server. Use an active key approved for the environment, required scope and entitlement. Keep it out of browsers, URLs, source control and logs.</p><p>A 401 indicates a missing or invalid credential. A 403 indicates scope or entitlement denial. Check your Developer Portal access for the current grants.</p></section>
