@@ -1,0 +1,20 @@
+name: GTI production collection status
+
+on:
+  schedule:
+    - cron: '33 */4 * * *'
+    - cron: '53 13 23 12 *'
+    - cron: '37 14 23 12 *'
+
+permissions: {}
+
+concurrency:
+  group: gti-production-collection-status
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    permissions:
+      contents: write
+      id-token: write
+    uses: Vincent-MURPHY/dunavryn-corporate/.github/workflows/gti-collection-executor.yml@0fb298f26dbcd050184e2c2aa33136271b522c31
