@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/site.css?v=ats-signal-hero">
   <link rel="stylesheet" href="assets/global-trust-index-v3-6deb17df819d431b154e28ffebac1c9e7fa8181c48110568155701c4261a2c4b.css">
   <script defer src="assets/navigation.js?v=7f555d686403"></script>
-  <script defer src="assets/global-trust-index-v3-2b493f8e178379dbc647098aaeb8754bb859c0300ffc2696d690df37726ed3f9.js"></script>
+  <script defer src="assets/global-trust-index-v3-cd6383599a7bd3adf5a9ef246ab9c6c0251ce6f2145f2f0ad6f231308134a1c2.js"></script>
   <meta name="gti-release-key" content="bf9fd876f086f08cd6fbaecdc66f0434d7a6b76b07b2138a1b634329a3299acd">
 </head>
 <body>
@@ -29,8 +29,7 @@
       <h1>Global Trust Index</h1>
       <p class="gti-intro">Search public MCP Registry identities, compare observed versions and view available evaluation evidence.</p>
       <p class="gti-scope">Partial snapshot of the official MCP Registry. Indexed versions have verified metadata provenance. Reviewed versions also have linked evaluation evidence. Runtime security remains unknown.</p>
-      <p class="gti-caption" id="gti-freshness" role="status">Freshness status unavailable.</p>
-      <dl class="gti-capture" id="gti-capture" hidden></dl>
+      <div id="gti-freshness" role="status"><p class="gti-caption">Freshness status unavailable.</p></div>
     </div>
   </section>
   <div class="wrap gti-layout">
@@ -65,6 +64,8 @@
     </ul>
     <details id="gti-provenance-details" hidden>
       <summary>Snapshot provenance and page digests</summary>
+      <dl class="gti-capture" id="gti-capture" hidden></dl>
+      <dl class="gti-facts" id="gti-provenance-times"></dl>
       <dl class="gti-facts" id="gti-provenance-facts"></dl>
     </details>
   </section>

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/site.css?v=ats-signal-hero">
   <link rel="stylesheet" href="assets/global-trust-index-v3-6deb17df819d431b154e28ffebac1c9e7fa8181c48110568155701c4261a2c4b.css">
   <script defer src="assets/navigation.js?v=7f555d686403"></script>
-  <script defer src="assets/global-trust-index-v3-2b493f8e178379dbc647098aaeb8754bb859c0300ffc2696d690df37726ed3f9.js"></script>
+  <script defer src="assets/global-trust-index-v3-cd6383599a7bd3adf5a9ef246ab9c6c0251ce6f2145f2f0ad6f231308134a1c2.js"></script>
   <meta name="gti-release-key" content="bf9fd876f086f08cd6fbaecdc66f0434d7a6b76b07b2138a1b634329a3299acd">
 </head>
 <body>
@@ -29,8 +29,7 @@
       <h1>Indice mondial de confiance</h1>
       <p class="gti-intro">Recherchez des identifiants du registre MCP public, comparez les versions observées et consultez les preuves d’évaluation disponibles.</p>
       <p class="gti-scope">Instantané partiel du registre MCP officiel. La provenance des métadonnées est vérifiée pour les versions indexées. Les versions examinées disposent aussi de preuves d’évaluation associées. La sécurité à l’exécution reste inconnue.</p>
-      <dl class="gti-capture" id="gti-capture" hidden></dl>
-      <p class="gti-caption" id="gti-freshness" role="status">État de fraîcheur indisponible.</p>
+      <div id="gti-freshness" role="status"><p class="gti-caption">État de fraîcheur indisponible.</p></div>
     </div>
   </section>
   <div class="wrap gti-layout">
@@ -65,6 +64,8 @@
     </ul>
     <details id="gti-provenance-details" hidden>
       <summary>Provenance de l’instantané et empreintes des pages</summary>
+      <dl class="gti-capture" id="gti-capture" hidden></dl>
+      <dl class="gti-facts" id="gti-provenance-times"></dl>
       <dl class="gti-facts" id="gti-provenance-facts"></dl>
     </details>
   </section>
