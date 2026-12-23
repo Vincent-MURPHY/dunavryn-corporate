@@ -20,6 +20,78 @@
   <script defer src="assets/navigation.js?v=7f555d686403"></script>
   <script defer src="assets/global-trust-index-v3-bcef3ffc075d3f5ceff34295fe2f6969d45e52e8438f61cfe698487bac0d95e4.js"></script>
   <meta name="gti-release-key" content="bf9fd876f086f08cd6fbaecdc66f0434d7a6b76b07b2138a1b634329a3299acd">
+
+<style id="gti-discovery-style">
+#gti-global-discovery {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: clamp(24px, 5vw, 64px);
+  background: #191919;
+  color: #fff;
+  border-radius: 20px;
+  text-align: center;
+}
+#gti-global-discovery h2 {
+  color: #fff;
+  font-size: clamp(20px, 3vw, 34px);
+  margin: 0 0 20px;
+}
+#gti-global-discovery .discovery-total {
+  color: #00b85a;
+  font-size: clamp(54px, 10vw, 112px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+#gti-global-discovery .discovery-subtitle {
+  color: #eee;
+  font-size: clamp(16px, 2vw, 22px);
+  margin: 12px 0 32px;
+}
+#gti-global-discovery .discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#gti-global-discovery .discovery-metric {
+  min-width: 0;
+  padding: clamp(12px, 3vw, 28px);
+  background: #252525;
+  border: 1px solid #393939;
+  border-radius: 12px;
+}
+#gti-global-discovery .discovery-metric strong {
+  display: block;
+  color: #00b85a;
+  font-size: clamp(20px, 4vw, 42px);
+}
+#gti-global-discovery .discovery-metric span {
+  display: block;
+  color: #eee;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+#gti-global-discovery .discovery-tagline {
+  color: #fff;
+  font-weight: 700;
+  margin: 30px 0 16px;
+}
+#gti-global-discovery .discovery-note {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#gti-global-discovery a {
+  color: #75dfa7;
+}
+@media (max-width: 480px) {
+  #gti-global-discovery .discovery-grid {
+    gap: 8px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="utility"><div class="wrap">Dunavryn · Independent European technology initiative <span>AI dependency security intelligence</span></div></div><header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><div class="links"><details><summary>Platform</summary><div><a href="signal.html">Agent Trust Signal</a><a href="how-it-works.html">How it works</a></div></details><details><summary>Solutions</summary><div><a href="solutions.html">Enterprise security</a><a href="business-value.html">Business value &amp; ROI</a></div></details><a href="technology.html">Technology</a><details><summary>Resources</summary><div><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="docs/index.html">API documentation</a><a href="docs/access.html">Sandbox and production access</a><a href="register/">Customer registration</a></div></details><details><summary>Company</summary><div><a href="company.html">About us</a><a href="investors.html">Investors</a></div></details></div><a class="navcta" href="developers.html">Build with us ↗</a><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="global-trust-index-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
@@ -32,6 +104,27 @@
       <div id="gti-freshness" role="status"><p class="gti-caption">Freshness status unavailable.</p></div>
     </div>
   </section>
+
+<section id="gti-global-discovery"
+         aria-labelledby="global-discovery-title">
+  <h2 id="global-discovery-title">Global MCP discovery coverage</h2>
+  <div class="discovery-total">298K+</div>
+  <p class="discovery-subtitle">Server and package candidates</p>
+  <div class="discovery-grid">
+    <div class="discovery-metric"><strong>81,656</strong><span>Official registry server names</span></div>
+<div class="discovery-metric"><strong>151,546</strong><span>Glama server listings</span></div>
+<div class="discovery-metric"><strong>285,100</strong><span>Official server-version records</span></div>
+<div class="discovery-metric"><strong>76,394</strong><span>Remote connector listings</span></div>
+  </div>
+  <p class="discovery-tagline">Discover. Reconcile. Evaluate. Trust.</p>
+  <p class="discovery-note">Discovery snapshot: 23 December 2026. Counts may overlap across sources. Discovery candidates are not equivalent to reviewed or published GTI entries.</p>
+  <p class="discovery-note">Sources:
+    <a href="https://registry.modelcontextprotocol.io/">MCP Registry</a>
+    &middot;
+    <a href="https://glama.ai/mcp">Glama</a>
+  </p>
+</section>
+
   <div class="wrap gti-layout">
     <section class="gti-index" aria-labelledby="gti-search-title">
       <h2 id="gti-search-title">Find a server</h2>
