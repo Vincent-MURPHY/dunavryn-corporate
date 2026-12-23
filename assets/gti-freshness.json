@@ -1,4 +1,5 @@
 {
+  "assessed_at": "2026-12-23T10:06:35.405805Z",
   "collector": "PARTIAL",
   "generation": "fab3aa5751d4c1d3e249b01bd2bff0587c59db327de866649d493cab9e85de69",
   "policy": "dunavryn-gti-freshness/1",
@@ -8,5 +9,6 @@
     "observed_at": "2026-12-23T08:53:09.281009Z",
     "page_sha256": "e8ec60b27b99ddc355c64cf3fc10875d49d01b66fa687269509257edc1611acd",
     "validated_declarations": 24
-  }
+  },
+  "verified_publication_at": "2026-12-20T17:24:39Z"
 }
