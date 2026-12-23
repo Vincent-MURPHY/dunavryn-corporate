@@ -10,15 +10,25 @@ jobs:
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
       - name: Run static website regression checks
-        run: python3 -m unittest discover -s tests -p test_site_regression.py -v
+        run: |
+          python3 -m unittest discover -s tests -p test_site_regression.py -v
+          python3 -m unittest discover -s tests -p test_gti_collection_publisher.py -v
       - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
-      - run: npx playwright install --with-deps chromium
       - name: Start local website
         run: |
           python3 -m http.server 8000 > /tmp/site-server.log 2>&1 &
