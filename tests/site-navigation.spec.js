@@ -308,7 +308,16 @@ for(const width of [390,768,1024,1440])test('Bilingual enterprise onboarding '+w
 for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
  await page.goto(base+'/'+file);
  await expect(page.locator('#production-milestone-20261201')).toBeVisible();
- await expect(page.locator('#production-milestone-20261201')).toContainText('0.3.0');
+ const french = file === 'developers-fr.html';
+ const milestone = page.locator('#production-milestone-20261201');
+ const research = french ? 'research-fr.html' : 'research.html';
+ await expect(milestone.locator('#operational-milestone')).toHaveText(
+   french
+     ? 'Interfaces documentées et validation reproductible'
+     : 'Documented interfaces and reproducible validation'
+ );
+ await expect(milestone.locator('a[href="' + research + '#benchmark-execution"]')).toBeVisible();
+ await expect(milestone.locator('a[href="/' + research + '"]')).toBeVisible();
  await expect(page.locator('#operational-milestone')).toBeVisible();
 });
 
