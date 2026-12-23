@@ -226,12 +226,12 @@
 
   function coverage() {
     const values = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB');
-    const label = t('Registry snapshot · 29 November 2026, 10:26 UTC', 'Instantané du registre · 29 novembre 2026 à 10 h 26 UTC');
+    const label = t('Registry inventory: 23 December 2026, 22:53 UTC · OSV assessment: 29 November 2026, 10:26 UTC', 'Inventaire du registre : 23 décembre 2026 à 22 h 53 UTC · Évaluation OSV : 29 novembre 2026 à 10 h 26 UTC');
     const views = [
       [t('Registry inventory', 'Inventaire du registre'), [
-        [t('Distinct server names', 'Noms de serveurs distincts'), values.format(77277)],
-        [t('Server-version records', 'Enregistrements serveur-version'), values.format(301585)],
-        [t('Registry pages', 'Pages du registre'), values.format(3016)],
+        [t('Distinct server names', 'Noms de serveurs distincts'), values.format(103906)],
+        [t('Server-version records', 'Enregistrements serveur-version'), values.format(390325)],
+        [t('Registry pages', 'Pages du registre'), values.format(3904)],
       ]],
       [t('OSV version coverage', 'Couverture des versions par OSV'), [
         [t('Eligible package versions', 'Versions de paquets admissibles'), values.format(131152)],
