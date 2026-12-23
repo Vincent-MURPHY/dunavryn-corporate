@@ -74,6 +74,102 @@
     gap: 8px;
   }
 }
+
+/* Compact intelligence dashboard */
+#gti-global-discovery {
+  margin: 16px auto;
+  padding: 18px;
+  border-radius: 12px;
+}
+#gti-global-discovery h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+#gti-global-discovery .discovery-total {
+  font-size: 44px;
+  line-height: 1.1;
+}
+#gti-global-discovery .discovery-subtitle {
+  font-size: 14px;
+  margin: 4px 0 12px;
+}
+#gti-global-discovery .discovery-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#gti-global-discovery .discovery-metric {
+  padding: 10px 8px;
+}
+#gti-global-discovery .discovery-metric strong {
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.2;
+}
+#gti-global-discovery .discovery-metric span {
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+#gti-global-discovery .discovery-tagline {
+  font-size: 13px;
+  margin: 10px 0 4px;
+}
+#gti-global-discovery .discovery-note {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+@media (max-width: 700px) {
+  #gti-global-discovery .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #gti-global-discovery .discovery-total {
+    font-size: 36px;
+  }
+}
+</style>
+
+
+<style id="discovery-compact-final">
+#gti-global-discovery {
+    padding: 16px !important;
+    margin: 16px auto !important;
+    border-radius: 12px !important;
+}
+#gti-global-discovery h2 {
+    font-size: 20px !important;
+    margin: 0 0 6px !important;
+}
+#gti-global-discovery .discovery-total {
+    font-size: 40px !important;
+    line-height: 1.1 !important;
+    margin: 4px 0 !important;
+}
+#gti-global-discovery .discovery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 12px 0 !important;
+}
+#gti-global-discovery .discovery-metric {
+    padding: 10px !important;
+    min-height: 0 !important;
+}
+#gti-global-discovery .discovery-metric strong {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+}
+#gti-global-discovery p,
+#gti-global-discovery .discovery-metric span {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin: 6px 0 !important;
+}
+@media (max-width: 700px) {
+    #gti-global-discovery .discovery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
 </style>
 
 </head><body><div class="utility"><div class="wrap">Dunavryn · Independent European technology initiative <span>AI dependency security intelligence</span></div></div><header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a><div class="links"><details><summary>Platform</summary><div><a href="signal.html">Agent Trust Signal</a><a href="how-it-works.html">How it works</a></div></details><details><summary>Solutions</summary><div><a href="solutions.html">Enterprise security</a><a href="business-value.html">Business value &amp; ROI</a></div></details><a href="technology.html">Technology</a><details><summary>Resources</summary><div><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="docs/index.html">API documentation</a><a href="docs/access.html">Sandbox and production access</a><a href="register/">Customer registration</a></div></details><details><summary>Company</summary><div><a href="company.html">About us</a><a href="investors.html">Investors</a></div></details></div><a class="navcta" href="developers.html">Build with us ↗</a><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="observatory-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header><main><section class="subhero"><div class="wrap"><div class="eyebrow">DUNAVRYN / SECURITY OBSERVATORY</div><h1>Independent intelligence for an evolving AI ecosystem</h1><p><a class="button" href="european-intelligence.html">Explore European intelligence ↗</a></p></div></section>
@@ -81,16 +177,16 @@
 <section id="gti-global-discovery"
          aria-labelledby="global-discovery-title">
   <h2 id="global-discovery-title">Global AI ecosystem observation</h2>
-  <div class="discovery-total">1.38M+</div>
+  <div class="discovery-total">1.4M+</div>
   <p class="discovery-subtitle">Ecosystem listings and candidates discovered</p>
   <div class="discovery-grid">
     <div class="discovery-metric"><strong>1,012,414</strong><span>AI tool listings</span></div>
-<div class="discovery-metric"><strong>175,575</strong><span>Official package declaration fingerprints</span></div>
-<div class="discovery-metric"><strong>64,794</strong><span>Official remote declaration fingerprints</span></div>
-<div class="discovery-metric"><strong>285,100</strong><span>Official server-version records</span></div>
+<div class="discovery-metric"><strong>209,340</strong><span>Official package declaration fingerprints</span></div>
+<div class="discovery-metric"><strong>84,806</strong><span>Official remote declaration fingerprints</span></div>
+<div class="discovery-metric"><strong>390,325</strong><span>Official server-version records</span></div>
   </div>
   <p class="discovery-tagline">Discover. Monitor. Evaluate. Trust.</p>
-  <p class="discovery-note">Discovery snapshot: 23 December 2026. Aggregate observations include Glama and the official MCP Registry. Counts may overlap. Discovery does not imply runtime verification or security assessment.</p>
+  <p class="discovery-note">Discovery snapshot: 23 December 2026. Official MCP Registry pagination completed. Aggregate observations include Glama and the official MCP Registry. Counts may overlap. Discovery does not imply runtime verification or security assessment.</p>
   <p class="discovery-note">Sources:
     <a href="https://registry.modelcontextprotocol.io/">MCP Registry</a>
     &middot;
