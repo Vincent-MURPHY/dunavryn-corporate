@@ -76,65 +76,50 @@
 .hero .trust-check-callout a:hover{background:#245943}
 .hero .trust-check-callout a:focus-visible{outline:2px solid #17382f;outline-offset:3px}
 </style><style id="gti-discovery-style">
-.gti-discovery {
-  background:#191919;
-  color:#f5f5f5;
-  padding:clamp(24px,5vw,64px);
-  margin:32px auto;
-  max-width:1200px;
-  border-radius:16px;
-  box-sizing:border-box;
+#gti-global-discovery {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 16px 0;
+  padding: 20px;
+  background: #191919;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
 }
-.gti-discovery h2 {
-  color:#f5f5f5;
-  font-size:clamp(24px,3vw,36px);
+#gti-global-discovery .discovery-label {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  color: #ddd;
 }
-.gti-discovery .gti-headline {
-  text-align:center;
-  padding:32px 0;
+#gti-global-discovery .discovery-total {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #00b85a;
+  margin: 6px 0;
 }
-.gti-discovery .gti-total {
-  color:#00b85a;
-  font-size:clamp(52px,8vw,96px);
-  font-weight:750;
-  line-height:1.15;
+#gti-global-discovery p {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 4px 0;
 }
-.gti-discovery .gti-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:32px;
-  border-top:1px solid #444;
-  padding-top:32px;
-}
-.gti-discovery .gti-number {
-  font-size:clamp(28px,4vw,42px);
-  font-weight:700;
-}
-.gti-discovery .gti-note {
-  font-size:13px;
-  color:#bdbdbd;
-  margin-top:32px;
-}
-.gti-discovery p {
-  color:#e4e4e4;
-}
-@media(max-width:480px) {
-  .gti-discovery .gti-grid {
-    gap:20px;
-  }
+#gti-global-discovery a {
+  display: inline-block;
+  color: #75dfa7;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
 }
 </style>
 </head><body><header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a><div class="links"><details><summary>Platform</summary><div><a href="signal.html">Agent Trust Signal</a><a href="how-it-works.html">How it works</a></div></details><details><summary>Solutions</summary><div><a href="solutions.html">Enterprise security</a><a href="business-value.html">Business value</a></div></details><a href="technology.html">Technology</a><details><summary>Resources</summary><div><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="evidence-centre.html">Evidence Centre</a><a href="docs/index.html">API documentation</a><a href="docs/access.html">Sandbox and production access</a><a href="register/">Customer registration</a></div></details><details><summary>Company</summary><div><a href="company.html">About us</a><a href="investors.html">Investors</a></div></details></div><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="index-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header><main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">DUNAVRYN / AGENTIC AI TRUST INTELLIGENCE</div><h1>Agentic AI Trust Intelligence</h1><p style="font-size:clamp(18px,1.8vw,23px);font-weight:500;color:#55c5ff;margin-bottom:18px">Integrity verification, change detection and cybersecurity intelligence for the tools and dependencies that autonomous AI agents rely upon.</p><p>Compare tool definitions with an approved baseline and bring verifiable evidence into your existing security workflow through the ATS API.</p><p>The Developer API exposes <a href="docs/api.html">17 production operations</a>, including all nine legacy operations. Explore the <a href="global-trust-index.html">Global Trust Index</a>, <a href="european-intelligence.html">European Intelligence</a> and <a href="docs/commercial-apis.html#trust-evaluation-engine-api">Trust Evaluation Engine</a>. Commercial API access remains restricted. Anyone can use the <a href="free-scanner.html">Free MCP Scanner</a> on an eligible public MCP endpoint.</p><div class="actions"><a class="button" href="signal.html">Discover ATS ↗</a><a class="outline" href="free-scanner.html">Free MCP Scanner ↗</a><a class="outline" href="how-it-works.html">See how it works ↗</a></div></div><div class="visual"><section class="trust-check-callout" aria-labelledby="trust-check-title"><h2 id="trust-check-title">Know when the AI tools you trust become a security risk.</h2><a href="global-trust-index.html" aria-label="Check with DUNAVRYN — Global Trust Index">Check with DUNAVRYN</a></section>
-<section id="gti-global-discovery" class="gti-discovery">
-  <p>DUNAVRYN | GLOBAL AI TRUST INTELLIGENCE</p>
-  <h2>Mapping the world's agentic AI ecosystem.</h2>
-  <div class="gti-headline">
-    <div class="gti-total">1.38M+</div>
-    <p><strong>Ecosystem listings and candidates discovered</strong></p>
-  </div>
-  <div class="gti-grid"><div><div class="gti-number">298K+</div><p>Server and package candidates</p></div><div><div class="gti-number">1M+</div><p>AI tool listings</p></div><div><div class="gti-number">285K+</div><p>Official server-version records</p></div><div><div class="gti-number">76K+</div><p>Remote connector listings</p></div></div>
-  <p><strong>Discover. Monitor. Evaluate. Trust.</strong></p>
-  <p class="gti-note">Discovery snapshot: 23 December 2026. Aggregate observations across public sources, including Glama and the official MCP Registry. Counts may overlap across sources. Discovery does not imply runtime verification or security assessment.</p>
+<section id="gti-global-discovery"
+         aria-label="GLOBAL AI ECOSYSTEM DISCOVERY">
+  <div class="discovery-label">GLOBAL AI ECOSYSTEM DISCOVERY</div>
+  <div class="discovery-total">1.38M+</div>
+  <p>Ecosystem listings and candidates discovered</p>
+  <a href="global-trust-index.html">Explore the Global Trust Index &rarr;</a>
 </section>
 <div class="ats-network" style="width:100%;max-width:none"><img src="assets/ats-home-emerald.webp" alt="Agent Trust Signal architecture" decoding="async" fetchpriority="high" style="display:block;width:100%;height:auto;max-height:none;filter:none;mix-blend-mode:multiply"></div><p class="ats-tap"><a href="developers.html">Explore Agent Trust Signal and its API ↗</a></p><div class="visual-label">COLLECT / VALIDATE / CORRELATE / INFORM</div></div></div></section>
 <section class="wrap section" id="production-milestone-20261201" aria-labelledby="engineering-evidence-title"><div class="eyebrow">ATS / ENGINEERING EVIDENCE</div><h2 id="engineering-evidence-title">Documented technology. Verifiable results.</h2><div class="cards"><article class="card"><h3>17 API operations</h3><p>Documented production OpenAPI contract, with access controls for protected operations. <a href="docs/api.html">View the API contract ↗</a></p></article><article class="card"><h3>1,293 tests passed</h3><p>Golden L2 regression qualification on 21 December 2026: zero failures or skips.</p></article><article class="card"><h3>16 preserved references</h3><p>Historical Golden References preserved and verified to maintain traceability of results.</p></article></div><p id="operational-milestone">These results reflect internal technical qualification. Independent blind evaluation and authenticated commercial production acceptance remain pending.</p><div class="actions"><a class="button" href="evidence-centre.html#methodology">Explore the technical evidence ↗</a><a class="outline" href="technology.html">Explore the technology ↗</a></div><p><a href="developers.html#production-milestone-20261201">Historical milestone: 1 December 2026</a> · <a href="research.html#benchmark-execution">Research methods and results</a></p></section>
