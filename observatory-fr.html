@@ -74,6 +74,102 @@
     gap: 8px;
   }
 }
+
+/* Compact intelligence dashboard */
+#gti-global-discovery {
+  margin: 16px auto;
+  padding: 18px;
+  border-radius: 12px;
+}
+#gti-global-discovery h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+#gti-global-discovery .discovery-total {
+  font-size: 44px;
+  line-height: 1.1;
+}
+#gti-global-discovery .discovery-subtitle {
+  font-size: 14px;
+  margin: 4px 0 12px;
+}
+#gti-global-discovery .discovery-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#gti-global-discovery .discovery-metric {
+  padding: 10px 8px;
+}
+#gti-global-discovery .discovery-metric strong {
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.2;
+}
+#gti-global-discovery .discovery-metric span {
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+#gti-global-discovery .discovery-tagline {
+  font-size: 13px;
+  margin: 10px 0 4px;
+}
+#gti-global-discovery .discovery-note {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+@media (max-width: 700px) {
+  #gti-global-discovery .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #gti-global-discovery .discovery-total {
+    font-size: 36px;
+  }
+}
+</style>
+
+
+<style id="discovery-compact-final">
+#gti-global-discovery {
+    padding: 16px !important;
+    margin: 16px auto !important;
+    border-radius: 12px !important;
+}
+#gti-global-discovery h2 {
+    font-size: 20px !important;
+    margin: 0 0 6px !important;
+}
+#gti-global-discovery .discovery-total {
+    font-size: 40px !important;
+    line-height: 1.1 !important;
+    margin: 4px 0 !important;
+}
+#gti-global-discovery .discovery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 12px 0 !important;
+}
+#gti-global-discovery .discovery-metric {
+    padding: 10px !important;
+    min-height: 0 !important;
+}
+#gti-global-discovery .discovery-metric strong {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+}
+#gti-global-discovery p,
+#gti-global-discovery .discovery-metric span {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin: 6px 0 !important;
+}
+@media (max-width: 700px) {
+    #gti-global-discovery .discovery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
 </style>
 
 </head><body><div class="utility"><div class="wrap">Dunavryn · Initiative technologique européenne indépendante <span>Renseignement de sécurité sur les dépendances de l’IA</span></div></div><header><nav class="wrap"><a class="brand" href="index-fr.html"><img src="assets/dunavryn-mark.svg" alt="" width="160" height="160" decoding="async">DUNAVRYN</a><div class="links"><details><summary>Plateforme</summary><div><a href="signal-fr.html">Agent Trust Signal</a><a href="how-it-works-fr.html">Comment ça marche</a></div></details><details><summary>Solutions</summary><div><a href="solutions-fr.html">Sécurité en entreprise</a><a href="business-value-fr.html">Valeur métier et ROI</a></div></details><a href="technology-fr.html">Technologie</a><details><summary>Ressources</summary><div><a href="observatory-fr.html">Observatoire de sécurité</a><a href="developers-fr.html">Développeurs</a><a href="research-fr.html">Recherche</a><a href="docs/index-fr.html">Documentation API</a><a href="docs/access.html">Accès sandbox et production</a><a href="register/?lang=fr">Inscription client</a></div></details><details><summary>Entreprise</summary><div><a href="company-fr.html">À propos</a><a href="investors-fr.html">Investisseurs</a></div></details></div><a class="navcta" href="developers-fr.html">Construisons ensemble ↗</a><a class="lang-switch" href="observatory.html" lang="en" hreflang="en" aria-label="English">EN</a><span class="lang-current" aria-current="true">FR</span></nav></header><main><section class="subhero"><div class="wrap"><div class="eyebrow">DUNAVRYN / OBSERVATOIRE DE SÉCURITÉ</div><h1>Un renseignement indépendant pour un écosystème IA en évolution</h1><p><a class="button" href="european-intelligence-fr.html">Explorer le renseignement européen ↗</a></p></div></section>
@@ -81,16 +177,16 @@
 <section id="gti-global-discovery"
          aria-labelledby="global-discovery-title">
   <h2 id="global-discovery-title">Observation mondiale de l&#x27;écosystème IA</h2>
-  <div class="discovery-total">1,38M+</div>
+  <div class="discovery-total">1,4M+</div>
   <p class="discovery-subtitle">Entrées et candidats recensés dans l&#x27;écosystème</p>
   <div class="discovery-grid">
     <div class="discovery-metric"><strong>1 012 414</strong><span>Entrées d&#x27;outils IA</span></div>
-<div class="discovery-metric"><strong>175 575</strong><span>Empreintes de déclarations de packages</span></div>
-<div class="discovery-metric"><strong>64 794</strong><span>Empreintes de déclarations de services distants</span></div>
-<div class="discovery-metric"><strong>285 100</strong><span>Versions de serveurs du registre officiel</span></div>
+<div class="discovery-metric"><strong>209 340</strong><span>Empreintes de déclarations de packages</span></div>
+<div class="discovery-metric"><strong>84 806</strong><span>Empreintes de déclarations de services distants</span></div>
+<div class="discovery-metric"><strong>390 325</strong><span>Versions de serveurs du registre officiel</span></div>
   </div>
   <p class="discovery-tagline">Découvrir. Surveiller. Évaluer. Faire confiance.</p>
-  <p class="discovery-note">Instantané du 23 décembre 2026. Observations agrégées incluant Glama et le registre MCP officiel. Des recouvrements sont possibles. La découverte ne constitue ni une vérification d&#x27;exécution ni une évaluation de sécurité.</p>
+  <p class="discovery-note">Instantané du 23 décembre 2026. Pagination du registre MCP officiel terminée. Observations agrégées incluant Glama et le registre MCP officiel. Des recouvrements sont possibles. La découverte ne constitue ni une vérification d&#x27;exécution ni une évaluation de sécurité.</p>
   <p class="discovery-note">Sources:
     <a href="https://registry.modelcontextprotocol.io/">MCP Registry</a>
     &middot;

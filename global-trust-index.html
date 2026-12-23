@@ -90,6 +90,102 @@
     gap: 8px;
   }
 }
+
+/* Compact intelligence dashboard */
+#gti-global-discovery {
+  margin: 16px auto;
+  padding: 18px;
+  border-radius: 12px;
+}
+#gti-global-discovery h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+#gti-global-discovery .discovery-total {
+  font-size: 44px;
+  line-height: 1.1;
+}
+#gti-global-discovery .discovery-subtitle {
+  font-size: 14px;
+  margin: 4px 0 12px;
+}
+#gti-global-discovery .discovery-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#gti-global-discovery .discovery-metric {
+  padding: 10px 8px;
+}
+#gti-global-discovery .discovery-metric strong {
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.2;
+}
+#gti-global-discovery .discovery-metric span {
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+#gti-global-discovery .discovery-tagline {
+  font-size: 13px;
+  margin: 10px 0 4px;
+}
+#gti-global-discovery .discovery-note {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+@media (max-width: 700px) {
+  #gti-global-discovery .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #gti-global-discovery .discovery-total {
+    font-size: 36px;
+  }
+}
+</style>
+
+
+<style id="discovery-compact-final">
+#gti-global-discovery {
+    padding: 16px !important;
+    margin: 16px auto !important;
+    border-radius: 12px !important;
+}
+#gti-global-discovery h2 {
+    font-size: 20px !important;
+    margin: 0 0 6px !important;
+}
+#gti-global-discovery .discovery-total {
+    font-size: 40px !important;
+    line-height: 1.1 !important;
+    margin: 4px 0 !important;
+}
+#gti-global-discovery .discovery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 12px 0 !important;
+}
+#gti-global-discovery .discovery-metric {
+    padding: 10px !important;
+    min-height: 0 !important;
+}
+#gti-global-discovery .discovery-metric strong {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+}
+#gti-global-discovery p,
+#gti-global-discovery .discovery-metric span {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin: 6px 0 !important;
+}
+@media (max-width: 700px) {
+    #gti-global-discovery .discovery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
 </style>
 
 </head>
@@ -108,12 +204,12 @@
 <section id="gti-global-discovery"
          aria-labelledby="global-discovery-title">
   <h2 id="global-discovery-title">Global MCP discovery coverage</h2>
-  <div class="discovery-total">298K+</div>
+  <div class="discovery-total">321K+</div>
   <p class="discovery-subtitle">Server and package candidates</p>
   <div class="discovery-grid">
-    <div class="discovery-metric"><strong>81,656</strong><span>Official registry server names</span></div>
+    <div class="discovery-metric"><strong>103,906</strong><span>Official registry server names</span></div>
 <div class="discovery-metric"><strong>151,546</strong><span>MCP server listings discovered</span></div>
-<div class="discovery-metric"><strong>285,100</strong><span>Official server-version records</span></div>
+<div class="discovery-metric"><strong>390,325</strong><span>Official server-version records</span></div>
 <div class="discovery-metric"><strong>76,394</strong><span>Remote connector listings</span></div>
   </div>
   <p class="discovery-tagline">Discover. Reconcile. Evaluate. Trust.</p>
