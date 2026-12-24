@@ -164,3 +164,127 @@ main .forest .button {
         animation: none;
     }
 }
+
+/* V5.2.1 — European Intelligence light theme */
+body.eu-observatory {
+  --bg: #ffffff;
+  --panel: #f7f9fd;
+  --line: #dce4ef;
+  --muted: #526581;
+  --green: #087653;
+  --cyan: #3455ad;
+  --gold: #925b0a;
+  color: #102749;
+  background: #ffffff !important;
+}
+
+.eu-observatory > header {
+  background: #ffffff;
+  border-color: #e4eaf3;
+}
+
+.eu-observatory > header nav .brand,
+.eu-observatory > header nav .brand .brand-lockup,
+.eu-observatory header nav .links summary,
+.eu-observatory header nav .links a,
+.eu-observatory header nav .lang-switch {
+  color: #102749;
+}
+
+.eu-observatory > header nav .brand .brand-lockup small {
+  color: #526581;
+}
+
+.eu-observatory header nav .links details > div,
+.eu-observatory header nav .mobile-toggle {
+  background: #ffffff;
+  color: #102749;
+  border-color: #dce4ef;
+}
+
+.eu-observatory .eu-main h1,
+.eu-observatory .eu-main h2,
+.eu-observatory .eu-main h3 {
+  color: #102749;
+}
+
+.eu-observatory .eu-rail h2,
+.eu-observatory .eu-rail a,
+.eu-observatory .eu-metric dt,
+.eu-observatory .eu-map-key,
+.eu-observatory .eu-map-caption,
+.eu-observatory .eu-status,
+.eu-observatory .eu-publisher small,
+.eu-observatory .eu-source-grid dt,
+.eu-observatory .eu-inline-data dt,
+.eu-observatory .eu-records .record-products,
+.eu-observatory .eu-methods article p,
+.eu-observatory .eu-footer {
+  color: #526581;
+}
+
+.eu-observatory .eu-rail a[aria-current],
+.eu-observatory .eu-rail a:hover,
+.eu-observatory .eu-publisher:hover,
+.eu-observatory .eu-publisher[aria-pressed=true] {
+  background: #edf1ff;
+  color: #3455ad;
+  border-color: #405ac9;
+}
+
+.eu-observatory .eu-metric,
+.eu-observatory .eu-card {
+  background: #f7f9fd;
+  border-color: #dce4ef;
+}
+
+.eu-observatory .eu-metric dd,
+.eu-observatory .eu-publisher,
+.eu-observatory .eu-records summary {
+  color: #102749;
+}
+
+.eu-observatory .eu-publisher .region {
+  background: #edf1ff;
+  color: #3455ad;
+  border-color: #dce4ef;
+}
+
+.eu-observatory .eu-provenance code,
+.eu-observatory .eu-source-content code,
+.eu-observatory .eu-methods .class,
+.eu-observatory .eu-methods .rec-id {
+  color: #3455ad;
+}
+
+.eu-observatory .eu-filter input {
+  background: #ffffff;
+  color: #102749;
+  border-color: #aab8cc;
+}
+
+.eu-observatory .eu-state {
+  background: #eaf7f0;
+  color: #087653;
+  border-color: #b7dfc9;
+}
+
+.eu-observatory .eu-state[data-state=stale],
+.eu-observatory .eu-state[data-state=warning],
+.eu-observatory .eu-state[data-state=error] {
+  background: #fff5e5;
+  color: #925b0a;
+  border-color: #e6c997;
+}
+
+.eu-observatory .eu-card-heading,
+.eu-observatory .eu-map-caption,
+.eu-observatory .eu-publishers li + li,
+.eu-observatory .eu-records li + li,
+.eu-observatory .eu-methods details + details,
+.eu-observatory .eu-methods article,
+.eu-observatory .eu-source-grid article,
+.eu-observatory .eu-source-registry,
+.eu-observatory .eu-footer {
+  border-color: #dce4ef;
+}
