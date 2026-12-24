@@ -3,7 +3,66 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base='http://127.0.0.1:8000';
 const labs=['telecom-lab','murphy-rentals','stripe-mcp','adversarial-lab'];
-function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
+
+for (const language of ['en', 'fr']) {
+  for (const width of [1440, 768, 390]) {
+    test(`Read-only Swagger header ${language} at ${width}px`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 900 });
+      const suffix = language === 'fr' ? '-fr' : '';
+      const response = await page.goto(`${base}/docs/swagger${suffix}.html`);
+      expect(response.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await page.locator('#swagger-load').click();
+      const explorer = page.locator('#swagger-ui');
+      const header = explorer.locator('.info');
+      const title = header.locator('.title');
+      const badges = title.locator('small');
+      await expect(title).toContainText('DUNAVRYN Developer API');
+      await expect(badges).toHaveText(['1.0.0', 'OAS 3.1']);
+      const text = await title.evaluate(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element.firstChild);
+        return Array.from(range.getClientRects(), line => line.toJSON());
+      });
+      const [version, openApi, bounds] = await Promise.all([
+        badges.nth(0).boundingBox(), badges.nth(1).boundingBox(), header.boundingBox(),
+      ]);
+      expect(Math.abs(version.y - openApi.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(version.height - openApi.height)).toBeLessThanOrEqual(1);
+      expect(version.x + version.width).toBeLessThan(openApi.x);
+      for (const box of [...text, version, openApi]) {
+        expect(box.x).toBeGreaterThanOrEqual(bounds.x - 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+      }
+      if (width <= 600) {
+        expect(version.y).toBeGreaterThan(Math.max(...text.map(line => line.bottom)));
+        const section = explorer.locator('.opblock-tag').first();
+        const sectionTitle = await section.locator('a').first().boundingBox();
+        const description = await section.locator('small').boundingBox();
+        expect(description.y).toBeGreaterThanOrEqual(sectionTitle.y + sectionTitle.height - 1);
+        expect(description.width).toBeGreaterThan(180);
+      } else {
+        expect(text).toHaveLength(1);
+        expect(text[0].right).toBeLessThan(version.x);
+        expect(Math.abs(text[0].y + text[0].height / 2 - version.y - version.height / 2)).toBeLessThanOrEqual(4);
+      }
+      for (const badge of await badges.all()) {
+        await expect(badge).toHaveCSS('border-radius', '4px');
+        await expect(badge).toHaveCSS('border-top-width', '1px');
+        await expect(badge.locator('pre')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      }
+      await expect(explorer.locator('.opblock')).toHaveCount(17);
+      await expect(explorer.getByRole('button', { name: 'Authorize', exact: true })).toBeHidden();
+      await explorer.locator('.opblock-summary-control').first().click();
+      await expect(explorer.getByRole('button', { name: 'Try it out', exact: true })).toBeHidden();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 2);
+      await title.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: testInfo.outputPath('swagger.png'), animations: 'disabled' });
+    });
+  }
+}
+
+function pages(dir=''){return fs.readdirSync(dir||'.',{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()&&!e.name.startsWith('.')&&!['node_modules','tests','qualification'].includes(e.name)?pages(p):e.isFile()&&p.endsWith('.html')?[p]:[]})}
 for(const file of pages())test('Page '+file,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const response=await page.goto(base+'/'+file);expect(response.status()).toBe(200);
@@ -41,7 +100,7 @@ for(const french of pages().filter(file=>file.endsWith('-fr.html'))){
  });
 }
 
-for(const file of pages())for(const width of [390,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
+for(const file of pages())for(const width of [390,768,1440])test('Responsive '+file+' '+width,async({page},testInfo)=>{
  await page.setViewportSize({width,height:900});
  await page.goto(base+'/'+file);
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
@@ -74,6 +133,18 @@ for(const width of [390,1440])test('Customer registration navigation on all shar
  }
 });
 
+for(const fr of [false,true])for(const width of [390,1440])test('Authenticated portal navigation '+(fr?'fr':'en')+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto(base+'/'+(fr?'index-fr.html':'index.html'));
+ if(width<1051)await page.locator('header .mobile-toggle').click();
+ const menu=page.locator('header .links > details').filter({has:page.locator('summary').getByText(fr?'Se connecter':'Sign in',{exact:true})});
+ await menu.locator(':scope > summary').click();
+ await expect(menu.getByRole('link',{name:fr?'Portail développeur':'Developer Portal',exact:true})).toHaveAttribute('href','https://developers.dunavryn.com/');
+ await expect(menu.getByRole('link',{name:fr?'Espace client':'Customer Portal',exact:true})).toHaveAttribute('href','https://customers.dunavryn.com/');
+ await expect(menu.locator('a')).toHaveCount(2);
+ await expect(page.locator('header a[href*="founder"],header a[href*="admin"]')).toHaveCount(0);
+});
+
 const registrationOutcomes=[
  {label:'new',response:{status:'pending_approval',existing_registration:false},messages:[
   'Your email has been verified. Your registration is awaiting approval.',
@@ -82,8 +153,8 @@ const registrationOutcomes=[
   'Your organisation is already registered. Your request is awaiting approval.',
   'Votre organisation est déjà enregistrée. Votre demande est en attente de validation.']},
  {label:'approved',response:{status:'approved',existing_registration:true},messages:[
-  'Your organisation is already registered and approved. You can sign in to customer administration.',
-  "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder à votre espace d'administration client."]},
+  'Your organisation is already registered and approved. You can sign in to the Customer Portal.',
+  'Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder au Portail client.']},
  {label:'provisioning',response:{status:'provisioning',existing_registration:true},messages:[
   'Your request has been approved. We are setting up your customer portal access.',
   'Votre demande a été validée. Nous préparons votre accès au portail client.']},
@@ -104,6 +175,15 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  });
  await page.goto(base+'/register/'+(fr?'?lang=fr':''));
  await expect(page.locator('h1')).toHaveText(fr?'Enregistrer votre organisation':'Register your organisation');
+ await expect(page.locator('#customer-portal-sign-in')).toBeVisible();
+ await expect(page.locator('#customer-portal-sign-in')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
+ const portalDestination='https://customers.dunavryn.com/?lang='+(fr?'fr':'en');
+ await expect(page.locator('#customer-portal-sign-in')).toHaveAttribute('href',portalDestination);
+ await expect(page.locator('#customer-admin-link')).toHaveAttribute('href',portalDestination);
+ await expect(page.locator('#register-form')).toBeHidden();
+ await expect(page.locator('#show-registration')).toBeVisible();
+ await page.locator('#show-registration').click();
+ await expect(page.locator('#register-form')).toBeVisible();
  await page.locator('#first').fill('Test');
  await page.locator('#last').fill('User');
  await page.locator('#company').fill('Example');
@@ -118,6 +198,7 @@ for(const fr of [false,true])for(const outcome of registrationOutcomes)test(
  if(outcome.label==='approved'){
   await expect(page.locator('#approval-guidance')).toBeHidden();
   await expect(page.locator('#customer-admin-link')).toHaveAttribute('href','https://customers.dunavryn.com/?lang='+(fr?'fr':'en'));
+  await expect(page.locator('#customer-admin-link')).toHaveText(fr?'Se connecter au Portail client':'Sign in to Customer Portal');
  }
  expect(requests[1]).toEqual({url:'/v1/customers/verify-email',body:{challenge:'a'.repeat(64),code:'123456'}});
 });
@@ -227,7 +308,16 @@ for(const width of [390,768,1024,1440])test('Bilingual enterprise onboarding '+w
 for(const file of ['developers.html','developers-fr.html'])test('Production milestone '+file,async({page})=>{
  await page.goto(base+'/'+file);
  await expect(page.locator('#production-milestone-20261201')).toBeVisible();
- await expect(page.locator('#production-milestone-20261201')).toContainText('0.3.0');
+ const french = file === 'developers-fr.html';
+ const milestone = page.locator('#production-milestone-20261201');
+ const research = french ? 'research-fr.html' : 'research.html';
+ await expect(milestone.locator('#operational-milestone')).toHaveText(
+   french
+     ? 'Interfaces documentées et validation reproductible'
+     : 'Documented interfaces and reproducible validation'
+ );
+ await expect(milestone.locator('a[href="' + research + '#benchmark-execution"]')).toBeVisible();
+ await expect(milestone.locator('a[href="/' + research + '"]')).toBeVisible();
  await expect(page.locator('#operational-milestone')).toBeVisible();
 });
 
@@ -345,3 +435,27 @@ test('Corporate content images use optimized formats, dimensions and lazy loadin
   }
  }
 });
+
+for (const suffix of ['', '-fr']) {
+  test('Research priorities and collapsed evidence archive ' + (suffix || 'en'), async ({page}) => {
+    await page.goto(base + '/research' + suffix + '.html');
+    await expect(page.locator('main h1')).toContainText('Trust Evaluation Engine');
+    await expect(page.locator('#research-programme article')).toHaveCount(6);
+    await expect(page.locator('#benchmark-explorer')).toHaveCount(0);
+    await expect(page.locator('script[src*="redesign-explorers.js"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="stripe-mcp/"],a[href*="telecom-lab/"],a[href*="murphy-rentals/"]')).toHaveCount(0);
+
+    await expect(page.locator('#benchmark-programme table tbody tr')).toHaveCount(6);
+    await expect(page.locator('#benchmark-programme a[href$="internal-holdout-20261222.json"]')).toBeVisible();
+
+    await expect(page.locator('#historical-research details')).toHaveCount(1);
+    const archive = page.locator('#benchmark-execution');
+    await expect(archive.locator('p').first()).toBeHidden();
+    await expect(page.locator('main').locator('p:visible').filter({hasText: /144|v0\.3\.0/})).toHaveCount(0);
+    await archive.locator('summary').click();
+    await expect(archive.locator('p').first()).toContainText(suffix ? 'métadonnées déclarées' : 'declared metadata');
+    await expect(archive.locator('a[href*="evidence-centre"]')).toBeVisible();
+    await page.goto(base + '/observatory' + suffix + '.html');
+    await expect(page.locator('#coverage-explorer')).toBeVisible();
+  });
+}

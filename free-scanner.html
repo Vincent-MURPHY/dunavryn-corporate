@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free MCP Scanner | DUNAVRYN</title>
+  <meta name="description" content="Run a free, non-intrusive MCP security scan with consent-gated metadata discovery, SHA-256 fingerprints, schema drift detection and JSON, CSV and Markdown reports.">
+  <meta name="dunavryn-api-origin" content="https://developer-api.dunavryn.com">
+  <meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://dunavryn.com/free-scanner.html"><meta property="og:type" content="website"><meta property="og:site_name" content="DUNAVRYN"><meta property="og:title" content="Free MCP Scanner | DUNAVRYN"><meta property="og:description" content="Run a free, non-intrusive MCP security scan with consent-gated metadata discovery, SHA-256 fingerprints, schema drift detection and JSON, CSV and Markdown reports."><meta property="og:url" content="https://dunavryn.com/free-scanner.html"><meta name="twitter:card" content="summary">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/free-scanner.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/free-scanner-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/free-scanner.html">
+  <link rel="stylesheet" href="assets/site.css?v=header20261204b">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <style>
+    .scanner-panel{max-width:760px;margin:2rem auto;padding:1.5rem;border:1px solid #d6dbe4;border-radius:12px}
+    .scanner-panel label{display:block;font-weight:600;margin:.8rem 0 .35rem}
+    .scanner-panel input[type=url]{width:100%;box-sizing:border-box;padding:.8rem;border:1px solid #9aa5b5;border-radius:6px}
+    .scanner-panel .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+    .scanner-panel button{margin:.8rem .35rem .2rem 0}
+    #scanner-status[data-state=working]{color:#725400} #scanner-status[data-state=error]{color:#a21c2b}
+    #scanner-status[data-state=success]{color:#176b3a}
+    #scanner-results{display:grid;gap:.4rem;margin-top:1rem}
+    .scanner-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #e6e9ef;padding:.45rem 0}
+    .scanner-row code{overflow-wrap:anywhere;text-align:right}
+    @media (max-width:600px){.scanner-row{display:block}.scanner-row code{display:block;text-align:left;margin-top:.25rem}}
+  </style>
+  <script defer src="assets/free-scanner.js?v=r3-anssi-1.0"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Free MCP Scanner","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://dunavryn.com/free-scanner.html","description":"Run a free, non-intrusive MCP security scan with consent-gated metadata discovery, SHA-256 fingerprints, schema drift detection and JSON, CSV and Markdown reports.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"Organization","name":"DUNAVRYN","url":"https://dunavryn.com/"}}</script><link rel="stylesheet" href="assets/visual-dev.css?v=2"><link rel="stylesheet" href="assets/visual-modern.css?v=3"><link rel="stylesheet" href="assets/visual-premium.css?v=4"><link rel="stylesheet" href="assets/visual-connected.css?v=5light"></head>
+<body>
+  <header><nav class="wrap"><a class="brand" href="index.html">DUNAVRYN</a><a href="mcp-scanner.html">Scanner information</a><a href="free-scanner-fr.html" lang="fr">FR</a></nav></header>
+  <main class="wrap section" id="scanner">
+    <div class="eyebrow">DUNAVRYN / MCP SECURITY</div>
+    <h1>Free MCP Scanner</h1>
+    <p class="lead">Enter a public HTTPS MCP endpoint. With your consent, we request initialization and tool metadata only. Tools are never executed.</p>
+    <section class="scanner-panel" aria-labelledby="scanner-heading">
+      <h2 id="scanner-heading">Start a metadata-only assessment</h2>
+      <form id="free-scanner-form">
+        <label for="target_url">Public MCP HTTPS endpoint</label>
+        <input id="target_url" name="target_url" type="url" inputmode="url" placeholder="https://mcp.example.com">
+        <label class="consent" for="scanner-consent"><input id="scanner-consent" name="consent" type="checkbox"> I confirm that I am authorised to assess this endpoint's published metadata and will use the scanner responsibly.</label>
+        <label class="consent" for="scanner-methodology"><input id="scanner-methodology" name="methodology" type="checkbox"> Include ANSSI methodology evidence (V1.0)</label>
+        <button class="button" type="submit">Scan metadata</button>
+      </form>
+      <p id="scanner-status" role="status" aria-live="polite"></p>
+      <div id="scanner-results" aria-live="polite"></div>
+      <p>Scan observations can inform an independent human review. They do not determine runtime authorization. <a href="https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf">ANSSI agentic security guide</a></p>
+      <div id="scanner-actions" hidden>
+        <button id="save-baseline" class="outline" type="button">Save baseline</button>
+        <button id="download-json" class="outline" type="button">Download JSON</button>
+        <button id="download-csv" class="outline" type="button">Download CSV</button>
+        <button id="download-markdown" class="outline" type="button">Download Markdown</button>
+      </div>
+    </section>
+    <p><strong>Safety boundary:</strong> DNS resolution rejects private and non-global addresses, TLS is verified, response sizes and time are bounded, and incomplete inventory coverage is shown explicitly.</p>
+  </main>
+  <footer><div class="wrap legal">© 2026 DUNAVRYN · Metadata-only evaluation.</div></footer>
+</body>
+</html>

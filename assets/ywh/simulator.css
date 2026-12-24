@@ -1,0 +1,227 @@
+.ywh-launcher,.ywh-dialog {
+  --ywh-gold:#eac38b;
+  --ywh-purple:#c5aaff;
+  color:#edf0ff;
+  background:radial-gradient(ellipse at 85% 20%,#342450,#111a35 55%,#080f24);
+  font-family:inherit;
+  box-sizing:border-box;
+}
+.ywh-launcher {
+  display:grid;
+  grid-template-columns:minmax(160px,30%) 1fr;
+  align-items:center;
+  gap:28px;
+  padding:24px;
+  border-radius:14px;
+  margin:32px 0;
+}
+.ywh-launcher h2,.ywh-dialog h2 {
+  color:#f4f0ff;
+  margin:8px 0;
+}
+.ywh-launcher p,.ywh-dialog p {
+  color:#c1cce2;
+  margin:8px 0;
+}
+.ywh-kicker {
+  color:var(--ywh-purple);
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.ywh-launcher img,.ywh-scene {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.ywh-launcher button,.ywh-dialog button {
+  font:inherit;
+  cursor:pointer;
+  border:1px solid #ffffff35;
+  border-radius:7px;
+  padding:10px 15px;
+  background:#ffffff0b;
+  color:#edf0ff;
+}
+.ywh-launcher button,.ywh-dialog button.ywh-primary {
+  background:var(--ywh-gold);
+  color:#080f24;
+  font-weight:600;
+}
+.ywh-launcher button:focus-visible,
+.ywh-dialog button:focus-visible {
+  outline:3px solid #159eea;
+  outline-offset:3px;
+}
+.ywh-dialog {
+  width:min(1200px,94vw);
+  max-width:94vw;
+  max-height:94dvh;
+  border:1px solid #79689c;
+  border-radius:16px;
+  padding:24px;
+  overflow:auto;
+}
+.ywh-dialog[open] {
+  animation:ywh-open .3s ease-out;
+}
+.ywh-dialog::backdrop {
+  background:rgba(5,9,24,.88);
+  backdrop-filter:blur(5px);
+}
+.ywh-toolbar,.ywh-tabs,.ywh-controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ywh-toolbar {
+  justify-content:space-between;
+}
+.ywh-tabs {
+  margin:14px 0;
+}
+.ywh-tabs button[aria-pressed=true] {
+  background:#9365f540;
+  border-color:#c5aaff;
+}
+.ywh-story {
+  min-height:95px;
+  padding:12px 0;
+}
+.ywh-story h3 {
+  color:var(--ywh-gold);
+  margin:6px 0;
+}
+.ywh-progress {
+  width:100%;
+  height:3px;
+  accent-color:#9365f5;
+}
+.ywh-dialog details {
+  margin-top:16px;
+  color:#c5aaff;
+}
+.ywh-dialog pre {
+  color:#d5def5;
+  background:#080f24;
+  padding:12px;
+  border-radius:8px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.ywh-disclaimer {
+  font-size:11px;
+  color:#aab6d0!important;
+}
+.ywh-scene {
+  max-height:46vh;
+}
+.ywh-flow {
+  stroke-dasharray:4 8;
+  animation:ywh-flow 1s linear infinite;
+}
+.ywh-pulse {
+  animation:ywh-pulse 1.4s infinite;
+}
+.ywh-bob {
+  animation:ywh-bob 3s ease-in-out infinite;
+}
+@keyframes ywh-flow {
+  to {stroke-dashoffset:-36}
+}
+@keyframes ywh-pulse {
+  50% {opacity:.35}
+}
+@keyframes ywh-bob {
+  50% {transform:translateY(-4px)}
+}
+@keyframes ywh-open {
+  from {opacity:0;transform:scale(.94)}
+  to {opacity:1;transform:scale(1)}
+}
+@media(max-width:600px) {
+  .ywh-launcher {
+    grid-template-columns:1fr;
+    gap:14px;
+    padding:18px;
+  }
+  .ywh-launcher img {
+    max-height:180px;
+    object-fit:contain;
+  }
+  .ywh-dialog {padding:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ywh-dialog,.ywh-flow,.ywh-pulse,.ywh-bob {
+    animation:none!important;
+  }
+}
+
+/* Cross-browser fallback and viewport compatibility. */
+.ywh-dialog:not([open]) {
+  display:none;
+}
+.ywh-dialog {
+  max-height:94vh;
+  max-height:94dvh;
+  box-sizing:border-box;
+}
+.ywh-dialog.ywh-fallback-open {
+  display:block;
+  position:fixed;
+  z-index:2147483646;
+  top:50%;
+  left:50%;
+  right:auto;
+  bottom:auto;
+  margin:0;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 200vmax rgba(5,9,24,.88);
+  animation:none;
+}
+.ywh-dialog.ywh-viewport-full {
+  position:fixed;
+  inset:0;
+  width:100%;
+  max-width:100%;
+  height:100vh;
+  height:100dvh;
+  max-height:100vh;
+  max-height:100dvh;
+  margin:0;
+  transform:none;
+  border-radius:0;
+}
+.ywh-dialog:fullscreen {
+  width:100%;
+  max-width:100%;
+  height:100%;
+  max-height:100%;
+  border-radius:0;
+}
+.ywh-dialog button:disabled {
+  opacity:.45;
+  cursor:default;
+}
+.ywh-launcher {
+  min-width:0;
+}
+.ywh-launcher > div {
+  min-width:0;
+}
+@media(max-width:600px) {
+  .ywh-dialog {
+    width:96vw;
+    max-width:96vw;
+  }
+  .ywh-dialog.ywh-viewport-full {
+    width:100%;
+    max-width:100%;
+  }
+  .ywh-toolbar button,
+  .ywh-tabs button,
+  .ywh-controls button {
+    min-height:44px;
+  }
+}

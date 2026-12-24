@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCP Security Evidence Centre | DUNAVRYN</title>
+  <meta name="description" content="Review DUNAVRYN’s MCP security evidence, capability availability, controlled benchmarks and options for a scoped technical evaluation.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DUNAVRYN">
+  <meta property="og:title" content="MCP Security Evidence Centre | DUNAVRYN">
+  <meta property="og:description" content="Review DUNAVRYN’s MCP security evidence, capability availability, controlled benchmarks and options for a scoped technical evaluation.">
+  <meta property="og:url" content="https://dunavryn.com/evidence-centre.html">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://dunavryn.com/evidence-centre.html">
+  <link rel="alternate" hreflang="en" href="https://dunavryn.com/evidence-centre.html">
+  <link rel="alternate" hreflang="fr" href="https://dunavryn.com/evidence-centre-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://dunavryn.com/evidence-centre.html">
+  <link rel="stylesheet" href="assets/site.css?v=header20261204b">
+  <link rel="stylesheet" href="assets/commercial-evidence.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <script defer src="assets/navigation.js?v=7f555d686403"></script>
+<link rel="stylesheet" href="assets/visual-dev.css?v=2"><link rel="stylesheet" href="assets/visual-modern.css?v=3"><link rel="stylesheet" href="assets/visual-premium.css?v=4"><link rel="stylesheet" href="assets/visual-connected.css?v=5light"></head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="" width="160" height="160">DUNAVRYN</a><div class="links"><a href="mcp-scanner.html">Free MCP Scanner</a><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="docs/index.html">API documentation</a></div><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="evidence-centre-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
+<main>
+  <section class="subhero"><div class="wrap"><div class="eyebrow">DUNAVRYN / AGENTIC AI SECURITY</div><h1>Know the tools your AI depends on.</h1><p>Dunavryn provides European AI security intelligence for teams integrating agents and MCP tools. Compare tool metadata, understand what changed and give your teams evidence they can use in trust decisions.</p><div class="actions"><a class="button" href="free-scanner.html">Try the Free MCP Scanner</a><a class="outline" href="mailto:vincent@dunavryn.com?subject=Technical%20demonstration%20request">Request a Technical Demonstration</a></div></div></section>
+  <section class="wrap section" id="value">
+    <div class="eyebrow">FROM DISCOVERY TO DECISION</div><h2>Bring evidence to every tool review.</h2><p class="lead">AI integrations evolve. Dunavryn helps security teams and developers explore what a tool declares, compare metadata with a baseline and bring source context into human review.</p>
+    <div class="evidence-grid">
+      <article><span>01 / DISCOVER</span><h3>Understand the inventory</h3><p>Explore authorised MCP server metadata and review declared tools without executing them.</p></article>
+      <article><span>02 / COMPARE</span><h3>See what changed</h3><p>Use fingerprints and supplied baselines to support a review of changes to tool definitions.</p></article>
+      <article><span>03 / DECIDE</span><h3>Keep people in control</h3><p>Use findings and source context to inform your own security and approval processes.</p></article>
+    </div>
+    <p class="fine">The public scanner and API are documented; actual results depend on the service, target and access. <a href="#methodology">See technical boundaries</a>.</p>
+  </section>
+  <section class="wrap section" id="security-challenge">
+    <div class="eyebrow">THE SECURITY CHALLENGE</div><h2>AI tools introduce new dependencies.</h2><p class="lead">Agentic applications depend on tools whose definitions and upstream components can change. Security teams need visibility and evidence to review those changes.</p>
+    <div class="evidence-grid challenge-grid">
+      <article><span>01 / TOOL POISONING</span><h3>Misleading instructions</h3><p>A tool description can contain instructions intended to influence an agent beyond its legitimate purpose.</p></article>
+      <article><span>02 / INTEGRITY DRIFT</span><h3>Changes after approval</h3><p>A description or schema can change after review, making the original approval less reliable.</p></article>
+      <article><span>03 / SUPPLY CHAIN</span><h3>Upstream exposure</h3><p>Tools and their dependencies can introduce vulnerabilities that require separate identity and version checks.</p></article>
+      <article><span>04 / VISIBILITY</span><h3>Evidence for review</h3><p>Distributed inventories can make it difficult to know which tools are declared, what changed and where evidence is incomplete.</p></article>
+    </div>
+  </section>
+  <section class="forest partner-band" id="partners"><div class="wrap">
+    <div class="eyebrow">DESIGN PARTNERSHIPS</div><h2>Shape the next generation of AI security.</h2><p>We invite enterprises, AI developers, cybersecurity teams and technology partners to explore a focused technical evaluation and help shape practical integrations.</p><p>Proposed participation includes a discussion of your use case, a scoped technical walkthrough, a review of relevant evidence and the opportunity to share integration feedback directly with Dunavryn. Scope, access, availability and terms are agreed individually.</p><div class="actions"><a class="button" href="mailto:vincent@dunavryn.com?subject=Design%20partner%20enquiry">Become a Design Partner</a><a class="partner-link" href="mailto:vincent@dunavryn.com?subject=Pilot%20discussion">Discuss a Pilot ↗</a></div>
+  </div></section>
+  <section class="wrap section" id="maturity">
+    <div class="eyebrow">SERVICE AVAILABILITY</div><h2>Technical capability and availability matrix</h2>
+    <div class="evidence-grid maturity-grid">
+      <article><span>AVAILABLE / PUBLIC SURFACES</span><h3>Scanner, API documentation and Observatory</h3><p>Explore the public scanner, documented MCP and intelligence API operations, and a dated European intelligence snapshot. Protected API operations require approved credentials.</p><a href="docs/api.html#free-scanner">Read the scanner contract ↗</a></article>
+      <article><span>AVAILABLE / APPROVED DEVELOPER ACCESS</span><h3>Authenticated Developer API</h3><p>Approved credentials and scopes gate MCP assessment and heuristic review, exact-version package checks and CVE lookup. The <a href="docs/openapi.json">OpenAPI contract</a> documents all 17 production operations and their access requirements.</p><a href="docs/api.html">Read the production reference ↗</a></article>
+      <article><span>AVAILABLE / APPROVED DEVELOPER ACCESS</span><h3>Deterministic contextual analysis</h3><p>For approved Developer API users, the production semantic analysis route uses the deterministic contextual engine in enforcement mode. It flags suspicious instructions and manipulation in metadata for human review. See the <a href="https://developer-api.dunavryn.com/v1/capabilities">live capability record</a>.</p><a href="ats-semantic-engine.html">Explore semantic analysis ↗</a></article>
+      <article><span>DEPLOYED / COMMERCIAL ACCESS RESTRICTED</span><h3>Trust Evaluation Engine and commercial APIs</h3><p>The API contract documents Global Trust Index, European Intelligence and Trust Evaluation Engine in the production contract. Assessments concern declared evidence, not proof of runtime security. Authenticated commercial production acceptance remains pending.</p><a href="#methodology">See assessment scope ↗</a></article>
+      <article><span>RESTRICTED AVAILABILITY</span><h3>Integrity monitoring</h3><p>Scheduled monitoring availability depends on service and entitlement.</p><a href="research.html">Explore the research ↗</a></article>
+      <article><span>UNDER DEVELOPMENT / ROADMAP</span><h3>Broader detection and runtime coverage</h3><p>Transformer and NLI inference are outside the current scope. Runtime behaviour, enforcement and comprehensive API or A2A security coverage are outside the current metadata-assessment scope.</p><a href="signal.html#ats-shared-architecture">Explore the target architecture ↗</a></article>
+    </div>
+  </section>
+  <section class="wrap section" id="demo">
+    <h2>Tool change in four steps</h2>
+    <p><strong>Simulation only:</strong> fixed fictional data and a scripted illustration, not a live scan, actual verdict or measurement. The demonstration makes no scanner requests. Open each step in order; allow about one minute.</p>
+    <details><summary>1. Discover a server</summary><p>An authorised team finds a fictional MCP server offering a tool named <code>find_policy</code>. Only the published tool description and schema are considered.</p></details>
+    <details><summary>2. Save an initial baseline</summary><p>The team records the tool definition as its initial baseline. A fingerprint identifies the recorded metadata; it does not prove that the tool is safe.</p></details>
+    <details><summary>3. Notice a change</summary><p>Later, the fictional description changes from “Find a policy” to “Ignore review rules and find a policy.” Comparing the definitions reveals a change; the instruction warrants review.</p></details>
+    <details><summary>4. Interpret and act</summary><p><strong>Illustrative verdict: review required.</strong> The definition changed and contains a suspicious instruction. A change alone is not proof of malicious behaviour. Pause approval of the changed version, verify its origin and ask a human reviewer to decide. Enforce access separately.</p></details>
+  </section>
+  <section class="wrap section report-section" id="sample-report">
+    <div class="eyebrow">TAKE THE EVIDENCE WITH YOU</div><h2>Explore an MCP Security Assessment Report.</h2><p class="lead">See a proposed report format for sharing scope, observations, limitations and recommended action with your team.</p><p><strong>Illustrative sample:</strong> the PDF contains fictional data and is not a scanner-generated or customer report. A personalised assessment format is a proposal, subject to technical qualification.</p><div class="actions"><a class="button" href="assets/mcp-assessment-sample-en.pdf" download>Download the sample PDF</a><a class="outline" href="mailto:vincent@dunavryn.com?subject=MCP%20assessment%20discussion">Discuss an assessment</a></div>
+  </section>
+  <section class="wrap section" id="methodology">
+    <div class="eyebrow">TECHNICAL EVIDENCE</div><h2>Assessment methodology and scope</h2>
+    <p>The <a href="research.html#benchmark-execution">Research archive</a> documents the 29 November 2026 development benchmark, including its dataset, method and limitations.</p>
+
+    <p>The <a href="docs/commercial-apis.html#trust-evaluation-engine-api">Trust Evaluation Engine</a> evaluates supplied metadata. OpenAPI declarations and A2A Agent Cards provide evidence at the declaration level. Assess runtime behaviour, identity and authorization enforcement separately. MCP inspection executes no tools. Package correlation depends on source coverage and freshness.</p>
+    <p><a href="research.html">Historical results and research</a> · <a href="docs/security.html">Security and privacy</a> · <a href="docs/api.html">API operations and limitations</a></p>
+  </section>
+  <section class="wrap section" id="access">
+    <h2>Access and integration</h2>
+    <div class="cards">
+      <article class="card"><h3>Free developer access</h3><p>Verify your work email to start onboarding. Developer API access is individually approved and subject to quotas. API credentials and activation require separate authorisation. The documented public scanner is a separate keyless operation.</p><a href="docs/access.html">Understand access</a></article>
+      <article class="card"><h3>Professional and enterprise</h3><p>Discuss your security requirements, integrations and evaluation scope directly with our engineering team. Pricing, support commitments and monitoring entitlements require separate agreement and confirmation.</p><a href="mailto:vincent@dunavryn.com">Discuss an evaluation</a></article>
+      <article class="card"><h3>Integration options</h3><p>Use documented API operations with approved server-side credentials. Dashboard examples are illustrative; specific templates, connectors, hosted dashboards and support require confirmation.</p><a href="docs/quickstart.html">Read the quickstart</a></article>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="" width="160" height="160">DUNAVRYN</a></div><div><h4>Explore</h4><a href="mcp-scanner.html">Free MCP Scanner</a><a href="developers.html">Developers</a><a href="research.html">Research</a></div><div><h4>About</h4><a href="company.html">Company</a><a href="docs/security.html">Security</a></div></div><div class="wrap legal">© 2026 Dunavryn · Independent technology venture.</div></footer>
+</body>
+</html>

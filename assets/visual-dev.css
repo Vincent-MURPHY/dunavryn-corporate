@@ -1,0 +1,73 @@
+
+/* Isolated DEV visual refresh */
+.hero .trust-check-callout {
+  padding: 12px 16px !important;
+  margin-bottom: 12px !important;
+  border-radius: 10px !important;
+}
+.hero .trust-check-callout h2 {
+  font-size: clamp(17px,1.65vw,23px) !important;
+  margin-bottom: 10px !important;
+}
+.hero .trust-check-callout a {
+  padding: 7px 16px !important;
+  font-size: 13px !important;
+}
+#gti-global-discovery {
+  padding: 12px 14px !important;
+  margin: 10px 0 !important;
+  border-radius: 10px !important;
+}
+#gti-global-discovery .discovery-total {
+  font-size: clamp(19px,2.4vw,28px) !important;
+  margin: 3px 0 !important;
+}
+#gti-global-discovery > div[style] {
+  margin: 7px 0 !important;
+}
+#gti-global-discovery p {
+  margin: 2px 0 !important;
+  line-height: 1.25 !important;
+}
+#gti-global-discovery a {
+  margin-top: 4px !important;
+}
+.hero .ats-network img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+.hero .ats-network {
+  max-width: 620px !important;
+  margin-inline: auto !important;
+}
+
+/* DEV DESIGN SYSTEM V2 */
+main {
+  --dev-navy: #20375e;
+  --dev-blue: #4565b5;
+}
+main .section h2 {
+  letter-spacing: -.035em;
+}
+main .section .card {
+  border-radius: 12px;
+}
+main .section img[src*="visual-dev-"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+main .section .eyebrow {
+  letter-spacing: .12em;
+}
+main .section .cards {
+  gap: clamp(16px,2.5vw,32px);
+}
+@media(min-width:1000px) {
+  main .section {
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+}

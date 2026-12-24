@@ -68,7 +68,8 @@ def restrict_network(route, origins, attempted, *, registration_origin=None):
     asset = target.path.removeprefix(SWAGGER_PATH)
     if (target.netloc == "cdn.jsdelivr.net" and target.path.startswith(SWAGGER_PATH)
             and asset in {"swagger-ui-bundle.js", "swagger-ui.css"} and os.getenv("ATS_BROWSER_SITE_DIR")):
-        route.fulfill(path=Path(os.environ["ATS_BROWSER_SITE_DIR"]) / "assets" / asset)
+        route.fulfill(path=Path(os.environ["ATS_BROWSER_SITE_DIR"]) / "assets" / asset,
+                      headers={"access-control-allow-origin": "*"})
         return
     route.abort()
 
@@ -108,7 +109,12 @@ def test_approved_pages(site_page, websites, browser):
                 assert page.locator('meta[name="description"]').get_attribute("content")
                 canonical = page.locator('link[rel="canonical"]').get_attribute("href")
                 assert urlsplit(canonical).hostname == "dunavryn.com"
-                rendered.append((page.title(), page.locator("main, article").first.inner_text()))
+                content = page.locator("main, article").first.inner_text()
+                if origin == sandbox:
+                    sandbox_docs, production_docs = config("dev").documentation, config("production").documentation
+                    assert production_docs not in content
+                    content = content.replace(sandbox_docs, production_docs)
+                rendered.append((page.title(), content))
                 assert page.locator("header a.brand").count() == 1
                 if page.locator("header img").count():
                     assert page.locator("header img").first.evaluate("(image) => image.complete && image.naturalWidth > 0")
@@ -145,6 +151,8 @@ def test_registration_uses_only_intended_origin(locale, environment, websites, b
     try:
         page = context.new_page()
         page.goto(origin + "/register/?lang=" + locale)
+        assert page.locator("#register-form").is_hidden()
+        page.locator("#show-registration").click()
         for selector, value in (("first", "Synthetic"), ("last", "Customer"),
                                 ("company", "R2 Test"), ("email", "customer@example.invalid")):
             page.locator("#" + selector).fill(value)
@@ -177,9 +185,16 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
             assert "no_observed_indicators" in playground.locator("[data-example-response]").inner_text()
             response = page.goto(origin + "/docs/openapi-r2.json")
             assert "openapi" in response.json()
-            page.goto(origin + "/docs/swagger.html")
-            page.locator("#swagger-ui .opblock").first.wait_for()
-            assert not page.get_by_role("button", name="Try it out").count()
+            for suffix in ("", "-fr"):
+                requested = []
+                page.on("request", requested.append)
+                page.goto(origin + f"/docs/swagger{suffix}.html")
+                assert page.locator("#swagger-load").is_visible()
+                assert not any(SWAGGER_PATH in request.url or "/openapi.json" in request.url for request in requested)
+                page.locator("#swagger-load").click()
+                page.locator("#swagger-ui .opblock").first.wait_for()
+                assert not page.get_by_role("button", name="Try it out").count()
+                page.remove_listener("request", requested.append)
         assert attempted == []
     finally:
         context.close()
@@ -218,6 +233,8 @@ def test_github_pages_registration_fallback_uses_only_the_current_public_endpoin
     try:
         page = context.new_page()
         page.goto(public_host + "/register/")
+        assert page.locator("#register-form").is_hidden()
+        page.locator("#show-registration").click()
         for name, value in (("first", "Synthetic"), ("last", "Customer"), ("company", "Example"),
                             ("email", "test@example.invalid")):
             page.locator("#" + name).fill(value)

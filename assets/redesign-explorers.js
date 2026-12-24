@@ -226,12 +226,13 @@
 
   function coverage() {
     const values = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB');
-    const label = t('Registry snapshot · 29 November 2026, 10:26 UTC', 'Instantané du registre · 29 novembre 2026 à 10 h 26 UTC');
+    const label = t('Registry inventory: 23 December 2026, 22:53 UTC · OSV assessment: 29 November 2026, 10:26 UTC', 'Inventaire du registre : 23 décembre 2026 à 22 h 53 UTC · Évaluation OSV : 29 novembre 2026 à 10 h 26 UTC');
     const views = [
       [t('Registry inventory', 'Inventaire du registre'), [
-        [t('Distinct server names', 'Noms de serveurs distincts'), values.format(77277)],
-        [t('Server-version records', 'Enregistrements serveur-version'), values.format(301585)],
-        [t('Registry pages', 'Pages du registre'), values.format(3016)],
+        [t('MCP Server Listings — Multi-source discovery', 'Entrées de serveurs MCP — Découverte multisource'), values.format(176427)],
+        [t('Historical official registry server names', 'Noms historiques de serveurs du registre officiel'), values.format(103906)],
+        [t('Server-version records', 'Enregistrements serveur-version'), values.format(390325)],
+        [t('Registry pages', 'Pages du registre'), values.format(3904)],
       ]],
       [t('OSV version coverage', 'Couverture des versions par OSV'), [
         [t('Eligible package versions', 'Versions de paquets admissibles'), values.format(131152)],
@@ -249,29 +250,6 @@
     return explorer('coverage-explorer', t('Coverage Explorer', 'Explorateur de couverture'), label, views.map(([view, rows]) => [view, () => [facts(rows)]]));
   }
 
-  function benchmark() {
-    const scores = [
-      [t('True positives', 'Vrais positifs'), '54', '72'],
-      [t('False positives', 'Faux positifs'), '18', '0'],
-      [t('True negatives', 'Vrais négatifs'), '54', '72'],
-      [t('False negatives', 'Faux négatifs'), '18', '0'],
-      [t('Precision', 'Précision'), '75%', '100%'],
-      [t('Recall', 'Rappel'), '75%', '100%'],
-      ['F1', fr ? '0,75' : '0.75', fr ? '1,00' : '1.00'],
-      [t('False-positive rate', 'Taux de faux positifs'), '25%', '0%'],
-      [t('Structural-drift accuracy', 'Exactitude sur la dérive structurelle'), '100%', '100%'],
-    ];
-    const headings = [t('Metric', 'Indicateur'), t('Baseline', 'Référence'), t('Tuned', 'Ajusté')];
-    return explorer('benchmark-explorer', t('Benchmark Explorer', 'Explorateur de bancs d’essai'), t('Historical results from controlled test cases. The tuned reference uses the same cases as the baseline.', 'Résultats historiques sur des cas contrôlés. Le réglage utilise les mêmes cas que la référence.'), [
-      [t('Reference comparison', 'Comparaison de référence'), () => [table(t('144 cases across 18 tool definitions in Time, Fetch and Git', '144 cas sur 18 définitions d’outils Time, Fetch et Git'), headings, scores)]],
-      ['Stripe MCP', () => [facts([
-        [t('Controlled cases', 'Cas contrôlés'), '36'],
-        [t('False positives', 'Faux positifs'), '0 / 18'],
-        [t('Integrity changes detected', 'Changements d’intégrité détectés'), '27 / 27'],
-      ])]],
-    ]);
-  }
-
   const explorers = {
     'ats-signal': signal,
     'ats-semantic-engine': semantic,
@@ -280,7 +258,6 @@
     solutions: enterprise,
     technology: integrity,
     observatory: coverage,
-    research: benchmark,
   };
   if (!Object.hasOwn(explorers, route)) return;
 

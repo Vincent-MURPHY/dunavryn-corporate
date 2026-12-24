@@ -15,11 +15,14 @@ def settings(mode):
         names = ("dunavryn-corporate-sandbox", "ats-customer-registration", "ats-developer-onboarding",
                  "ats-customer-portal", "ats-developer-api")
         origins = ["https://" + name + "-308629595069.europe-west1.run.app" for name in names]
+        origins.insert(4, "https://r3-008---ats-customer-portal-k3cxcbcyxq-ew.a.run.app")
     else:
         suffix = "-ppat" if mode == "private-production" else ""
         origins = ["https://dunavryn.com", f"https://ats-customer-registration{suffix}-567919253115.europe-west1.run.app",
-                   "https://developers.dunavryn.com", "https://customers.dunavryn.com", "https://developer-api.dunavryn.com"]
-    keys = ("SITE_ORIGIN", "REGISTRATION_UPSTREAM", "DEVELOPER_ORIGIN", "CUSTOMER_ORIGIN", "DEVELOPER_API_ORIGIN")
+                   "https://developers.dunavryn.com", "https://customers.dunavryn.com",
+                   "https://customers.dunavryn.com", "https://developer-api.dunavryn.com"]
+    keys = ("SITE_ORIGIN", "REGISTRATION_UPSTREAM", "DEVELOPER_ORIGIN", "CUSTOMER_ORIGIN",
+            "CUSTOMER_PORTAL_ORIGIN", "DEVELOPER_API_ORIGIN")
     return {"DUNAVRYN_SITE_ENVIRONMENT": mode} | {"DUNAVRYN_" + key: value for key, value in zip(keys, origins)}
 
 
@@ -41,6 +44,50 @@ class ConfigurationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 serve.SiteConfig.load(settings("production") | {"DUNAVRYN_SITE_ORIGIN": value})
 
+    def test_stabilization_entry_pins_both_customer_links_and_developer_destinations(self):
+        customer = "https://r3-stabilization---ats-customer-portal-k3cxcbcyxq-ew.a.run.app"
+        developer = "https://r3-stabilization---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app"
+        docs = "https://r3-stabilization---ats-developer-api-k3cxcbcyxq-ew.a.run.app"
+        env = settings("dev") | {
+            "DUNAVRYN_SITE_ORIGIN": "https://r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+            "DUNAVRYN_CUSTOMER_ORIGIN": customer,
+            "DUNAVRYN_CUSTOMER_PORTAL_ORIGIN": customer,
+            "DUNAVRYN_DEVELOPER_ORIGIN": developer,
+            "DUNAVRYN_DEVELOPER_API_ORIGIN": docs,
+        }
+        rules = serve.SiteConfig.load(env)
+        root = Path(__file__).resolve().parents[1]
+        html = rules.render_html((root / "register/index.html").read_text())
+        self.assertIn(f'id="customer-portal-sign-in" href="{customer}/?lang=en"', html)
+        self.assertIn(f'id="customer-admin-link" href="{customer}/"', html)
+        for locale in ("", "-fr"):
+            html = rules.render_html((root / f"developers{locale}.html").read_text())
+            self.assertIn(developer + "/developer-login", html)
+            self.assertIn(docs + "/developer/docs", html)
+        for setting in ("CUSTOMER_ORIGIN", "CUSTOMER_PORTAL_ORIGIN", "DEVELOPER_ORIGIN", "DEVELOPER_API_ORIGIN"):
+            name = "DUNAVRYN_" + setting
+            for stale in (settings("dev")[name], env[name].replace("r3-stabilization", "r3-integrated")):
+                with self.subTest(setting=setting, stale=stale), self.assertRaises(ValueError):
+                    serve.SiteConfig.load(env | {name: stale})
+        self.assertIn(settings("dev")["DUNAVRYN_CUSTOMER_ORIGIN"],
+                      config("dev").render_html((root / "register/index.html").read_text()))
+        candidate = env | {
+            "DUNAVRYN_DEVELOPER_API_ORIGIN":
+            "https://r3-canonical-scanner---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+        }
+        candidate_rules = serve.SiteConfig.load(candidate)
+        scanner = candidate_rules.render_html((root / "free-scanner.html").read_text())
+        self.assertIn(candidate["DUNAVRYN_DEVELOPER_API_ORIGIN"], scanner)
+        canonical_candidate = candidate | {
+            "DUNAVRYN_SITE_ORIGIN":
+            "https://r3-canonical-product---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+        }
+        canonical_rules = serve.SiteConfig.load(canonical_candidate)
+        self.assertEqual(
+            canonical_rules.site,
+            "https://r3-canonical-product---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+        )
+
     def test_bilingual_navigation_and_seo_use_the_selected_origins(self):
         source = (Path(__file__).resolve().parents[1] / "developers-fr.html").read_text()
         for mode in ("dev", "private-production", "production"):
@@ -49,11 +96,36 @@ class ConfigurationTests(unittest.TestCase):
             self.assertIn(rules.developers + "/developer-register?lang=fr", html)
             self.assertIn(rules.developers + "/developer-login?lang=fr", html)
             self.assertIn(rules.documentation + "/developer/docs", html)
-            self.assertIn(rules.site + "/developers-fr.html", html)
+            self.assertIn('rel="canonical" href="https://dunavryn.com/developers-fr.html"', html)
+            self.assertIn(rules.customer_portal, rules.render_html(
+                '<a href="https://portal.dunavryn.com/?lang=fr">Scanner</a>'
+            ))
             if mode != "dev":
                 self.assertNotIn(".run.app", html)
             else:
                 self.assertNotIn('href="https://developers.dunavryn.com', html)
+
+    def test_user_facing_product_pages_use_qualified_ase_atsi_claims(self):
+        root = Path(__file__).resolve().parents[1]
+        pages = (
+            "ats-semantic-engine.html",
+            "ats-semantic-engine-fr.html",
+            "ats-intelligence.html",
+            "ats-intelligence-fr.html",
+            "enterprise-iam.html",
+            "enterprise-iam-fr.html",
+        )
+        stale_claims = ("Coming soon", "Prochainement disponible", "ATSE", "neuro-symbolic", "neuro-symbolique")
+        for page in pages:
+            source = (root / page).read_text()
+            with self.subTest(page=page):
+                for claim in stale_claims:
+                    self.assertNotIn(claim, source)
+        for page in ("research.html", "research-fr.html"):
+            source = (root / page).read_text()
+            with self.subTest(page=page):
+                self.assertIn('id="research-programme"', source)
+                self.assertEqual(source.count('class="card"'), 6)
 
 
 class SandboxGatewayTests(unittest.TestCase):
@@ -80,6 +152,28 @@ class SandboxGatewayTests(unittest.TestCase):
         self.browser.request(method, path, body=body, headers=headers)
         response = self.browser.getresponse()
         return response.status, response.headers, response.read()
+
+    def test_scanner_entry_is_same_origin_and_api_connectivity_is_explicit(self):
+        rendered = self.config.render_html(
+            '<a href="https://portal.dunavryn.com/?lang=en#scanner">Free MCP Scanner</a>'
+        )
+        self.assertIn('/free-scanner.html#scanner', rendered)
+        status, headers, body = self.request("GET", "/free-scanner.html")
+        self.assertEqual(status, 200)
+        self.assertIn(b'id="free-scanner-form"', body)
+        self.assertIn(self.config.documentation.encode(), headers["Content-Security-Policy"].encode())
+
+    def test_scanner_pages_are_immediate_and_do_not_route_through_customer_portal(self):
+        for path, form_text in (
+            ("/free-scanner.html", b"Start a metadata-only assessment"),
+            ("/free-scanner-fr.html", b"Demarrer une evaluation de metadonnees"),
+        ):
+            status, _, body = self.request("GET", path)
+            self.assertEqual(status, 200)
+            self.assertIn(b'id="scanner-status"', body)
+            self.assertIn(b'free-scanner.js', body)
+            self.assertIn(form_text, body)
+            self.assertNotIn(b"portal.dunavryn.com", body)
 
     def test_environment_and_indexing_policy(self):
         status, headers, body = self.request("GET", "/health")

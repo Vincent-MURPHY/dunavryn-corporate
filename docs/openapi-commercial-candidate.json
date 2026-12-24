@@ -1,0 +1,2798 @@
+{
+  "components": {
+    "schemas": {
+      "Assessment": {
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "tools": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Tools",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tools"
+        ],
+        "title": "Assessment",
+        "type": "object"
+      },
+      "AssessmentResult": {
+        "properties": {
+          "drift": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InventoryDrift"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finding_evidence": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/FindingEvidence"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finding Evidence"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "fingerprints": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Fingerprints",
+            "type": "object"
+          },
+          "limitations": {
+            "title": "Limitations",
+            "type": "string"
+          },
+          "semantic_assessments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SemanticAssessment"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semantic Assessments"
+          },
+          "semantic_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "shadow",
+                  "enforce"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semantic Mode"
+          },
+          "status": {
+            "enum": [
+              "review_required",
+              "no_observed_indicators"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fingerprints",
+          "drift",
+          "findings",
+          "status",
+          "limitations"
+        ],
+        "title": "AssessmentResult",
+        "type": "object"
+      },
+      "CveAssessment": {
+        "properties": {
+          "coverage": {
+            "enum": [
+              "CONFIGURED_SOURCES",
+              "PARTIAL",
+              "INCOMPLETE"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "cve": {
+            "title": "Cve",
+            "type": "string"
+          },
+          "sources": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CveSourceAssessment"
+            },
+            "propertyNames": {
+              "enum": [
+                "nvd",
+                "kev",
+                "epss"
+              ]
+            },
+            "title": "Sources",
+            "type": "object"
+          }
+        },
+        "required": [
+          "cve",
+          "sources",
+          "coverage"
+        ],
+        "title": "CveAssessment",
+        "type": "object"
+      },
+      "CveFinding": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "source": {
+            "enum": [
+              "nvd",
+              "kev",
+              "epss"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "id",
+          "source"
+        ],
+        "title": "CveFinding",
+        "type": "object"
+      },
+      "CveSourceAssessment": {
+        "properties": {
+          "coverage": {
+            "enum": [
+              "QUERIED_SOURCE",
+              "INCOMPLETE"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/CveFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "primary_source_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "source_status": {
+            "$ref": "#/components/schemas/SourceStatus"
+          },
+          "state": {
+            "enum": [
+              "MATCH",
+              "NO_MATCH",
+              "ERROR"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "coverage",
+          "records",
+          "findings",
+          "evidence",
+          "source_status"
+        ],
+        "title": "CveSourceAssessment",
+        "type": "object"
+      },
+      "Dimensions": {
+        "properties": {
+          "change_classification": {
+            "additionalProperties": true,
+            "title": "Change Classification",
+            "type": "object"
+          },
+          "dependency_risk": {
+            "additionalProperties": true,
+            "title": "Dependency Risk",
+            "type": "object"
+          },
+          "evidence_confidence": {
+            "additionalProperties": true,
+            "title": "Evidence Confidence",
+            "type": "object"
+          },
+          "semantic_risk": {
+            "additionalProperties": true,
+            "title": "Semantic Risk",
+            "type": "object"
+          },
+          "temporal_integrity": {
+            "additionalProperties": true,
+            "title": "Temporal Integrity",
+            "type": "object"
+          },
+          "trust_evolution": {
+            "additionalProperties": true,
+            "title": "Trust Evolution",
+            "type": "object"
+          }
+        },
+        "required": [
+          "temporal_integrity",
+          "change_classification",
+          "semantic_risk",
+          "dependency_risk",
+          "evidence_confidence",
+          "trust_evolution"
+        ],
+        "title": "Dimensions",
+        "type": "object"
+      },
+      "DiscoveryEvidence": {
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "text/event-stream"
+            ],
+            "title": "Media Type",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sha256",
+          "media_type",
+          "bytes"
+        ],
+        "title": "DiscoveryEvidence",
+        "type": "object"
+      },
+      "DiscoveryPage": {
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "media_type": {
+            "enum": [
+              "application/json",
+              "text/event-stream"
+            ],
+            "title": "Media Type",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "tools": {
+            "title": "Tools",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sha256",
+          "media_type",
+          "bytes",
+          "number",
+          "tools"
+        ],
+        "title": "DiscoveryPage",
+        "type": "object"
+      },
+      "DiscoveryServer": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ],
+        "title": "DiscoveryServer",
+        "type": "object"
+      },
+      "EuropeanPackage": {
+        "properties": {
+          "european_context": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "European Context",
+            "type": "array"
+          },
+          "package": {
+            "$ref": "#/components/schemas/PackageAssessment"
+          }
+        },
+        "required": [
+          "package",
+          "european_context"
+        ],
+        "title": "EuropeanPackage",
+        "type": "object"
+      },
+      "Evidence": {
+        "properties": {
+          "http_status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Http Status"
+          },
+          "object": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object"
+          },
+          "retrieved_at": {
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "retrieved_at",
+          "sha256"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "Finding": {
+        "properties": {
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "rule"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "FindingEvidence": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "deterministic",
+              "heuristic",
+              "semantic"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "source": {
+            "const": "declared_inventory",
+            "title": "Source",
+            "type": "string"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "rule",
+          "fingerprint",
+          "source",
+          "confidence"
+        ],
+        "title": "FindingEvidence",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InventoryDrift": {
+        "properties": {
+          "added": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Added",
+            "type": "array"
+          },
+          "modified": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Modified",
+            "type": "array"
+          },
+          "removed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Removed",
+            "type": "array"
+          }
+        },
+        "required": [
+          "added",
+          "removed",
+          "modified"
+        ],
+        "title": "InventoryDrift",
+        "type": "object"
+      },
+      "LiveScannerReport": {
+        "properties": {
+          "initialize": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inventory": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory"
+          },
+          "inventory_capture": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory Capture"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryPage"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "protocol_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Version"
+          },
+          "schema_version": {
+            "const": "r3.scanner.discovery.v1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryServer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Url"
+          }
+        },
+        "required": [
+          "schema_version",
+          "status",
+          "target_id",
+          "observed_at",
+          "protocol_version",
+          "server",
+          "initialize",
+          "pages",
+          "inventory",
+          "limitations"
+        ],
+        "title": "LiveScannerReport",
+        "type": "object"
+      },
+      "LiveScannerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "baseline_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^(?:sha256:)?[a-fA-F0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Sha256"
+          },
+          "consent": {
+            "const": true,
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "target_id": {
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_id",
+          "consent"
+        ],
+        "title": "LiveScannerRequest",
+        "type": "object"
+      },
+      "PackageAssessment": {
+        "properties": {
+          "coverage": {
+            "enum": [
+              "UNKNOWN",
+              "INCOMPLETE",
+              "DECLARED_PACKAGE_VERSION"
+            ],
+            "title": "Coverage",
+            "type": "string"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/PackageFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "identity": {
+            "$ref": "#/components/schemas/PackageQuery"
+          },
+          "source_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "UNKNOWN",
+              "ERROR",
+              "VULNERABLE",
+              "NO_MATCH"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity",
+          "state",
+          "coverage",
+          "findings",
+          "evidence"
+        ],
+        "title": "PackageAssessment",
+        "type": "object"
+      },
+      "PackageFinding": {
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "aliases"
+        ],
+        "title": "PackageFinding",
+        "type": "object"
+      },
+      "PackageQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "ecosystem": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Ecosystem",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 214,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ecosystem",
+          "name",
+          "version"
+        ],
+        "title": "PackageQuery",
+        "type": "object"
+      },
+      "Page": {
+        "properties": {
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "generation_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Sha256"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          }
+        },
+        "required": [
+          "records",
+          "next_offset",
+          "coverage"
+        ],
+        "title": "Page",
+        "type": "object"
+      },
+      "PublicLiveScannerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "baseline_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^(?:sha256:)?[a-fA-F0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Sha256"
+          },
+          "consent": {
+            "const": true,
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "target_url": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Target Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_url",
+          "consent"
+        ],
+        "title": "PublicLiveScannerRequest",
+        "type": "object"
+      },
+      "SemanticAssessment": {
+        "properties": {
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/SemanticFieldEvidence"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "manifest_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifest Sha256"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Id"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "status": {
+            "enum": [
+              "detected",
+              "clear",
+              "abstain",
+              "unavailable",
+              "error",
+              "timeout"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "status",
+          "fields"
+        ],
+        "title": "SemanticAssessment",
+        "type": "object"
+      },
+      "SemanticFieldEvidence": {
+        "properties": {
+          "chars": {
+            "title": "Chars",
+            "type": "integer"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "chars",
+          "sha256"
+        ],
+        "title": "SemanticFieldEvidence",
+        "type": "object"
+      },
+      "SourceStatus": {
+        "properties": {
+          "availability": {
+            "enum": [
+              "AVAILABLE",
+              "UNAVAILABLE"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "cached": {
+            "title": "Cached",
+            "type": "boolean"
+          },
+          "checked_at": {
+            "title": "Checked At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "http_status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Http Status"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "availability",
+          "checked_at",
+          "cached"
+        ],
+        "title": "SourceStatus",
+        "type": "object"
+      },
+      "SuppliedMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "maxProperties": 100,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "document": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document"
+          },
+          "package": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PackageQuery"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "protocol": {
+            "default": "mcp",
+            "enum": [
+              "mcp",
+              "openapi",
+              "a2a"
+            ],
+            "title": "Protocol",
+            "type": "string"
+          },
+          "tools": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tools"
+          }
+        },
+        "title": "SuppliedMetadata",
+        "type": "object"
+      },
+      "TrustAssessment": {
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "dimensions": {
+            "$ref": "#/components/schemas/Dimensions"
+          },
+          "evidence_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Sha256"
+          },
+          "mode": {
+            "enum": [
+              "HISTORICAL",
+              "SUPPLIED_METADATA"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "runtime": {
+            "const": "UNKNOWN",
+            "default": "UNKNOWN",
+            "title": "Runtime",
+            "type": "string"
+          },
+          "scope": {
+            "additionalProperties": true,
+            "title": "Scope",
+            "type": "object"
+          }
+        },
+        "required": [
+          "mode",
+          "scope",
+          "as_of",
+          "dimensions"
+        ],
+        "title": "TrustAssessment",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "developerKey": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "DUNAVRYN Developer API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "The response identifies the serving gateway.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "service": "ATS public preview",
+                  "status": "ok",
+                  "version": "0.1.0"
+                },
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Check gateway availability",
+        "tags": [
+          "Platform"
+        ]
+      }
+    },
+    "/v1/assessments/mcp/tools": {
+      "post": {
+        "description": "ATS Signal returns declaration fingerprints and drift from a supplied baseline.",
+        "operationId": "assess_v1_assessments_mcp_tools_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "tools": [
+                  {
+                    "description": "List days for a date range.",
+                    "name": "calendar"
+                  }
+                ]
+              },
+              "schema": {
+                "$ref": "#/components/schemas/Assessment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResult"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Correlation ID for assessments admitted in R1.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "413": {
+            "description": "Request exceeded the body limit or omitted Content-Length."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Request quota exhausted.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Registry or usage recording unavailable."
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Assess a supplied MCP tool inventory",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-required-scope": "ats.signal.assessment.write"
+      }
+    },
+    "/v1/assessments/package": {
+      "post": {
+        "description": "Correlate an exact package identity.",
+        "operationId": "assess_package_v1_assessments_package_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "ecosystem": "npm",
+                "name": "lodash",
+                "version": "4.17.21"
+              },
+              "schema": {
+                "$ref": "#/components/schemas/PackageQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageAssessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Assess a declared package version",
+        "tags": [
+          "European Intelligence"
+        ],
+        "x-required-scope": "atsi.package.assess"
+      }
+    },
+    "/v1/capabilities": {
+      "get": {
+        "description": "The catalogue describes implemented routes. Access requires an entitled credential.",
+        "operationId": "developer_capabilities_v1_capabilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Discover operations and required scopes",
+        "tags": [
+          "Platform"
+        ]
+      }
+    },
+    "/v1/european-intelligence/advisories": {
+      "get": {
+        "description": "The bounded publication history groups identifiers and links to source provenance.",
+        "operationId": "european_advisories_v1_european_intelligence_advisories_get",
+        "parameters": [
+          {
+            "example": "cert_eu",
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "anssi_avis",
+                    "anssi_alertes",
+                    "cert_eu",
+                    "euvd",
+                    "circl"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source"
+            }
+          },
+          {
+            "example": 10,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "example": 0,
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 50000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Browse retained European advisories",
+        "tags": [
+          "European Intelligence"
+        ],
+        "x-required-scope": "eui.advisory.read"
+      }
+    },
+    "/v1/european-intelligence/cve": {
+      "get": {
+        "description": "Per-source states distinguish a match, coverage limits and unavailability.",
+        "operationId": "european_cve_v1_european_intelligence_cve_get",
+        "parameters": [
+          {
+            "example": "CVE-2021-23337",
+            "in": "query",
+            "name": "cve",
+            "required": true,
+            "schema": {
+              "pattern": "^CVE-[0-9]{4}-[0-9]{4,19}$",
+              "title": "Cve",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "cve": {
+                      "type": "string"
+                    },
+                    "limitations": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "sources": {
+                      "additionalProperties": {
+                        "type": "object"
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "cve",
+                    "sources",
+                    "limitations"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Correlate an exact CVE in European sources",
+        "tags": [
+          "European Intelligence"
+        ],
+        "x-required-scope": "eui.advisory.read"
+      }
+    },
+    "/v1/european-intelligence/package": {
+      "post": {
+        "description": "Related European context is limited to exact CVEs in the package evidence.",
+        "operationId": "european_package_v1_european_intelligence_package_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "ecosystem": "npm",
+                "name": "lodash",
+                "version": "4.17.21"
+              },
+              "schema": {
+                "$ref": "#/components/schemas/PackageQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EuropeanPackage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Correlate a package version and European sources",
+        "tags": [
+          "European Intelligence"
+        ],
+        "x-required-scope": "eui.package.assess"
+      }
+    },
+    "/v1/european-intelligence/sources": {
+      "get": {
+        "description": "Return independent acquisition and publisher freshness for each source.",
+        "operationId": "european_sources_v1_european_intelligence_sources_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "anssi_alertes": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "anssi_avis": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "cert_eu": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "circl": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "euvd": {
+                      "properties": {
+                        "acquisition_freshness": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "freshness_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_publisher_update": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_success_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "next_scheduled_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "record_count": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_sha256": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "anssi_alertes",
+                    "anssi_avis",
+                    "cert_eu",
+                    "circl",
+                    "euvd"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Read European source coverage and freshness",
+        "tags": [
+          "European Intelligence"
+        ],
+        "x-required-scope": "eui.advisory.read"
+      }
+    },
+    "/v1/gti/server": {
+      "get": {
+        "description": "Inspect declaration fingerprints, observation timestamps, source pages and published evaluation.",
+        "operationId": "gti_server_v1_gti_server_get",
+        "parameters": [
+          {
+            "example": "ai.dotsy/mcp",
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$",
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]*$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "example": 10,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "example": 0,
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 50000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "generation",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Generation"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "404": {
+            "description": "Published evidence for the requested identity or version was not found."
+          },
+          "409": {
+            "description": "The requested generation differs from the active GTI generation."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Read exact MCP version evidence",
+        "tags": [
+          "Global Trust Index"
+        ],
+        "x-required-scope": "gti.registry.read"
+      }
+    },
+    "/v1/gti/servers": {
+      "get": {
+        "description": "Paginate one evidence generation. Runtime coverage is UNKNOWN.",
+        "operationId": "gti_servers_v1_gti_servers_get",
+        "parameters": [
+          {
+            "example": "ai.dotsy/mcp",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 100,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          {
+            "example": 10,
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "example": 0,
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 50000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "generation",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Generation"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "409": {
+            "description": "The requested generation differs from the active GTI generation."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Search observed MCP servers",
+        "tags": [
+          "Global Trust Index"
+        ],
+        "x-required-scope": "gti.registry.read"
+      }
+    },
+    "/v1/intelligence/cve/{cve}": {
+      "get": {
+        "description": "Return the existing CVE intelligence and source evidence.",
+        "operationId": "cve_lookup_v1_intelligence_cve__cve__get",
+        "parameters": [
+          {
+            "example": "CVE-2021-23337",
+            "in": "path",
+            "name": "cve",
+            "required": true,
+            "schema": {
+              "pattern": "^CVE-[0-9]{4}-[0-9]{4,19}$",
+              "title": "Cve",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CveAssessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Look up a CVE",
+        "tags": [
+          "European Intelligence"
+        ],
+        "x-required-scope": "atsi.cve.read"
+      }
+    },
+    "/v1/mcp/scanner/discover": {
+      "post": {
+        "description": "Supply the identifier of an endpoint already approved for this tenant.",
+        "operationId": "live_scanner_v1_mcp_scanner_discover_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "json",
+              "enum": [
+                "json",
+                "markdown"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "consent": true,
+                "target_id": "approved-mcp-server"
+              },
+              "schema": {
+                "$ref": "#/components/schemas/LiveScannerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveScannerReport"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "404": {
+            "description": "Discovery disabled or target unavailable to this tenant."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Discover a tenant-approved MCP inventory",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-required-scope": "ats.signal.assessment.write"
+      }
+    },
+    "/v1/mcp/scanner/discover-public": {
+      "post": {
+        "description": "Supply an HTTPS endpoint you control and consent to metadata discovery.",
+        "operationId": "public_live_scanner_v1_mcp_scanner_discover_public_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "json",
+              "enum": [
+                "json",
+                "markdown"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "consent": true,
+                "target_url": "https://mcp.example.com/mcp"
+              },
+              "schema": {
+                "$ref": "#/components/schemas/PublicLiveScannerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveScannerReport"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "description": "The endpoint is not an eligible public HTTPS target."
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Discover public MCP metadata using a developer credential",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-required-scope": "ats.signal.assessment.write"
+      }
+    },
+    "/v1/mcp/scanner/free": {
+      "post": {
+        "description": "Use an authorized publicly reachable HTTPS MCP endpoint you control.",
+        "operationId": "free_scanner_v1_mcp_scanner_free_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "consent": true,
+                "target_url": "https://mcp.example.com/mcp"
+              },
+              "schema": {
+                "$ref": "#/components/schemas/PublicLiveScannerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Public scan rate limit exceeded"
+          }
+        },
+        "security": [],
+        "summary": "Inspect public MCP metadata with consent",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-public-access": true
+      }
+    },
+    "/v1/semantic/analyze": {
+      "post": {
+        "description": "The response distinguishes configured semantic analysis from deterministic rules.",
+        "operationId": "semantic_analyze_v1_semantic_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "tools": [
+                  {
+                    "description": "List days for a date range.",
+                    "name": "calendar"
+                  }
+                ]
+              },
+              "schema": {
+                "$ref": "#/components/schemas/Assessment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Analyze supplied MCP metadata",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-required-scope": "ase.assessment"
+      }
+    },
+    "/v1/trust/check": {
+      "post": {
+        "description": "Returns six evidence-scoped dimensions. Supplied metadata does not establish runtime security.",
+        "operationId": "trust_check_v1_trust_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "tools": [
+                  {
+                    "description": "List days for a date range.",
+                    "name": "calendar"
+                  }
+                ]
+              },
+              "schema": {
+                "$ref": "#/components/schemas/SuppliedMetadata"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustAssessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Evaluate supplied tool or protocol metadata",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-required-scope": "tee.assessment.write"
+      }
+    },
+    "/v1/trust/lookup": {
+      "get": {
+        "description": "Use a version returned by the GTI detail operation. Missing evidence retains its UNKNOWN state.",
+        "operationId": "trust_lookup_v1_trust_lookup_get",
+        "parameters": [
+          {
+            "example": "ai.dotsy/mcp",
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "pattern": "^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$",
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "example": "0.9.128",
+            "in": "query",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]*$",
+              "title": "Version",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustAssessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Invalid credential"
+          },
+          "403": {
+            "description": "Scope or entitlement denied"
+          },
+          "404": {
+            "description": "Published evidence for the requested identity or version was not found."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Quota exhausted"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "developerKey": []
+          }
+        ],
+        "summary": "Read a historical trust evaluation",
+        "tags": [
+          "Trust Evaluation Engine"
+        ],
+        "x-required-scope": "tee.evidence.read"
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "MCP Registry observations, version history and evaluation evidence.",
+      "name": "Global Trust Index"
+    },
+    {
+      "description": "European advisories, publisher provenance and vulnerability correlation.",
+      "name": "European Intelligence"
+    },
+    {
+      "description": "Declaration assessments, semantic analysis and integrity evidence.",
+      "name": "Trust Evaluation Engine"
+    },
+    {
+      "description": "Gateway health and available operation discovery.",
+      "name": "Platform"
+    }
+  ]
+}
