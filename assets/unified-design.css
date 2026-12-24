@@ -1,0 +1,37 @@
+/* Shared corporate identity for specialised public interfaces. */
+:is(.unified-docs,.unified-secondary) > header nav > a:not(.brand) {color:var(--navy);font-weight:600;}
+:is(.unified-docs,.unified-secondary) > header nav {flex-wrap:wrap;gap:12px;}
+:is(.unified-docs,.unified-secondary) main :is(h1,h2,h3) {overflow-wrap:anywhere;}
+:is(.unified-docs,.unified-secondary) main :is(h1,h2,h3) {scroll-margin-top:110px;}
+.unified-docs:not(.lab) main h1 {font-size:clamp(32px,4vw,54px)!important;}
+.unified-docs:not(.lab) main h2 {font-size:clamp(24px,2.6vw,34px)!important;}
+.unified-docs .api-layout {grid-template-columns:minmax(155px,.8fr) minmax(0,2.4fr) minmax(190px,1fr);}
+.unified-docs .api-layout > * {min-width:0;}
+.unified-docs :is(.api-index,.dev-panel,.api-layout aside) {background:#f7f9fd;border:1px solid #e4eaf3;border-radius:14px;padding:clamp(14px,2vw,24px);}
+.unified-docs .api-index a {color:#344967;}
+.unified-docs .api-operation-list li {padding:8px 0;border-bottom:1px solid #e4eaf3;}
+.unified-docs main pre:not(#swagger-ui pre),.unified-secondary main pre {background:#102749;color:#e5edff;border-radius:12px;padding:16px;overflow:auto;}
+.unified-docs main pre:not(#swagger-ui pre) code,.unified-secondary main pre code {color:inherit;background:transparent;}
+.unified-docs main :is(table,th,td) {border-color:#dce4ef;}
+.unified-docs main th {background:#edf1ff;color:#102749;}
+.unified-docs main table {max-width:100%;overflow-wrap:anywhere;}
+.unified-docs .dev-panel :is(button,select),.unified-secondary .reg-card :is(input[type=text],input[type=email],fieldset) {border-color:#aab8cc;border-radius:8px;}
+.unified-docs .dev-panel button:not(:disabled),.unified-secondary .reg-card button:not(:disabled) {background:#102749;color:white;border-radius:24px;}
+.unified-secondary .reg-card input:focus {outline-color:#405ac9;}
+.unified-secondary .reg-card .option input {accent-color:#405ac9;}
+.unified-secondary :is(.reg-layout p,.reg-card .small) {color:#526581;}
+.unified-secondary :is(.evidence,.av-card,.reg-card,.testpanel) {border:1px solid #dce4ef;border-radius:14px;background:#f7f9fd;}
+.unified-secondary .labtabs a {color:#405ac9;}
+.unified-secondary .utility {background:#f5f7fc;color:#344967;}
+.unified-secondary main .forest :is(h1,h2,h3,h4) {color:#fff;}
+.unified-docs #swagger-ui .information-container {background:#f7f9fd;border:1px solid #dce4ef;border-radius:14px;}
+.unified-docs #swagger-ui .info .title {color:#102749;font-family:inherit;font-weight:700;font-size:clamp(26px,3vw,40px);}
+.unified-docs #swagger-ui .info .title small {background:#edf1ff;color:#102749;border-color:#dce4ef;border-radius:4px;}
+.unified-docs #swagger-ui .opblock {border-radius:10px;box-shadow:none;}
+.unified-docs #swagger-ui .opblock-tag {color:#102749;font-family:inherit;}
+.unified-docs #swagger-ui .opblock-summary-path {overflow-wrap:anywhere;}
+.unified-docs #swagger-ui .opblock-summary-method {border-radius:6px;}
+.unified-docs #swagger-ui .wrapper {max-width:100%;}
+:is(.unified-docs,.unified-secondary) :focus-visible {outline:2px solid #405ac9;outline-offset:3px;}
+@media(max-width:920px){.unified-docs .api-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.unified-docs .api-index{grid-column:1/-1}}
+@media(max-width:660px){.unified-docs .api-layout{grid-template-columns:minmax(0,1fr)}.unified-docs main table{display:block;overflow-x:auto}.unified-docs #swagger-ui .opblock-summary{flex-wrap:wrap}}
