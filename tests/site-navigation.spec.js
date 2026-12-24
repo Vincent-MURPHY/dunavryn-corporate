@@ -453,8 +453,8 @@ for (const suffix of ['', '-fr']) {
     await expect(archive.locator('p').first()).toBeHidden();
     await expect(page.locator('main').locator('p:visible').filter({hasText: /144|v0\.3\.0/})).toHaveCount(0);
     await archive.locator('summary').click();
-    await expect(archive.locator('p').first()).toContainText('144');
-    await expect(archive.locator('a[href*="46310377579"]')).toBeVisible();
+    await expect(archive.locator('p').first()).toContainText(suffix ? 'métadonnées déclarées' : 'declared metadata');
+    await expect(archive.locator('a[href*="evidence-centre"]')).toBeVisible();
     await page.goto(base + '/observatory' + suffix + '.html');
     await expect(page.locator('#coverage-explorer')).toBeVisible();
   });
