@@ -26,7 +26,7 @@
 .unified-secondary main .forest :is(h1,h2,h3,h4) {color:#fff;}
 .unified-docs #swagger-ui .information-container {background:#f7f9fd;border:1px solid #dce4ef;border-radius:14px;}
 .unified-docs #swagger-ui .info .title {color:#102749;font-family:inherit;font-weight:700;font-size:clamp(26px,3vw,40px);}
-.unified-docs #swagger-ui .info .title small {background:#edf1ff;color:#102749;border-color:#dce4ef;border-radius:8px;}
+.unified-docs #swagger-ui .info .title small {background:#edf1ff;color:#102749;border-color:#dce4ef;border-radius:4px;}
 .unified-docs #swagger-ui .opblock {border-radius:10px;box-shadow:none;}
 .unified-docs #swagger-ui .opblock-tag {color:#102749;font-family:inherit;}
 .unified-docs #swagger-ui .opblock-summary-path {overflow-wrap:anywhere;}
