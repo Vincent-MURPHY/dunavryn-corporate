@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+<defs>
+<radialGradient id="space">
+<stop stop-color="#463477"/>
+<stop offset="1" stop-color="#0a1128"/>
+</radialGradient>
+<linearGradient id="gold" x2="1" y2="1">
+<stop stop-color="#ffe4ba"/>
+<stop offset="1" stop-color="#ae8266"/>
+</linearGradient>
+</defs>
+<rect width="360" height="200" rx="12" fill="url(#space)"/>
+<g fill="#c6d3ff">
+<circle cx="18" cy="24" r="1"/>
+<circle cx="98" cy="12" r="1"/>
+<circle cx="192" cy="31" r="1"/>
+<circle cx="326" cy="100" r="1"/>
+</g>
+<circle cx="290" cy="43" r="26" fill="#8c75c1"/>
+<ellipse cx="290" cy="43" rx="43" ry="7" transform="rotate(-25 290 43)" stroke="#eac38b" fill="none"/>
+<path d="M22 135 H220 L270 165 H72Z" fill="#615275"/>
+<path d="M48 72 H218 V132 H48Z" fill="url(#gold)"/>
+<path d="M218 72 L242 86 V146 L218 132Z" fill="#806b86"/>
+<path d="M34 72 L133 37 232 72Z" fill="#f3d7ab"/>
+<rect x="57" y="79" width="152" height="20" rx="2" fill="#242640"/>
+<text x="133" y="88" text-anchor="middle" fill="#eac38b" font-size="7.5">THE GREAT NATIONAL BANK</text>
+<text x="133" y="96" text-anchor="middle" fill="#eac38b" font-size="7">PLANET YWH</text>
+<g fill="#f3d7ab">
+<rect x="60" y="104" width="10" height="28"/>
+<rect x="82" y="104" width="10" height="28"/>
+<rect x="174" y="104" width="10" height="28"/>
+<rect x="196" y="104" width="10" height="28"/>
+</g>
+<path d="M119 132 V116 Q133 96 147 116 V132Z" fill="#252641"/>
+<g transform="translate(82 163)">
+<rect x="-18" y="-18" width="36" height="23" rx="9" fill="#b5c6e8"/>
+<rect x="-13" y="-13" width="26" height="14" rx="5" fill="#151d36"/>
+<circle cx="-6" cy="-6" r="2.5" fill="#eac38b"/>
+<circle cx="6" cy="-6" r="2.5" fill="#eac38b"/>
+<rect x="-10" y="8" width="20" height="16" rx="6" fill="#b5c6e8"/>
+</g>
+<g transform="translate(172 163)">
+<rect x="-18" y="-18" width="36" height="23" rx="9" fill="#b99ae9"/>
+<rect x="-13" y="-13" width="26" height="14" rx="5" fill="#151d36"/>
+<circle cx="-6" cy="-6" r="2.5" fill="#eac38b"/>
+<circle cx="6" cy="-6" r="2.5" fill="#eac38b"/>
+<rect x="-10" y="8" width="20" height="16" rx="6" fill="#b99ae9"/>
+</g>
+<g transform="translate(270 104) scale(.4)">
+<rect width="160" height="160" rx="18" fill="#07111f"/>
+<path d="M25 29H83C120 29 142 51 142 80S120 131 83 131H35L62 110H83C107 110 121 97 121 80S107 50 83 50H48Z" fill="#e9eef5"/>
+<path d="M15 139 57 65H89L40 119Z" fill="#159eea"/>
+</g>
+</svg>
