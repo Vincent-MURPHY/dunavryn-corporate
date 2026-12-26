@@ -13,10 +13,8 @@ DATA = ROOT / "assets/data/global-metrics.json"
 PAGES = tuple(f"{name}{suffix}.html" for name in
               ("index", "global-trust-index", "observatory", "ats-signal")
               for suffix in ("", "-fr"))
-EXPLORER = "assets/redesign-explorers.js"
 KEYS = frozenset(["web_records_processed","mcp_declarations","mcp_tool_listings","python_candidates","python_metadata","python_release_versions"])
 HTML = re.compile(r"<!--metric:([a-z_]+):([a-z_]+)-->([^<]*)<!--/metric-->")
-JS = re.compile(r"/\*metric:([a-z_]+)\*/\d+/\*/metric\*/")
 MONTHS_FR = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 MONTHS_EN = "January February March April May June July August September October November December".split()
 
@@ -77,23 +75,16 @@ def render_page(source, day, metrics, fr):
                   lambda m: m[1]+day.isoformat()+m[2], rendered)
 
 
-def render_explorer(source, metrics):
-    rendered, n = JS.subn(lambda m: f"/*metric:{m[1]}*/{metrics[m[1]]}/*/metric*/", source)
-    if n == 0 or n != source.count("/*metric:"):
-        raise ValueError("Missing or malformed explorer metric markers")
-    return rendered
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Reject stale generated HTML and JS")
+    parser.add_argument("--check", action="store_true", help="Reject stale generated HTML")
     args = parser.parse_args()
     day, metrics = read_public_snapshot()
     changes = {}
-    for name in PAGES + (EXPLORER,):
+    for name in PAGES:
         path = ROOT / name
         before = path.read_text(encoding="utf-8")
-        after = render_explorer(before, metrics) if name == EXPLORER else render_page(before, day, metrics, name.endswith("-fr.html"))
+        after = render_page(before, day, metrics, name.endswith("-fr.html"))
         if before != after:
             changes[path] = after
     if args.check:
