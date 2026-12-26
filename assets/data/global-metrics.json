@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checkpoint_date": "2026-12-26",
   "metrics": {
-    "web_records_processed": 19187882136,
+    "web_records_processed": 20007252664,
     "mcp_declarations": 390780,
     "mcp_tool_listings": 1012414,
     "python_candidates": 25096,
