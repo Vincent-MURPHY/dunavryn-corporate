@@ -1,4 +1,6 @@
 import unittest
+import subprocess
+import sys
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -129,6 +131,12 @@ class SiteRegressionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = html_pages()
         cls.documents = {path: parse_page(path) for path in cls.pages}
+
+    def test_public_discovery_callouts_match_canonical_snapshot(self):
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts/render-global-metrics.py"), "--check"],
+            cwd=ROOT, check=True
+        )
 
     def test_documents_have_language_title_and_accessible_images_and_controls(self):
         for path, document in self.documents.items():
