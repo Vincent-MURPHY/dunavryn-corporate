@@ -138,6 +138,20 @@ class SiteRegressionTests(unittest.TestCase):
             cwd=ROOT, check=True
         )
 
+    def test_observatory_contains_current_metrics_without_historical_study(self):
+        for suffix, date_label in (("", "29 NOVEMBER 2026"), ("-fr", "29 NOVEMBRE 2026")):
+            observatory = (ROOT / f"observatory{suffix}.html").read_text(encoding="utf-8")
+            research = (ROOT / f"research{suffix}.html").read_text(encoding="utf-8")
+            self.assertNotIn("redesign-explorers.js", observatory)
+            self.assertNotIn('id="registry-evidence"', observatory)
+            self.assertNotIn(date_label.lower(), observatory.lower())
+            self.assertIn('id="gti-global-discovery"', observatory)
+            self.assertIn('id="registry-evidence"', research)
+            self.assertIn(date_label, research)
+        explorers = (ROOT / "assets/redesign-explorers.js").read_text(encoding="utf-8")
+        self.assertNotIn("coverage-explorer", explorers)
+        self.assertNotIn("observatory: coverage", explorers)
+
     def test_public_discovery_has_no_legacy_targets_or_catalogue(self):
         for page in ("index.html", "index-fr.html", "global-trust-index.html",
                      "global-trust-index-fr.html", "observatory.html", "observatory-fr.html",
