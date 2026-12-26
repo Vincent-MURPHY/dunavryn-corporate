@@ -138,6 +138,23 @@ class SiteRegressionTests(unittest.TestCase):
             cwd=ROOT, check=True
         )
 
+    def test_public_discovery_has_no_legacy_targets_or_catalogue(self):
+        for page in ("index.html", "index-fr.html", "global-trust-index.html",
+                     "global-trust-index-fr.html", "observatory.html", "observatory-fr.html",
+                     "ats-signal.html", "ats-signal-fr.html"):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertNotIn("metric:coverage_target", source)
+            self.assertNotIn("metric:mcp_candidate_endpoints", source)
+            self.assertNotIn("metric:historical_server_listings", source)
+            self.assertNotIn("metric:combined_mcp_discovery", source)
+            self.assertNotIn("metric:official_registry_versions", source)
+            if page.startswith("global-trust-index"):
+                self.assertNotIn('id="gti-query"', source)
+                self.assertNotIn('id="gti-results"', source)
+                self.assertNotIn('gti-registry-snapshot-', source)
+                self.assertIn('id="gti-freshness"', source)
+                self.assertIn("assets/gti-evidence-freshness.js", source)
+
     def test_documents_have_language_title_and_accessible_images_and_controls(self):
         for path, document in self.documents.items():
             with self.subTest(page=path.relative_to(ROOT)):

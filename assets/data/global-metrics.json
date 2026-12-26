@@ -1,27 +1,12 @@
 {
   "schema_version": 1,
-  "checkpoint_date": "2026-12-25",
+  "checkpoint_date": "2026-12-26",
   "metrics": {
-    "web_records_processed": 15410264343,
-    "mcp_declarations": 237510,
-    "retained_observations": 390393,
+    "web_records_processed": 19187882136,
+    "mcp_declarations": 390780,
     "mcp_tool_listings": 1012414,
-    "previous_mcp_server_listings": 176427,
-    "combined_mcp_discovery": 342249,
-    "mcp_candidate_endpoints": 289832,
-    "url_observations_floor": 10700000,
-    "ecosystem_entries_floor": 1400000,
-    "server_package_candidates_floor": 321000,
     "python_candidates": 25096,
     "python_metadata": 24696,
-    "python_release_versions": 160886,
-    "official_registry_versions": 390325,
-    "historical_registry_names": 103906,
-    "historical_server_listings": 255452,
-    "remote_connector_listings": 76394,
-    "official_package_fingerprints": 209340,
-    "official_remote_fingerprints": 84806,
-    "coverage_target": 500000000000,
-    "mcp_web_observations_approx": 342000
+    "python_release_versions": 160886
   }
 }
