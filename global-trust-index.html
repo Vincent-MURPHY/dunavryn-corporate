@@ -188,7 +188,35 @@
 }
 </style>
 
-<link rel="stylesheet" href="assets/visual-dev.css?v=2"><link rel="stylesheet" href="assets/visual-modern.css?v=3"><link rel="stylesheet" href="assets/visual-premium.css?v=4"><link rel="stylesheet" href="assets/visual-connected.css?v=5light"></head>
+<link rel="stylesheet" href="assets/visual-dev.css?v=2"><link rel="stylesheet" href="assets/visual-modern.css?v=3"><link rel="stylesheet" href="assets/visual-premium.css?v=4"><link rel="stylesheet" href="assets/visual-connected.css?v=5light">
+<style id="gti-evaluation-actions-style">
+.gti-evaluation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.gti-evaluation-actions > a {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.gti-evaluation-actions > .button {
+  white-space: normal;
+}
+.gti-evaluation-actions > a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .gti-evaluation-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+</style>
+</head>
 <body>
 <div class="utility"><div class="wrap">Dunavryn · European cybersecurity technology company <span>AI dependency security intelligence</span></div></div><header><nav class="wrap"><a class="brand" href="index.html"><img src="assets/dunavryn-mark.svg" alt="">DUNAVRYN</a><div class="links"><details><summary>Platform</summary><div><a href="signal.html">Agent Trust Signal</a><a href="how-it-works.html">How it works</a></div></details><details><summary>Solutions</summary><div><a href="solutions.html">Enterprise security</a><a href="business-value.html">Business value &amp; ROI</a></div></details><a href="technology.html">Technology</a><details><summary>Resources</summary><div><a href="observatory.html">Security observatory</a><a href="developers.html">Developers</a><a href="research.html">Research</a><a href="docs/index.html">API documentation</a><a href="docs/access.html">API access</a><a href="register/">Customer registration</a></div></details><details><summary>Company</summary><div><a href="company.html">About us</a><a href="investors.html">Investors</a></div></details></div><a class="navcta" href="developers.html">Build with us ↗</a><span class="lang-current" aria-current="true">EN</span><a class="lang-switch" href="global-trust-index-fr.html" lang="fr" hreflang="fr" aria-label="Français">FR</a></nav></header>
 <main class="gti">
@@ -203,7 +231,7 @@
 
 <section id="gti-global-discovery" aria-labelledby="global-discovery-title"><h2 id="global-discovery-title">Global agentic AI discovery intelligence</h2><p class="discovery-note">Snapshot: <!--metric:checkpoint_date:date-->26 December 2026<!--/metric--></p><div class="discovery-grid"><div class="discovery-metric"><strong><!--metric:web_records_processed:billion-->19.19B<!--/metric--></strong><span>Web records processed</span></div><div class="discovery-metric"><strong><!--metric:mcp_declarations:integer-->390,780<!--/metric--></strong><span>MCP declarations</span></div><div class="discovery-metric"><strong><!--metric:mcp_tool_listings:integer-->1,012,414<!--/metric--></strong><span>MCP tool listings</span></div></div><p class="discovery-note">Discovery observations. Counts may overlap. MCP declarations are not unique operational or security-validated servers.</p></section>
 
-  <section class="wrap section" aria-labelledby="gti-access-title"><h2 id="gti-access-title">Evaluate an MCP server</h2><p>Access available evidence by identity and version through the Global Trust Index API, or assess a public endpoint using the free MCP scanner.</p><a class="button" href="free-scanner.html">Open the free MCP scanner</a> <a href="docs/commercial-apis.html#global-trust-index-api">API documentation ↗</a></section>
+  <section class="wrap section" aria-labelledby="gti-access-title"><h2 id="gti-access-title">Evaluate an MCP server</h2><p>Access available evidence by identity and version through the Global Trust Index API, or assess a public endpoint using the free MCP scanner.</p><div class="gti-evaluation-actions"><a class="button" href="free-scanner.html">Open the free MCP scanner</a> <a href="docs/commercial-apis.html#global-trust-index-api">API documentation ↗</a></div></section>
   <section class="wrap gti-provenance" aria-labelledby="gti-source-title">
     <h2 id="gti-source-title">Source and methodology</h2>
 <p>Package discovery extends beyond MCP registry declarations. The PyPI inventory includes <!--metric:python_candidates:integer-->25,096<!--/metric--> Python package candidates and <!--metric:python_release_versions:integer-->160,886<!--/metric--> declared release versions. These observations are distinct from reviewed GTI entries and do not establish runtime availability or security status.</p>
