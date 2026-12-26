@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Global Trust Index | DUNAVRYN</title>
-  <meta name="description" content="Search public MCP Registry identities, compare observed versions and view available evaluation evidence.">
+  <meta name="description" content="Independent trust intelligence for MCP metadata and versions, with evidence available through the API.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DUNAVRYN">
   <meta property="og:title" content="Global Trust Index | DUNAVRYN">
-  <meta property="og:description" content="Search public MCP Registry identities, compare observed versions and view available evaluation evidence.">
+  <meta property="og:description" content="Independent trust intelligence for MCP metadata and versions, with evidence available through the API.">
   <meta property="og:url" content="https://dunavryn.com/global-trust-index.html">
   <link rel="canonical" href="https://dunavryn.com/global-trust-index.html">
   <link rel="alternate" hreflang="en" href="https://dunavryn.com/global-trust-index.html">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/site.css?v=ats-signal-hero">
   <link rel="stylesheet" href="assets/global-trust-index-v3-6deb17df819d431b154e28ffebac1c9e7fa8181c48110568155701c4261a2c4b.css">
   <script defer src="assets/navigation.js?v=7f555d686403"></script>
-  <script defer src="assets/global-trust-index-v3-bcef3ffc075d3f5ceff34295fe2f6969d45e52e8438f61cfe698487bac0d95e4.js"></script>
+  <script defer src="assets/gti-evidence-freshness.js"></script>
   <meta name="gti-release-key" content="bf9fd876f086f08cd6fbaecdc66f0434d7a6b76b07b2138a1b634329a3299acd">
 
 <style id="gti-discovery-style">
@@ -163,7 +163,7 @@
 }
 #gti-global-discovery .discovery-grid {
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
     margin: 12px 0 !important;
 }
@@ -183,7 +183,7 @@
 }
 @media (max-width: 700px) {
     #gti-global-discovery .discovery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
     }
 }
 </style>
@@ -195,47 +195,15 @@
   <section class="subhero">
     <div class="wrap">
       <h1>Global Trust Index</h1>
-      <p class="gti-intro">Search public MCP Registry identities, compare observed versions and view available evaluation evidence.</p>
-      <p class="gti-scope">Partial snapshot of the official MCP Registry. Indexed versions have verified metadata provenance. Reviewed versions also have linked evaluation evidence. Runtime security remains unknown.</p>
-      <div id="gti-freshness" role="status"><p class="gti-caption">Freshness status unavailable.</p></div>
+      <p class="gti-intro">Independent trust intelligence for MCP metadata and versions.</p>
+      <p class="gti-scope">Discovery, metadata provenance and security assessment are distinct scopes.</p>
+      
     </div>
   </section>
 
-<section id="gti-global-discovery"
-         aria-labelledby="global-discovery-title"><div id="discovery-snapshot-20261224"><p class="discovery-note"><strong>Global discovery intelligence — <!--metric:checkpoint_date:date-->26 December 2026<!--/metric--></strong> · <!--metric:web_records_processed:integer-->19,187,882,136<!--/metric--> records examined · <!--metric:retained_observations:integer-->390,393<!--/metric--> retained observations (25 December) · <!--metric:mcp_declarations:integer-->390,780<!--/metric--> MCP declarations (latest recorded count). Previous multi-source snapshot: <!--metric:previous_mcp_server_listings:integer-->176,427<!--/metric--> MCP server listings. Other indicators retain their reference snapshot.</p><div class="discovery-label">Discovery indicators · <!--metric:checkpoint_date:date-->26 December 2026<!--/metric--></div><div class="discovery-grid"><div class="discovery-metric"><strong><!--metric:mcp_declarations:integer-->390,780<!--/metric--></strong><span>MCP Declarations</span></div><div class="discovery-metric"><strong><!--metric:web_records_processed:billion-->19.19B<!--/metric--></strong><span>Web records processed</span></div><div class="discovery-metric"><strong><!--metric:mcp_tool_listings:integer-->1,012,414<!--/metric--></strong><span>MCP Tool Listings</span></div><div class="discovery-metric"><strong><!--metric:mcp_web_observations_approx:approx_thousand-->~342,000<!--/metric--></strong><span>MCP-related web observations</span></div><div class="discovery-metric"><strong><!--metric:mcp_candidate_endpoints:integer-->289,832<!--/metric--></strong><span>MCP candidate endpoints</span></div><div class="discovery-metric"><strong><!--metric:url_observations_floor:million_floor-->10.7M+<!--/metric--></strong><span>URL Observations</span></div></div><p class="discovery-note">Multi-source MCP server discovery. Counts may overlap. These figures do not represent unique operational or security-validated servers.</p></div>
-  <h2 id="global-discovery-title">Global MCP discovery coverage</h2>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div><div class="discovery-total"><!--metric:server_package_candidates_floor:thousand_floor-->321K+<!--/metric--></div>
-  <p class="discovery-subtitle">Server and package candidates</p></div><div><div class="discovery-total"><!--metric:web_records_processed:billion-->19.19B<!--/metric--></div><p class="discovery-subtitle">Web records processed</p></div></div>
-  <div class="discovery-grid">
-    <div class="discovery-metric"><strong><!--metric:historical_registry_names:integer-->103,906<!--/metric--></strong><span>Historical registry server names (23 Dec)</span></div>
-<div class="discovery-metric"><strong><!--metric:historical_server_listings:integer-->255,452<!--/metric--></strong><span>Historical MCP server listings (23 Dec)</span></div>
-<div class="discovery-metric"><strong><!--metric:official_registry_versions:integer-->390,325<!--/metric--></strong><span>Official server-version records</span></div>
-<div class="discovery-metric"><strong><!--metric:remote_connector_listings:integer-->76,394<!--/metric--></strong><span>Remote connector listings</span></div>
-  </div>
-  <p class="discovery-tagline">Discover. Reconcile. Evaluate. Trust.</p>
-  <p class="discovery-note">Discovery snapshot: 23 December 2026. Counts may overlap across sources. Discovery candidates are not equivalent to reviewed or published GTI entries.</p><p style="font-size:14px"><strong><!--metric:web_records_processed:billion-->19.19B<!--/metric--></strong> Web records processed · <strong><!--metric:coverage_target:target-->500B<!--/metric--></strong> coverage target.</p>
+<section id="gti-global-discovery" aria-labelledby="global-discovery-title"><h2 id="global-discovery-title">Global agentic AI discovery intelligence</h2><p class="discovery-note">Snapshot: <!--metric:checkpoint_date:date-->26 December 2026<!--/metric--></p><div class="discovery-grid"><div class="discovery-metric"><strong><!--metric:web_records_processed:billion-->19.19B<!--/metric--></strong><span>Web records processed</span></div><div class="discovery-metric"><strong><!--metric:mcp_declarations:integer-->390,780<!--/metric--></strong><span>MCP declarations</span></div><div class="discovery-metric"><strong><!--metric:mcp_tool_listings:integer-->1,012,414<!--/metric--></strong><span>MCP tool listings</span></div></div><p class="discovery-note">Discovery observations. Counts may overlap. MCP declarations are not unique operational or security-validated servers.</p></section>
 
-</section>
-
-  <div class="wrap gti-layout">
-    <section class="gti-index" aria-labelledby="gti-search-title">
-      <h2 id="gti-search-title">Find a server</h2>
-      <div role="search" aria-labelledby="gti-search-title">
-        <label for="gti-query">Server name, namespace or version</label>
-        <input type="search" id="gti-query" maxlength="160" autocomplete="off" spellcheck="false"
-               aria-describedby="gti-query-hint" aria-controls="gti-results" disabled>
-        <p id="gti-query-hint" class="gti-caption">For example, ac.tandem or 0.2.0.</p>
-      </div>
-      <p id="gti-status" role="status" aria-atomic="true" data-unavailable="The index is currently unavailable. You can still open the free MCP scanner." data-loading="Loading the Registry snapshot…"></p>
-      <noscript><p>Enable JavaScript to search the static snapshot.</p></noscript>
-      <ul class="gti-results" id="gti-results"></ul>
-    </section>
-    <aside class="gti-scanner">
-      <h2>Looking for another MCP server?</h2>
-      <p>If a server is missing from this sample, you can review its tool metadata with the existing scanner.</p>
-      <a class="button" href="free-scanner.html">Open the free MCP scanner</a>
-    </aside>
-  </div>
+  <section class="wrap section" aria-labelledby="gti-access-title"><h2 id="gti-access-title">Evaluate an MCP server</h2><p>Access available evidence by identity and version through the Global Trust Index API, or assess a public endpoint using the free MCP scanner.</p><a class="button" href="free-scanner.html">Open the free MCP scanner</a> <a href="docs/commercial-apis.html#global-trust-index-api">API documentation ↗</a></section>
   <section class="wrap gti-provenance" aria-labelledby="gti-source-title">
     <h2 id="gti-source-title">Source and methodology</h2>
 <p>Package discovery extends beyond MCP registry declarations. The PyPI inventory includes <!--metric:python_candidates:integer-->25,096<!--/metric--> Python package candidates and <!--metric:python_release_versions:integer-->160,886<!--/metric--> declared release versions. These observations are distinct from reviewed GTI entries and do not establish runtime availability or security status.</p>
@@ -245,15 +213,9 @@
     <ul class="gti-source-links">
       <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers">Official Registry API</a></li>
       <li><a href="https://github.com/modelcontextprotocol/registry/blob/4fff315d9cf2fddd9816d54b41f6d5999712f173/docs/modelcontextprotocol-io/terms-of-service.mdx">Registry terms (CC0)</a></li>
-      <li><a href="assets/gti-registry-snapshot-fab3aa5751d4c1d3e249b01bd2bff0587c59db327de866649d493cab9e85de69.json" download>Download the JSON snapshot</a></li>
       <li><a href="mailto:vincent@dunavryn.com?subject=Global%20Trust%20Index">Report a correction</a></li>
     </ul>
-    <details id="gti-provenance-details" hidden>
-      <summary>Snapshot provenance and page digests</summary>
-      <dl class="gti-capture" id="gti-capture" hidden></dl>
-      <dl class="gti-facts" id="gti-provenance-times"></dl>
-      <dl class="gti-facts" id="gti-provenance-facts"></dl>
-    </details>
+    <details id="gti-provenance-details"><summary>MCP Registry evidence freshness</summary><p class="gti-caption">Metadata collection and evidence publication are separate stages. Their timestamps may differ.</p><div id="gti-freshness" role="status"><p class="gti-caption">Freshness status unavailable.</p></div><p id="gti-status" class="gti-caption" role="status" data-unavailable="Verified status unavailable." data-loading="Verifying status…"></p><dl class="gti-facts" id="gti-provenance-times"></dl></details>
   </section>
 <section class="wrap section" aria-labelledby="technology-intellectual-property">
   <h2 id="technology-intellectual-property">Technology &amp; Intellectual Property</h2>
