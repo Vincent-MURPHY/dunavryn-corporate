@@ -14,7 +14,7 @@ PAGES = tuple(f"{name}{suffix}.html" for name in
               ("index", "global-trust-index", "observatory", "ats-signal")
               for suffix in ("", "-fr"))
 EXPLORER = "assets/redesign-explorers.js"
-KEYS = frozenset(["web_records_processed","mcp_declarations","retained_observations","mcp_tool_listings","previous_mcp_server_listings","combined_mcp_discovery","mcp_candidate_endpoints","url_observations_floor","ecosystem_entries_floor","server_package_candidates_floor","python_candidates","python_metadata","python_release_versions","official_registry_versions","historical_registry_names","historical_server_listings","remote_connector_listings","official_package_fingerprints","official_remote_fingerprints","coverage_target","mcp_web_observations_approx"])
+KEYS = frozenset(["web_records_processed","mcp_declarations","mcp_tool_listings","python_candidates","python_metadata","python_release_versions"])
 HTML = re.compile(r"<!--metric:([a-z_]+):([a-z_]+)-->([^<]*)<!--/metric-->")
 JS = re.compile(r"/\*metric:([a-z_]+)\*/\d+/\*/metric\*/")
 MONTHS_FR = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
