@@ -1,13 +1,13 @@
 {
   "freshness_ttl_seconds": 3600,
-  "refresh_run_id": "51849914982",
+  "refresh_run_id": "51883693141",
   "schema": "dunavryn.european-production-freshness.v1",
   "sources": {
     "anssi_alertes": {
       "content_sha256": "e54cb04019026ddf424ed1da76d9753ccaad080b40f3683693c2c0361ec699aa",
       "generation": "1798132882101299",
-      "last_attempt_at": "2026-12-25T21:22:57.354981+00:00",
-      "last_success_at": "2026-12-25T21:22:58.226047+00:00",
+      "last_attempt_at": "2026-12-26T02:25:41.749464+00:00",
+      "last_success_at": "2026-12-26T02:25:42.577192+00:00",
       "publisher_last_update": "2026-12-24T00:00:00+00:00",
       "publisher_url": "https://www.cert.cyber.gouv.fr/alerte/json/",
       "quarantined_records": 0,
@@ -20,8 +20,8 @@
     "anssi_avis": {
       "content_sha256": "9c5bc9c18b18ddcbc9f25bb9613cb81b9ac36e81fcf561579bc5df97c5d9e90c",
       "generation": "1798132881322798",
-      "last_attempt_at": "2026-12-25T21:22:57.172703+00:00",
-      "last_success_at": "2026-12-25T21:22:57.354920+00:00",
+      "last_attempt_at": "2026-12-26T02:25:41.500399+00:00",
+      "last_success_at": "2026-12-26T02:25:41.749421+00:00",
       "publisher_last_update": "2026-12-24T00:00:00+00:00",
       "publisher_url": "https://www.cert.cyber.gouv.fr/avis/json/",
       "quarantined_records": 0,
@@ -34,8 +34,8 @@
     "cert_eu": {
       "content_sha256": "650b21088219edcf7ff0fa6dd8566ed8d6ed11612432647e4b107e78efdcaf60",
       "generation": "1797905697241582",
-      "last_attempt_at": "2026-12-25T21:22:58.874540+00:00",
-      "last_success_at": "2026-12-25T21:22:59.638172+00:00",
+      "last_attempt_at": "2026-12-26T02:25:43.292247+00:00",
+      "last_success_at": "2026-12-26T02:25:44.141851+00:00",
       "publisher_last_update": "2026-12-21T16:48:57+00:00",
       "publisher_url": "https://cert.europa.eu/publications/security-advisories-rss",
       "quarantined_records": 0,
@@ -46,24 +46,24 @@
       "window_records": 10
     },
     "circl": {
-      "content_sha256": "0262db887540f5aee8ed682aebaf83deb76deb205c5ad4733466c89803528561",
-      "generation": "1798233787071309",
-      "last_attempt_at": "2026-12-25T21:22:59.638528+00:00",
-      "last_success_at": "2026-12-25T21:23:01.503933+00:00",
-      "publisher_last_update": "2026-12-25T20:58:16+00:00",
+      "content_sha256": "7242b16f57917a5b3fd542444abbaaa793b10cc6aeb135787390fd7eb33f8374",
+      "generation": "1798251949777611",
+      "last_attempt_at": "2026-12-26T02:25:44.142328+00:00",
+      "last_success_at": "2026-12-26T02:25:45.086933+00:00",
+      "publisher_last_update": "2026-12-26T01:58:10+00:00",
       "publisher_url": "https://vulnerability.circl.lu/api/vulnerability/last/10",
       "quarantined_records": 2,
       "rejected_older_records": 0,
-      "retained_records": 79,
-      "snapshot_sha256": "9d39d479bb1687c68fdf1e294b486967cdbb53877fb5ef378441b1373af81d2c",
+      "retained_records": 87,
+      "snapshot_sha256": "d446c89d3ee9ba96c02aa163e231de9a18aa24b867c25a63d06a558168b193d1",
       "status": "verified",
       "window_records": 8
     },
     "euvd": {
       "content_sha256": "313abe46fe18f0d6e31b0a66a386ffdb8918070080cd98d38ae913b96d8067ea",
       "generation": "1798132882859571",
-      "last_attempt_at": "2026-12-25T21:22:58.226082+00:00",
-      "last_success_at": "2026-12-25T21:22:58.873687+00:00",
+      "last_attempt_at": "2026-12-26T02:25:42.577227+00:00",
+      "last_success_at": "2026-12-26T02:25:43.291215+00:00",
       "publisher_last_update": "2026-12-24T09:32:18+00:00",
       "publisher_url": "https://euvdservices.enisa.europa.eu/api/lastvulnerabilities",
       "quarantined_records": 0,
@@ -74,5 +74,5 @@
       "window_records": 8
     }
   },
-  "verified_at": "2026-12-25T21:23:11.144413+00:00"
+  "verified_at": "2026-12-26T02:25:54.137798+00:00"
 }
