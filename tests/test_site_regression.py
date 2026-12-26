@@ -132,6 +132,15 @@ class SiteRegressionTests(unittest.TestCase):
         cls.pages = html_pages()
         cls.documents = {path: parse_page(path) for path in cls.pages}
 
+    def test_homepage_api_copy_has_no_internal_legacy_terminology(self):
+        for page, sentence, legacy in (
+            ("index.html", '17 production operations</a>.', "legacy operations"),
+            ("index-fr.html", '17 opérations en production</a>.', "opérations historiques"),
+        ):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn(sentence, source)
+            self.assertNotIn(legacy, source.lower())
+
     def test_public_discovery_callouts_match_canonical_snapshot(self):
         subprocess.run(
             [sys.executable, str(ROOT / "scripts/render-global-metrics.py"), "--check"],

@@ -463,3 +463,36 @@ for (const suffix of ['', '-fr']) {
     await expect(page.locator('main')).not.toContainText(/29 November 2026|29 novembre 2026/i);
   });
 }
+
+for (const suffix of ['', '-fr']) {
+  for (const width of [320, 390, 768, 1440]) {
+    test('GTI evaluation actions' + suffix + ' at ' + width + 'px', async ({page}) => {
+      await page.setViewportSize({width, height: 900});
+      await page.goto(base + '/global-trust-index' + suffix + '.html');
+      const actions = page.locator('.gti-evaluation-actions');
+      const scanner = actions.locator('a.button');
+      const docs = actions.locator('a:not(.button)');
+      await expect(scanner).toHaveAttribute('href', 'free-scanner' + suffix + '.html');
+      await expect(docs).toHaveAttribute('href', 'docs/commercial-apis' + suffix + '.html#global-trust-index-api');
+      const [group, primary, secondary] = await Promise.all([actions.boundingBox(), scanner.boundingBox(), docs.boundingBox()]);
+      for (const box of [primary, secondary]) {
+        expect(box.x).toBeGreaterThanOrEqual(group.x - 1);
+        expect(box.x + box.width).toBeLessThanOrEqual(group.x + group.width + 1);
+      }
+      if (width <= 600) {
+        expect(secondary.y).toBeGreaterThanOrEqual(primary.y + primary.height + 7);
+        expect(Math.abs(secondary.x - primary.x)).toBeLessThanOrEqual(1);
+      } else {
+        expect(secondary.x).toBeGreaterThanOrEqual(primary.x + primary.width + 19);
+        expect(Math.abs(secondary.y + secondary.height / 2 - primary.y - primary.height / 2)).toBeLessThanOrEqual(2);
+      }
+      const lines = await docs.evaluate(element => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size;
+      });
+      expect(lines).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 2);
+    });
+  }
+}
