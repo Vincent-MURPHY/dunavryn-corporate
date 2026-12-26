@@ -229,9 +229,9 @@
     const label = t('Registry inventory: 23 December 2026, 22:53 UTC · OSV assessment: 29 November 2026, 10:26 UTC', 'Inventaire du registre : 23 décembre 2026 à 22 h 53 UTC · Évaluation OSV : 29 novembre 2026 à 10 h 26 UTC');
     const views = [
       [t('Registry inventory', 'Inventaire du registre'), [
-        [t('MCP Declarations — Latest recorded count', 'Déclarations MCP — Dernier relevé'), values.format(237510)],
-        [t('Historical official registry server names', 'Noms historiques de serveurs du registre officiel'), values.format(103906)],
-        [t('Server-version records', 'Enregistrements serveur-version'), values.format(390325)],
+        [t('MCP Declarations — Latest recorded count', 'Déclarations MCP — Dernier relevé'), values.format(/*metric:mcp_declarations*/237510/*/metric*/)],
+        [t('Historical official registry server names', 'Noms historiques de serveurs du registre officiel'), values.format(/*metric:historical_registry_names*/103906/*/metric*/)],
+        [t('Server-version records', 'Enregistrements serveur-version'), values.format(/*metric:official_registry_versions*/390325/*/metric*/)],
         [t('Registry pages', 'Pages du registre'), values.format(3904)],
       ]],
       [t('OSV version coverage', 'Couverture des versions par OSV'), [
