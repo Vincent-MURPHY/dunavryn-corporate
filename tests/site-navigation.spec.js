@@ -456,6 +456,10 @@ for (const suffix of ['', '-fr']) {
     await expect(archive.locator('p').first()).toContainText(suffix ? 'métadonnées déclarées' : 'declared metadata');
     await expect(archive.locator('a[href*="evidence-centre"]')).toBeVisible();
     await page.goto(base + '/observatory' + suffix + '.html');
-    await expect(page.locator('#coverage-explorer')).toBeVisible();
+    await expect(page.locator('#coverage-explorer')).toHaveCount(0);
+    await expect(page.locator('script[src*="redesign-explorers.js"]')).toHaveCount(0);
+    await expect(page.locator('#gti-global-discovery')).toBeVisible();
+    await expect(page.locator('main a[href*="#registry-evidence"]')).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText(/29 November 2026|29 novembre 2026/i);
   });
 }
