@@ -226,22 +226,21 @@
 
   function coverage() {
     const values = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB');
-    const label = t('Registry inventory: 23 December 2026, 22:53 UTC · OSV assessment: 29 November 2026, 10:26 UTC', 'Inventaire du registre : 23 décembre 2026 à 22 h 53 UTC · Évaluation OSV : 29 novembre 2026 à 10 h 26 UTC');
+    const label = t('Discovery figures and historical vulnerability assessment evidence (29 November 2026).', 'Indicateurs de découverte et données historiques d’évaluation des vulnérabilités (29 novembre 2026).');
     const views = [
-      [t('Registry inventory', 'Inventaire du registre'), [
-        [t('MCP Declarations — Latest recorded count', 'Déclarations MCP — Dernier relevé'), values.format(/*metric:mcp_declarations*/390780/*/metric*/)],
-        [t('Historical official registry server names', 'Noms historiques de serveurs du registre officiel'), values.format(/*metric:historical_registry_names*/103906/*/metric*/)],
-        [t('Server-version records', 'Enregistrements serveur-version'), values.format(/*metric:official_registry_versions*/390325/*/metric*/)],
-        [t('Registry pages', 'Pages du registre'), values.format(3904)],
+      [t('Discovery indicators', 'Indicateurs de découverte'), [
+        [t('Web records processed', 'Enregistrements web traités'), values.format(/*metric:web_records_processed*/19187882136/*/metric*/)],
+        [t('MCP declarations', 'Déclarations MCP'), values.format(/*metric:mcp_declarations*/390780/*/metric*/)],
+        [t('MCP tool listings', 'Entrées d’outils MCP'), values.format(/*metric:mcp_tool_listings*/1012414/*/metric*/)],
       ]],
-      [t('OSV version coverage', 'Couverture des versions par OSV'), [
+      [t('Historical OSV version coverage', 'Couverture historique des versions par OSV'), [
         [t('Eligible package versions', 'Versions de paquets admissibles'), values.format(131152)],
         [t('Assessed package versions', 'Versions de paquets évaluées'), '500'],
         [t('Coverage', 'Couverture'), fr ? '0,38 %' : '0.38%'],
         [t('No OSV match', 'Sans correspondance OSV'), '494'],
         [t('Versions with OSV match', 'Versions avec correspondance OSV'), '6'],
       ]],
-      [t('Advisory matches', 'Correspondances avec les avis'), [
+      [t('Historical advisory matches', 'Correspondances historiques avec les avis'), [
         ['Azure.Mcp', 'CVE-2026-26118'],
         [t('Versions', 'Versions'), '2.0.0-beta.5, beta.6, beta.13, beta.14, beta.15, beta.16'],
         [t('Scope', 'Périmètre'), t('First 500 sorted eligible package versions, a non-random sample.', 'Les 500 premières versions admissibles après tri, un échantillon non aléatoire.')],
