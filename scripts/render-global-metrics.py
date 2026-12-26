@@ -47,7 +47,7 @@ def render_number(n, kind, fr):
     if kind == "billion":
         return scaled(10**9, 2) + (" Md" if fr else "B")
     if kind == "billion_long":
-        return scaled(10**9, 2, ROUND_DOWN) + ("+ milliards" if fr else "+ Billion")
+        return scaled(10**9, 2) + (" milliards" if fr else " Billion")
     if kind == "million_floor":
         return scaled(10**6, 1, ROUND_DOWN) + (" M+" if fr else "M+")
     if kind == "million_floor_compact":
