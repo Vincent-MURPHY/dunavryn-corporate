@@ -224,31 +224,6 @@
     }
   }
 
-  function coverage() {
-    const values = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB');
-    const label = t('Discovery figures and historical vulnerability assessment evidence (29 November 2026).', 'Indicateurs de découverte et données historiques d’évaluation des vulnérabilités (29 novembre 2026).');
-    const views = [
-      [t('Discovery indicators', 'Indicateurs de découverte'), [
-        [t('Web records processed', 'Enregistrements web traités'), values.format(/*metric:web_records_processed*/19187882136/*/metric*/)],
-        [t('MCP declarations', 'Déclarations MCP'), values.format(/*metric:mcp_declarations*/390780/*/metric*/)],
-        [t('MCP tool listings', 'Entrées d’outils MCP'), values.format(/*metric:mcp_tool_listings*/1012414/*/metric*/)],
-      ]],
-      [t('Historical OSV version coverage', 'Couverture historique des versions par OSV'), [
-        [t('Eligible package versions', 'Versions de paquets admissibles'), values.format(131152)],
-        [t('Assessed package versions', 'Versions de paquets évaluées'), '500'],
-        [t('Coverage', 'Couverture'), fr ? '0,38 %' : '0.38%'],
-        [t('No OSV match', 'Sans correspondance OSV'), '494'],
-        [t('Versions with OSV match', 'Versions avec correspondance OSV'), '6'],
-      ]],
-      [t('Historical advisory matches', 'Correspondances historiques avec les avis'), [
-        ['Azure.Mcp', 'CVE-2026-26118'],
-        [t('Versions', 'Versions'), '2.0.0-beta.5, beta.6, beta.13, beta.14, beta.15, beta.16'],
-        [t('Scope', 'Périmètre'), t('First 500 sorted eligible package versions, a non-random sample.', 'Les 500 premières versions admissibles après tri, un échantillon non aléatoire.')],
-      ]],
-    ];
-    return explorer('coverage-explorer', t('Coverage Explorer', 'Explorateur de couverture'), label, views.map(([view, rows]) => [view, () => [facts(rows)]]));
-  }
-
   const explorers = {
     'ats-signal': signal,
     'ats-semantic-engine': semantic,
@@ -256,7 +231,6 @@
     'how-it-works': workflow,
     solutions: enterprise,
     technology: integrity,
-    observatory: coverage,
   };
   if (!Object.hasOwn(explorers, route)) return;
 
