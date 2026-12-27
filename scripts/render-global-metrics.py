@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/data/global-metrics.json"
 PAGES = tuple(f"{name}{suffix}.html" for name in
-              ("index", "global-trust-index", "observatory", "ats-signal")
+              ("index", "global-trust-index", "observatory", "ats-signal", "company")
               for suffix in ("", "-fr"))
 KEYS = frozenset(["web_records_processed","mcp_declarations","mcp_tool_listings","python_candidates","python_metadata","python_release_versions"])
 HTML = re.compile(r"<!--metric:([a-z_]+):([a-z_]+)-->([^<]*)<!--/metric-->")
@@ -44,6 +44,8 @@ def render_number(n, kind, fr):
         return group(n)
     if kind == "billion":
         return scaled(10**9, 2) + (" Md" if fr else "B")
+    if kind == "billion_floor":
+        return group(n // 10**9)
     if kind == "billion_long":
         return scaled(10**9, 2) + (" milliards" if fr else " Billion")
     if kind == "million_floor":
