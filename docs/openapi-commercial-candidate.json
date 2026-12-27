@@ -1409,8 +1409,9 @@
         ],
         "summary": "Assess a supplied MCP tool inventory",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Signal"
         ],
+        "x-api-family": "ats-signal",
         "x-required-scope": "ats.signal.assessment.write"
       }
     },
@@ -1474,8 +1475,9 @@
         ],
         "summary": "Assess a declared package version",
         "tags": [
-          "European Intelligence"
+          "Vulnerability & Exploitation"
         ],
+        "x-api-family": "vulnerability-exploitation",
         "x-required-scope": "atsi.package.assess"
       }
     },
@@ -1596,8 +1598,9 @@
         ],
         "summary": "Browse retained European advisories",
         "tags": [
-          "European Intelligence"
+          "Vulnerability & Exploitation"
         ],
+        "x-api-family": "vulnerability-exploitation",
         "x-required-scope": "eui.advisory.read"
       }
     },
@@ -1681,8 +1684,9 @@
         ],
         "summary": "Correlate an exact CVE in European sources",
         "tags": [
-          "European Intelligence"
+          "Vulnerability & Exploitation"
         ],
+        "x-api-family": "vulnerability-exploitation",
         "x-required-scope": "eui.advisory.read"
       }
     },
@@ -1746,8 +1750,9 @@
         ],
         "summary": "Correlate a package version and European sources",
         "tags": [
-          "European Intelligence"
+          "Vulnerability & Exploitation"
         ],
+        "x-api-family": "vulnerability-exploitation",
         "x-required-scope": "eui.package.assess"
       }
     },
@@ -2035,8 +2040,9 @@
         ],
         "summary": "Read European source coverage and freshness",
         "tags": [
-          "European Intelligence"
+          "Vulnerability & Exploitation"
         ],
+        "x-api-family": "vulnerability-exploitation",
         "x-required-scope": "eui.advisory.read"
       }
     },
@@ -2167,8 +2173,9 @@
         ],
         "summary": "Read exact MCP version evidence",
         "tags": [
-          "Global Trust Index"
+          "Data Explorer"
         ],
+        "x-api-family": "data-explorer",
         "x-required-scope": "gti.registry.read"
       }
     },
@@ -2277,8 +2284,9 @@
         ],
         "summary": "Search observed MCP servers",
         "tags": [
-          "Global Trust Index"
+          "Data Explorer"
         ],
+        "x-api-family": "data-explorer",
         "x-required-scope": "gti.registry.read"
       }
     },
@@ -2340,8 +2348,9 @@
         ],
         "summary": "Look up a CVE",
         "tags": [
-          "European Intelligence"
+          "Vulnerability & Exploitation"
         ],
+        "x-api-family": "vulnerability-exploitation",
         "x-required-scope": "atsi.cve.read"
       }
     },
@@ -2428,8 +2437,9 @@
         ],
         "summary": "Discover a tenant-approved MCP inventory",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Signal"
         ],
+        "x-api-family": "ats-signal",
         "x-required-scope": "ats.signal.assessment.write"
       }
     },
@@ -2506,8 +2516,9 @@
         ],
         "summary": "Discover public MCP metadata using a developer credential",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Signal"
         ],
+        "x-api-family": "ats-signal",
         "x-required-scope": "ats.signal.assessment.write"
       }
     },
@@ -2555,8 +2566,9 @@
         "security": [],
         "summary": "Inspect public MCP metadata with consent",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Signal"
         ],
+        "x-api-family": "ats-signal",
         "x-public-access": true
       }
     },
@@ -2623,8 +2635,9 @@
         ],
         "summary": "Analyze supplied MCP metadata",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Semantic Engine"
         ],
+        "x-api-family": "ats-semantic-engine",
         "x-required-scope": "ase.assessment"
       }
     },
@@ -2691,8 +2704,9 @@
         ],
         "summary": "Evaluate supplied tool or protocol metadata",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Intelligence"
         ],
+        "x-api-family": "ats-intelligence",
         "x-required-scope": "tee.assessment.write"
       }
     },
@@ -2771,24 +2785,33 @@
         ],
         "summary": "Read a historical trust evaluation",
         "tags": [
-          "Trust Evaluation Engine"
+          "ATS Intelligence"
         ],
+        "x-api-family": "ats-intelligence",
         "x-required-scope": "tee.evidence.read"
       }
     }
   },
   "tags": [
     {
-      "description": "MCP Registry observations, version history and evaluation evidence.",
-      "name": "Global Trust Index"
+      "description": "Published MCP identities, versions and Registry evidence.",
+      "name": "Data Explorer"
     },
     {
-      "description": "European advisories, publisher provenance and vulnerability correlation.",
-      "name": "European Intelligence"
+      "description": "Tool metadata fingerprints, baseline comparison and MCP discovery.",
+      "name": "ATS Signal"
     },
     {
-      "description": "Declaration assessments, semantic analysis and integrity evidence.",
-      "name": "Trust Evaluation Engine"
+      "description": "Contextual review of declared tool instructions for suspicious indicators.",
+      "name": "ATS Semantic Engine"
+    },
+    {
+      "description": "Historical trust evidence and assessment of supplied declarations.",
+      "name": "ATS Intelligence"
+    },
+    {
+      "description": "Global and European advisories, package vulnerability correlation and known exploitation evidence.",
+      "name": "Vulnerability & Exploitation"
     },
     {
       "description": "Gateway health and available operation discovery.",

@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+import os
 import re
 
 import pytest
@@ -178,7 +179,7 @@ def test_observatory_reports_collection_time_and_only_attested_cadence(language)
         else:
             route.abort()
 
-    with playwright.sync_playwright() as pw, pw.chromium.launch() as browser:
+    with playwright.sync_playwright() as pw, pw.chromium.launch(executable_path=os.getenv("ATS_BROWSER_CHROMIUM")) as browser:
         page = browser.new_page(viewport={"width": 390 if suffix else 1440, "height": 900})
         page.route("**/*", serve)
         page.clock.set_fixed_time(published_latest + timedelta(hours=4, seconds=1))

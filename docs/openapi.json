@@ -2794,18 +2794,23 @@
   },
   "tags": [
     {
+      "description": "Published MCP identities, versions and Registry evidence.",
       "name": "Data Explorer"
     },
     {
+      "description": "Tool metadata fingerprints, baseline comparison and MCP discovery.",
       "name": "ATS Signal"
     },
     {
+      "description": "Contextual review of declared tool instructions for suspicious indicators.",
       "name": "ATS Semantic Engine"
     },
     {
+      "description": "Historical trust evidence and assessment of supplied declarations.",
       "name": "ATS Intelligence"
     },
     {
+      "description": "Global and European advisories, package vulnerability correlation and known exploitation evidence.",
       "name": "Vulnerability & Exploitation"
     },
     {

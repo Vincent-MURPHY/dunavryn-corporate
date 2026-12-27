@@ -88,16 +88,17 @@ test("Pages static snapshot preserves Ireland link while withholding its advisor
 });
 
 for (const language of ["en", "fr"]) {
-  test(`homepage hero European Intelligence CTA (${language})`, async ({ page }) => {
+  test(`homepage primary scanner and European Intelligence evidence link (${language})`, async ({ page }) => {
     const suffix = language === "fr" ? "-fr" : "";
     const target = `/european-intelligence${suffix}.html`;
     await page.goto(`${base}/index${suffix}.html`);
-    const cta = page.locator(".hero .european-intelligence-cta");
+    const cta = page.locator(`main a[href="european-intelligence${suffix}.html"]`);
     await expect(cta).toHaveText(language === "fr"
-      ? "Explorer le renseignement européen ↗"
-      : "Explore European intelligence ↗");
-    await expect(cta).toHaveAttribute("href", target);
-    await expect(page.locator(".hero .actions > a")).toHaveCount(4);
+      ? "Renseignement européen"
+      : "European Intelligence");
+    await expect(cta).toHaveAttribute("href", target.slice(1));
+    await expect(page.locator(".hero .actions > a")).toHaveCount(1);
+    await expect(page.locator(".hero .actions > a")).toHaveAttribute("href", `free-scanner${suffix}.html`);
     await cta.click();
     await expect(page).toHaveURL(`${base}${target}`);
     await page.locator("header .brand").click();

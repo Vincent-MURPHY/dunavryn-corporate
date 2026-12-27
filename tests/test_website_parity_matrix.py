@@ -187,14 +187,16 @@ def test_developer_links_documentation_and_interactive_example(websites, browser
             assert "openapi" in response.json()
             for suffix in ("", "-fr"):
                 requested = []
-                page.on("request", requested.append)
+                def record_request(request):
+                    requested.append(request)
+                page.on("request", record_request)
                 page.goto(origin + f"/docs/swagger{suffix}.html")
                 assert page.locator("#swagger-load").is_visible()
                 assert not any(SWAGGER_PATH in request.url or "/openapi.json" in request.url for request in requested)
                 page.locator("#swagger-load").click()
                 page.locator("#swagger-ui .opblock").first.wait_for()
                 assert not page.get_by_role("button", name="Try it out").count()
-                page.remove_listener("request", requested.append)
+                page.remove_listener("request", record_request)
         assert attempted == []
     finally:
         context.close()
@@ -243,3 +245,35 @@ def test_github_pages_registration_fallback_uses_only_the_current_public_endpoin
         assert attempted == [(registration_endpoint, "/v1/customers/register")]
     finally:
         context.close()
+
+
+@pytest.mark.parametrize("language", ["en", "fr"])
+@pytest.mark.parametrize("width", [390, 1440])
+def test_r5_families_copy_and_single_primary_home_action(websites, browser, language, width):
+    """Verify the actual bilingual R5 presentation with no live API requests."""
+    import subprocess
+    from playwright.sync_api import expect
+
+    suffix = "-fr" if language == "fr" else ""
+    origin = websites[1]
+    attempted = []
+    with browser.new_context(viewport={"width": width, "height": 900},
+                             permissions=["clipboard-read", "clipboard-write"]) as context:
+        context.route("**/*", lambda route: restrict_network(route, {origin}, attempted))
+        page = context.new_page()
+        page.goto(origin + f"/index{suffix}.html")
+        expect(page.locator(".hero .actions > a")).to_have_count(1)
+        expect(page.locator(".hero .actions > a")).to_have_attribute("href", f"free-scanner{suffix}.html")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        page.goto(origin + f"/developers{suffix}.html")
+        cards = page.locator(".r5-family-card")
+        expect(cards).to_have_count(5)
+        for card in cards.all():
+            card.locator("summary").click()
+            command = card.locator("pre code").inner_text()
+            subprocess.run(["bash", "-n"], input=command, text=True, check=True)
+            card.locator("[data-r5-copy]").click()
+            expect(card.locator("[role=status]")).to_have_text("Copié." if suffix else "Copied.")
+            assert page.evaluate("navigator.clipboard.readText()") == command
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        assert not attempted

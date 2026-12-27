@@ -125,7 +125,8 @@ class ConfigurationTests(unittest.TestCase):
             source = (root / page).read_text()
             with self.subTest(page=page):
                 self.assertIn('id="research-programme"', source)
-                self.assertEqual(source.count('class="card"'), 6)
+                programme = source.split('id="research-programme"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(programme.count('<article>'), 6)
 
 
 class SandboxGatewayTests(unittest.TestCase):
