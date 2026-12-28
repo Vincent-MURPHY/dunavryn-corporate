@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Provision no infrastructure. Qualify an exact R5 commit on the existing DEV service only.
-# Usage: bash scripts/r5-qualify-dev.sh <40-character candidate commit> --deploy
+# Usage: bash scripts/r5-qualify-dev.sh <40-character candidate commit> --deploy|--preview-only|--qualify-existing
 set -euo pipefail
 umask 077
 export PYTHONDONTWRITEBYTECODE=1
@@ -10,10 +10,18 @@ SERVICE=dunavryn-corporate-sandbox
 REPO=Vincent-MURPHY/dunavryn-corporate
 BRANCH=feature/r5-platform-dev
 SHA=${1:-}
-[[ "$SHA" =~ ^[0-9a-f]{40}$ && "${2:-}" == --deploy && $# == 2 ]] || { echo 'Usage: r5-qualify-dev.sh <exact R5 commit> --deploy' >&2; exit 2; }
+MODE=${2:-}
+[[ "$SHA" =~ ^[0-9a-f]{40}$ && $# == 2 && ( "$MODE" == --deploy || "$MODE" == --preview-only || "$MODE" == --qualify-existing ) ]] || { echo 'Usage: r5-qualify-dev.sh <exact R5 commit> --deploy|--preview-only|--qualify-existing' >&2; exit 2; }
+# The read-only finish mode uses evidence produced by this exact source/preview.
+if [[ "$MODE" == --qualify-existing ]]; then
+  PRIOR=${R5_PREVIEW_EVIDENCE:-}
+  [[ "$PRIOR" =~ ^/tmp/dunavryn-r5-qualification\.[A-Za-z0-9]+/evidence$ && -d "$PRIOR" && -O "$PRIOR" ]] || { echo 'Set R5_PREVIEW_EVIDENCE to the previous successful preview evidence directory.' >&2; exit 2; }
+  [[ "$(cat "$PRIOR/source-sha.txt")" == "$SHA" ]] && grep -Fxq 'WEBSITE_DEV_QUALIFICATION=PENDING_BROWSER_TESTS' "$PRIOR/result.txt" || { echo 'Previous preview evidence does not match the candidate.' >&2; exit 2; }
+fi
 TAG=r5q-${SHA:0:12}
 STAGING=gs://dunavryn-ats-dev_cloudbuild
-for bin in gh gcloud python3 curl tar npm node timeout; do command -v "$bin" >/dev/null || { echo "Missing $bin" >&2; exit 2; }; done
+for bin in gh gcloud python3 curl tar timeout; do command -v "$bin" >/dev/null || { echo "Missing $bin" >&2; exit 2; }; done
+if [[ "$MODE" != --preview-only ]]; then for bin in npm node; do command -v "$bin" >/dev/null || { echo "Missing $bin" >&2; exit 2; }; done; fi
 [[ "$(gcloud config get-value project 2>/dev/null)" == "$PROJECT" ]] || { echo "Select the existing DEV project $PROJECT first. No changes made." >&2; exit 2; }
 WORK=$(mktemp -d /tmp/dunavryn-r5-qualification.XXXXXX)
 SRC=$WORK/source
@@ -60,14 +68,18 @@ cd "$SRC"
 # Validate the pre-existing DEV service and both its existing preview and active configuration.
 gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json > "$PRIVATE/before.json"
 gcloud run services get-iam-policy "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json > "$PRIVATE/iam-before.json"
-python3 - "$PRIVATE/before.json" "$TAG" "$PRIVATE/config.json" <<'PY'
+python3 - "$PRIVATE/before.json" "$TAG" "$PRIVATE/config.json" "$MODE" <<'PY'
 import json,sys,re
 from sandbox.serve import SiteConfig
-service,tag,output=sys.argv[1:];s=json.load(open(service));t=s['spec']['template']['spec'];traffic=s['status']['traffic']
+service,tag,output,mode=sys.argv[1:];s=json.load(open(service));t=s['spec']['template']['spec'];traffic=s['status']['traffic']
 assert s['metadata']['name']=='dunavryn-corporate-sandbox', 'Wrong service'
 assert len(t['containers'])==1, 'Unexpected container topology'
 assert any(x.get('tag')=='r5-preview' for x in traffic), 'Existing R5 preview tag not found; stop'
-assert not any(x.get('tag')==tag for x in traffic), 'Qualification tag already exists; do not overwrite'
+matches=[x for x in traffic if x.get('tag')==tag]
+if mode=='--qualify-existing':
+    assert len(matches)==1 and not matches[0].get('percent',0), 'Expected zero-traffic candidate not found'
+else:
+    assert not matches, 'Qualification tag already exists; use --qualify-existing with prior evidence, or stop' 
 assert sum(x.get('percent',0) or 0 for x in traffic)==100, 'Existing traffic not stable'
 container=t['containers'][0];env={x['name']:x['value'] for x in container.get('env',[]) if 'value' in x}
 assert env.get('DUNAVRYN_SITE_ENVIRONMENT')=='dev', 'Not DEV environment'
@@ -101,6 +113,7 @@ for name in sorted(n for n in dir(t) if n.startswith('test_')):
 PY
 python3 scripts/render-global-metrics.py --check | tee "$EVIDENCE/metrics-render.log"
 
+if [[ "$MODE" != --preview-only ]]; then
 echo '=== Existing desktop/mobile browser regression (static, mocked registration) ==='
 # Use transient /tmp only. Do not write dependencies or browser binaries to $HOME or the source.
 export npm_config_cache=$WORK/npm-cache PLAYWRIGHT_BROWSERS_PATH=$WORK/browser-binaries
@@ -135,7 +148,19 @@ for n in {1..20}; do curl -fsS --max-time 2 http://127.0.0.1:8000/ >/dev/null &&
 kill -0 "$SERVER_PID"; curl -fsS --max-time 5 http://127.0.0.1:8000/ >/dev/null
 BASE_URL=http://127.0.0.1:8000 timeout 1200s "$PLAYWRIGHT" test tests/site-navigation.spec.js tests/european-observatory-navigation.spec.js --workers=2 --reporter=list --output="$EVIDENCE/browser-static" 2>&1 | tee "$EVIDENCE/browser-static.log"
 kill "$SERVER_PID"; wait "$SERVER_PID" 2>/dev/null || true; SERVER_PID=''
+else
+  echo 'Preview-only: browser regression deferred; never a release PASS.'
+fi
 
+if [[ "$MODE" == --qualify-existing ]]; then
+  IMMUTABLE_IMAGE=$(cat "$PRIOR/image-digest.txt")
+  DIGEST=${IMMUTABLE_IMAGE##*@}
+  [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ && "$IMMUTABLE_IMAGE" == "$IMAGE_BASE@$DIGEST" ]]
+  printf '%s\n' "$IMMUTABLE_IMAGE" > "$EVIDENCE/image-digest.txt"
+  # Re-read the service and policy; the finish mode performs no cloud writes.
+  gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json > "$PRIVATE/after.json"
+  gcloud run services get-iam-policy "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json > "$PRIVATE/iam-after.json"
+else
 echo '=== Build exact candidate into the existing DEV Artifact Registry ==='
 # Recheck branch head and existing service state before any write.
 [[ "$(timeout 30s gh api "repos/$REPO/commits/$BRANCH" --jq '.sha')" == "$SHA" ]]
@@ -171,6 +196,7 @@ echo '=== Deploy zero-traffic candidate; do not change IAM, environment or exist
 gcloud run deploy "$SERVICE" --image "$IMMUTABLE_IMAGE" --project "$PROJECT" --region "$REGION" --no-traffic --tag "$TAG" --revision-suffix "$TAG" --quiet
 gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json > "$PRIVATE/after.json"
 gcloud run services get-iam-policy "$SERVICE" --project "$PROJECT" --region "$REGION" --format=json > "$PRIVATE/iam-after.json"
+fi
 python3 - "$PRIVATE/before.json" "$PRIVATE/after.json" "$PRIVATE/iam-before.json" "$PRIVATE/iam-after.json" "$TAG" "$EVIDENCE/preview.json" <<'PY'
 from copy import deepcopy
 from urllib.parse import urlsplit
@@ -213,6 +239,12 @@ for f in assets/r5-home-shield.webp assets/r5-home-evaluation.webp assets/r5-hom
 done
 curl -fsS --max-time 15 "$URL/robots.txt" | grep -Fxq 'Disallow: /'
 [[ "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$URL/sitemap.xml")" == 404 ]]
+
+if [[ "$MODE" == --preview-only ]]; then
+  printf 'WEBSITE_DEV_QUALIFICATION=PENDING_BROWSER_TESTS\nPRODUCTION_PROMOTION=BLOCKED_PENDING_GOLDEN_L3_AND_FOUNDER_APPROVAL\nINTEGRATED_INTELLIGENCE_API_QUALIFICATION=OPEN\nPREVIEW=%s\nSOURCE=%s\nEVIDENCE=%s\n' "$URL" "$SHA" "$EVIDENCE" | tee "$EVIDENCE/result.txt"
+  echo "To finish browser qualification without rebuilding: R5_PREVIEW_EVIDENCE=$EVIDENCE bash <script> $SHA --qualify-existing"
+  exit 0
+fi
 
 echo '=== Hosted desktop/mobile visual and navigation qualification ==='
 export R5_PREVIEW_URL=$URL
