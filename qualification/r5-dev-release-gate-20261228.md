@@ -26,3 +26,9 @@ Evidence is stored privately in the temporary qualification directory and includ
 4. Obtain integrated hosted qualification, signed Golden L3 evidence and explicit founder approval before any production promotion.
 
 Protected enrollment, OTP, approval, email, credential, entitlement, licensing, quota and metering mechanisms must remain unchanged.
+
+## Cloud Shell qualification follow-up (28 December 2026)
+
+The founder's Cloud Shell transcript for candidate `16b9643832d220116a03719821129d59642d0432` confirms all 453 source blobs were verified, the existing DEV service configuration and registry preflight passed, and all 49 website/gateway/API-contract checks and the public metrics renderer passed. The browser setup downloaded the full Chromium archive but exceeded the 300-second timeout (exit 124). The script stopped before Cloud Build or Cloud Run deployment; hosted and browser qualification remain pending.
+
+The retry changes only the qualification tooling: install the smaller Chromium headless shell for the existing headless specs, use a private temporary directory and a longer bounded installation timeout, preserve the installation trace, and require a successful launch/render smoke check before starting browser regression or building. No website content, API implementation, customer workflow, traffic or IAM setting is changed by this retry. The operational metrics shown in the transcript were explicitly candidate and not authorized for publication; do not promote them.

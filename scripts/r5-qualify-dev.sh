@@ -105,11 +105,31 @@ echo '=== Existing desktop/mobile browser regression (static, mocked registratio
 # Use transient /tmp only. Do not write dependencies or browser binaries to $HOME or the source.
 export npm_config_cache=$WORK/npm-cache PLAYWRIGHT_BROWSERS_PATH=$WORK/browser-binaries
 export npm_config_audit=false npm_config_fund=false
-PW=$WORK/pw; mkdir "$PW"
+# Cloud Shell home is quota-limited. Keep the download, extraction and cache in /tmp.
+export TMPDIR=$WORK/browser-tmp
+PW=$WORK/pw; mkdir "$PW" "$TMPDIR"
+df -h "$WORK"
 timeout 180s npm install --prefix "$PW" --no-save --package-lock=false @playwright/test@1.58.2
 export NODE_PATH=$PW/node_modules
 PLAYWRIGHT=$PW/node_modules/.bin/playwright
-timeout 300s "$PLAYWRIGHT" install chromium
+# All regression specs use default headless Chromium. Avoid the unnecessary full Chrome
+# download and allow time for extraction on Cloud Shell. Retain the installation trace.
+echo '=== Install Chromium headless shell only (up to 15 minutes) ==='
+PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 DEBUG=pw:install \
+  timeout --kill-after=20s 900s "$PLAYWRIGHT" install --only-shell chromium 2>&1 | tee "$EVIDENCE/browser-install.log"
+# A successful download is not sufficient: prove the browser actually starts before any build.
+timeout --kill-after=10s 60s node - <<'JS' 2>&1 | tee "$EVIDENCE/browser-smoke.log"
+const { chromium } = require('playwright');
+(async () => {
+    const browser = await chromium.launch({headless:true,timeout:30000});
+    try {
+        const page = await browser.newPage();
+        await page.setContent('<title>R5 browser smoke</title>');
+        if (await page.title() !== 'R5 browser smoke') throw new Error('Browser smoke check failed');
+        console.log('PASS: headless Chromium launches and renders locally');
+    } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+JS
 python3 -m http.server 8000 --bind 127.0.0.1 > "$EVIDENCE/static-http.log" 2>&1 & SERVER_PID=$!
 for n in {1..20}; do curl -fsS --max-time 2 http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
 kill -0 "$SERVER_PID"; curl -fsS --max-time 5 http://127.0.0.1:8000/ >/dev/null
