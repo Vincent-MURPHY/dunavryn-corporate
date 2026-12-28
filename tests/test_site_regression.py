@@ -134,8 +134,8 @@ class SiteRegressionTests(unittest.TestCase):
 
     def test_homepage_api_copy_has_no_internal_legacy_terminology(self):
         for page, sentence, legacy in (
-            ("index.html", '17 production operations</a>.', "legacy operations"),
-            ("index-fr.html", '17 opérations en production</a>.', "opérations historiques"),
+            ("index.html", 'Three commercial APIs</h2>', "legacy operations"),
+            ("index-fr.html", 'Trois API commerciales</h2>', "opérations historiques"),
         ):
             source = (ROOT / page).read_text(encoding="utf-8")
             self.assertIn(sentence, source)
@@ -327,8 +327,8 @@ class SiteRegressionTests(unittest.TestCase):
     def test_homepage_scanner_ctas_are_public_and_bilingual(self):
         english = (ROOT / "index.html").read_text(encoding="utf-8")
         french = (ROOT / "index-fr.html").read_text(encoding="utf-8")
-        self.assertIn('href="free-scanner.html">Free MCP Scanner', english)
-        self.assertIn('href="free-scanner-fr.html">Scanner MCP gratuit', french)
+        self.assertIn('href="free-scanner.html">Try the free MCP scanner', english)
+        self.assertIn('href="free-scanner-fr.html">Essayer le scanner MCP gratuit', french)
         self.assertNotIn("portal.dunavryn.com", english)
         self.assertNotIn("portal.dunavryn.com", french)
 

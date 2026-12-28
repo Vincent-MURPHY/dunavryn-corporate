@@ -1,0 +1,11 @@
+/* Scoped R5 homepage refinement; no shared navigation or customer flow changes. */
+body[data-r5-home] #trust-evaluation-example .r5-evaluation {border:1px solid #dce3f4;border-radius:16px;background:#f7f8ff;padding:clamp(16px,3vw,32px);color:#182b4b}
+body[data-r5-home] .r5-evaluation-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body[data-r5-home] .r5-evaluation-grid article {min-width:0;background:#fff;border:1px solid #dce3f4;border-radius:12px;padding:clamp(12px,2vw,24px)}
+body[data-r5-home] .r5-evaluation-grid dt {font-size:.875rem;font-weight:600;color:#526581}
+body[data-r5-home] .r5-evaluation-grid dd {margin:0 0 12px;overflow-wrap:anywhere}
+body[data-r5-home] .r5-evaluation-result {margin-top:16px;padding:16px;border-left:4px solid #a47722;background:#fff8e6;color:#182b4b}
+body[data-r5-home] .r5-evaluation-result p {margin-bottom:0}
+body[data-r5-home] #developer-resources .card {min-width:0}
+body[data-r5-home] .hero .actions {flex-wrap:wrap}
+@media(max-width:680px){body[data-r5-home] .r5-evaluation-grid{grid-template-columns:1fr}}

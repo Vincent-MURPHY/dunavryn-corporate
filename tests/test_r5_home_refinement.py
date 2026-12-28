@@ -1,0 +1,48 @@
+import re
+import unittest
+from pathlib import Path
+from html.parser import HTMLParser
+
+ROOT=Path(__file__).resolve().parents[1]
+PRODUCTS=("Global Trust Index API","European Intelligence API","Trust Evaluation Engine API")
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids=[]
+        self.hrefs=[]
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if "id" in attrs:self.ids.append(attrs["id"])
+        if tag=="a" and "href" in attrs:self.hrefs.append(attrs["href"])
+
+class HomeRefinement(unittest.TestCase):
+    def test_bilingual_homepage_hierarchy_and_disclosure(self):
+        for suffix,headline,example in (("","An approved AI tool can change.","Illustrative example"),("-fr","Un outil d’IA approuvé peut changer.","Exemple illustratif")):
+            source=(ROOT/f"index{suffix}.html").read_text()
+            parser=Page();parser.feed(source)
+            expected=["product","trust-evaluation-example","gti-global-discovery","developer-resources","enterprise-access"]
+            self.assertEqual([x for x in parser.ids if x in expected],expected)
+            self.assertIn(f"<h1>{headline}</h1>",source)
+            self.assertIn(example,source)
+            self.assertEqual(source.count('href="free-scanner'+suffix+'.html"'),1)
+            self.assertIn(f'href="docs/commercial-apis{suffix}.html"',source)
+            self.assertIn(f'href="/docs/access{suffix}.html"',source)
+            self.assertEqual(source.count("mailto:vincent@dunavryn.com"),1)
+            self.assertNotIn("17 production operations",source)
+            self.assertNotIn("17 opérations en production",source)
+            for product in PRODUCTS:
+                self.assertEqual(source.count("<h3>"+product+"</h3>"),1)
+            self.assertEqual(len(parser.ids),len(set(parser.ids)))
+            for key in ("web_records_processed","mcp_declarations","mcp_tool_listings"):
+                self.assertRegex(source,rf"<!--metric:{key}:integer-->[^<]+<!--/metric-->")
+    def test_developer_catalogue_preserved(self):
+        for suffix in ("","-fr"):
+            source=(ROOT/f"developers{suffix}.html").read_text()
+            for product in PRODUCTS:self.assertIn(product,source)
+            self.assertIn('id="api-families"',source)
+            self.assertIn("r5-developer-tools.js",source)
+            for anchor in ("global-trust-index-api","european-intelligence-api","trust-evaluation-engine-api"):
+                self.assertIn(f"docs/commercial-apis{suffix}.html#{anchor}",source)
+
+if __name__=="__main__":
+    unittest.main()
