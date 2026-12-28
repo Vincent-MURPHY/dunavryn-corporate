@@ -35,6 +35,11 @@ class HomeRefinement(unittest.TestCase):
             self.assertEqual(len(parser.ids),len(set(parser.ids)))
             for key in ("web_records_processed","mcp_declarations","mcp_tool_listings"):
                 self.assertRegex(source,rf"<!--metric:{key}:integer-->[^<]+<!--/metric-->")
+    def test_homepage_footer_not_augmented_by_shared_navigation(self):
+        navigation=(ROOT/"assets/navigation.js").read_text()
+        self.assertIn("if(foot&&!document.body.hasAttribute('data-r5-home')){",navigation)
+        for suffix in ("","-fr"):
+            self.assertIn(f'href="ats-signal{suffix}.html">MCP RADAR', (ROOT/f"index{suffix}.html").read_text())
     def test_developer_catalogue_preserved(self):
         for suffix in ("","-fr"):
             source=(ROOT/f"developers{suffix}.html").read_text()
