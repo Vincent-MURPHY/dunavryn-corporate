@@ -30,3 +30,9 @@ Scope: DEV candidate only. No production deployment or Golden L3 release sign-of
 | Signed Golden L3 and founder production approval | REQUIRED; NO GO to production |
 
 Intelligence yield remains the primary release objective: independent measurements of extracted, resolved, correlated, enriched, qualified and commercially exposed evidence are required before promotion. No candidate-only counter is authorized for publication.
+
+## 28 December follow-up: compact discovery callout
+
+The founder supplied the current published homepage callout. The live production homepage at https://dunavryn.com/ was independently checked: it displayed 105.60B web records processed and, in its detailed discovery snapshot, exactly 105,596,073,497 web records processed, 726,829 MCP declarations and 1,012,414 tool listings. These agree with the previously supplied web checkpoint and publication; this is reconciliation of existing public evidence, not promotion of new candidate operational data. No fresh all-source operational reading is claimed here.
+
+The R5 DEV candidate therefore updates only the previously published web-record counter in the single public snapshot, retains the other published counters and regenerates all ten bilingual surfaces. It restores a compact hero callout with one linked Global Trust Index action (“Check with DUNAVRYN” / “Vérifier avec DUNAVRYN”), a clear observation caveat and MCP RADAR attribution. The detailed lower section remains synchronized from the same snapshot. The founder's non-intrusive positioning is applied in both languages; the three blended illustrations are unchanged. This is DEV presentation only, not a production release.

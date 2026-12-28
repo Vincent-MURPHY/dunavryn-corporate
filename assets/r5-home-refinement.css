@@ -123,3 +123,89 @@ body[data-r5-home] #gti-global-discovery .r5-global-layout {
   body.premium-home[data-r5-home] main > .section,
   body.premium-home[data-r5-home] main > #gti-global-discovery {padding-block:46px !important;}
 }
+
+/* Production-authorized discovery callout, compact and integrated into the hero. */
+body.premium-home[data-r5-home] main .hero-grid { padding-bottom:clamp(20px,3vw,40px); }
+body.premium-home[data-r5-home] .r5-discovery-callout {
+  border-top:1px solid #dfe6f5;
+  padding-block:clamp(16px,2.4vw,28px) clamp(24px,3.8vw,48px);
+  text-align:left;
+  color:#182b4b;
+}
+body.premium-home[data-r5-home] .r5-discovery-callout h2 {
+  margin:0 0 12px!important;
+  font-family:inherit;
+  font-size:clamp(11px,1.3vw,14px)!important;
+  font-weight:750;
+  letter-spacing:.075em;
+  line-height:1.45;
+  color:#526581;
+}
+body[data-r5-home] .r5-discovery-callout-row {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(16px,3vw,48px);
+}
+body[data-r5-home] .r5-discovery-callout dl {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2vw,28px);
+  margin:0;
+}
+body[data-r5-home] .r5-discovery-callout dl > div {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:5px;
+}
+body[data-r5-home] .r5-discovery-callout dt {
+  order:1;
+  color:#526581;
+  font-size:clamp(12px,1.45vw,15px);
+  line-height:1.4;
+}
+body[data-r5-home] .r5-discovery-callout dd {
+  order:0;
+  margin:0;
+  font-size:clamp(26px,4.2vw,48px);
+  font-weight:750;
+  color:#182b4b;
+  line-height:1.12;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+}
+body[data-r5-home] .r5-discovery-callout-link {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-self:end;
+  gap:4px;
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+  padding:12px 19px;
+  border:1px solid #bccbdc;
+  border-radius:6px;
+  background:#fff;
+  color:#182b4b!important;
+  text-decoration:none;
+  line-height:1.35;
+}
+body[data-r5-home] .r5-discovery-callout-link strong {font-size:clamp(15px,1.7vw,18px);}
+body[data-r5-home] .r5-discovery-callout-link span {font-size:13px;color:#526581;}
+body[data-r5-home] .r5-discovery-callout-link:hover {border-color:#182b4b;background:#f7f9ff;}
+body[data-r5-home] .r5-discovery-callout-link:focus-visible {outline:2px solid #182b4b;outline-offset:3px;}
+body.premium-home[data-r5-home] .r5-discovery-callout p.r5-discovery-callout-note,
+body.premium-home[data-r5-home] .r5-discovery-callout p.r5-discovery-callout-credit {
+  margin:9px 0 0!important;
+  color:#526581;
+  font-size:12px!important;
+  line-height:1.5;
+}
+body.premium-home[data-r5-home] .r5-discovery-callout p.r5-discovery-callout-credit {font-weight:650;}
+@media(max-width:680px){
+  body[data-r5-home] .r5-discovery-callout-row {grid-template-columns:1fr;gap:14px;}
+  body[data-r5-home] .r5-discovery-callout-link {justify-self:start;}
+  body[data-r5-home] .r5-discovery-callout dd {font-size:clamp(24px,7vw,36px);}
+}

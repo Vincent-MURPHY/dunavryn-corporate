@@ -47,6 +47,15 @@ for (const fr of [false,true]) for (const width of [390,768,1440]) {
       const displayed=fr?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):v.toLocaleString('en-US');
       await expect(page.locator('#global-discovery-snapshot')).toContainText(displayed);
     }
+    const callout = page.locator('#r5-discovery-callout');
+    await expect(callout).toBeVisible();
+    const shortWeb=(snapshot.metrics.web_records_processed/1e9).toFixed(2);
+    await expect(callout.locator('dd').nth(0)).toHaveText(fr?shortWeb.replace('.',',')+' Md':shortWeb+'B');
+    await expect(callout.locator('dd').nth(1)).toHaveText(fr?snapshot.metrics.mcp_declarations.toLocaleString('en-US').replace(/,/g,' '):snapshot.metrics.mcp_declarations.toLocaleString('en-US'));
+    await expect(callout.locator('a')).toHaveCount(1);
+    await expect(callout.locator('a')).toContainText(fr?'Vérifier avec DUNAVRYN':'Check with DUNAVRYN');
+    await expect(callout.locator('a')).toHaveAttribute('href','global-trust-index'+suffix+'.html');
+    await expect(page.locator('.hero')).toContainText(fr?'nous n’avons pas besoin d’exécuter les outils évalués':'we do not need to execute the tools being assessed');
     await expect(page.locator('#enterprise-access .actions a')).toHaveCount(1);
     await expect(page.locator('#enterprise-access .actions a')).toHaveAttribute('href',new RegExp(`/docs/access${suffix}\\.html$`));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);

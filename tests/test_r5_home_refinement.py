@@ -35,6 +35,24 @@ class HomeRefinement(unittest.TestCase):
             self.assertEqual(len(parser.ids),len(set(parser.ids)))
             for key in ("web_records_processed","mcp_declarations","mcp_tool_listings"):
                 self.assertRegex(source,rf"<!--metric:{key}:integer-->[^<]+<!--/metric-->")
+    def test_compact_discovery_callout_and_non_intrusive_positioning(self):
+        for suffix,action,claim in (
+            ("", "Check with DUNAVRYN", "without being intrusive — we do not need to execute the tools being assessed."),
+            ("-fr", "Vérifier avec DUNAVRYN", "sans être intrusifs — nous n’avons pas besoin d’exécuter les outils évalués."),
+        ):
+            source = (ROOT/f"index{suffix}.html").read_text()
+            self.assertIn(claim, source)
+            self.assertEqual(source.count('id="r5-discovery-callout"'), 1)
+            callout = source.split('id="r5-discovery-callout"',1)[1].split('</aside>',1)[0]
+            self.assertRegex(callout, r'<!--metric:web_records_processed:billion-->[^<]+<!--/metric-->')
+            self.assertRegex(callout, r'<!--metric:mcp_declarations:integer-->[^<]+<!--/metric-->')
+            self.assertRegex(callout, r'<!--metric:checkpoint_date:date-->[^<]+<!--/metric-->')
+            self.assertIn(action, callout)
+            self.assertIn(f'href="global-trust-index{suffix}.html"', callout)
+            self.assertEqual(callout.count('href='), 1)
+            self.assertIn('DUNAVRYN MCP RADAR',callout)
+            self.assertLess(source.index('id="r5-discovery-callout"'), source.index('id="product"'))
+
     def test_homepage_footer_not_augmented_by_shared_navigation(self):
         navigation=(ROOT/"assets/navigation.js").read_text()
         self.assertIn("if(foot&&!document.body.hasAttribute('data-r5-home')){",navigation)
