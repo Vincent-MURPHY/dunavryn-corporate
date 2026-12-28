@@ -40,6 +40,18 @@ class HomeRefinement(unittest.TestCase):
         self.assertIn("if(foot&&!document.body.hasAttribute('data-r5-home')){",navigation)
         for suffix in ("","-fr"):
             self.assertIn(f'href="ats-signal{suffix}.html">MCP RADAR', (ROOT/f"index{suffix}.html").read_text())
+    def test_blended_art_bilingual_and_scoped(self):
+        for suffix in ("","-fr"):
+            source=(ROOT/f"index{suffix}.html").read_text()
+            names=("r5-home-shield.webp", f"r5-home-evaluation{suffix}.webp", "r5-home-global-intelligence.webp")
+            for name in names:
+                self.assertEqual(source.count(f'src="assets/{name}"'),1)
+                self.assertTrue((ROOT/"assets"/name).is_file())
+            self.assertEqual(source.count('class="r5-art'),3)
+        css=(ROOT/"assets/r5-home-refinement.css").read_text()
+        self.assertIn("mask-composite:intersect",css)
+        self.assertIn("body[data-r5-home] .r5-visual-row",css)
+
     def test_developer_catalogue_preserved(self):
         for suffix in ("","-fr"):
             source=(ROOT/f"developers{suffix}.html").read_text()

@@ -9,3 +9,117 @@ body[data-r5-home] .r5-evaluation-result p {margin-bottom:0}
 body[data-r5-home] #developer-resources .card {min-width:0}
 body[data-r5-home] .hero .actions {flex-wrap:wrap}
 @media(max-width:680px){body[data-r5-home] .r5-evaluation-grid{grid-template-columns:1fr}}
+
+/* R5 visual integration — the images fade into the canvas, not into cards. */
+body[data-r5-home] { background:#fff; }
+body[data-r5-home] main { background:#fff; }
+body.premium-home[data-r5-home] main .hero {
+  background:radial-gradient(ellipse at 87% 45%,#eef1ff 0,transparent 58%),#fff !important;
+}
+body.premium-home[data-r5-home] main .hero-grid {
+  gap:clamp(16px,3vw,48px);
+  padding-block:clamp(48px,7vw,100px);
+}
+body[data-r5-home] .r5-art {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  background:none;
+  border:0;
+  padding:0;
+  box-shadow:none;
+  overflow:visible;
+}
+body.premium-home[data-r5-home] main .r5-art img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  max-height:none;
+  object-fit:contain;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  filter:none !important;
+  /* Both axes gently fade at the outer edge, preserving the logo and subject. */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);
+  mask-composite:intersect;
+}
+body[data-r5-home] .r5-visual-row {
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,60px);
+  margin:clamp(20px,3vw,40px) 0;
+}
+body[data-r5-home] .r5-visual-row > * { min-width:0; }
+body.premium-home[data-r5-home] main > .section {
+  padding-block:clamp(52px,7vw,96px);
+}
+body[data-r5-home] #trust-evaluation-example .r5-evaluation {
+  background:none;
+  border:0;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
+}
+body[data-r5-home] .r5-evaluation-grid {
+  gap:clamp(12px,2vw,24px);
+}
+body[data-r5-home] .r5-evaluation-grid article {
+  border:0;
+  border-top:2px solid #dfe6f5;
+  border-radius:0;
+  padding:16px 0 0;
+}
+body[data-r5-home] .r5-evaluation-grid h3 { font-size:clamp(19px,2vw,24px); }
+body[data-r5-home] .r5-evaluation-result {
+  background:#fff9ed;
+  border-radius:0;
+}
+body.premium-home[data-r5-home] main > #gti-global-discovery {
+  background:#fff !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  margin:0 auto !important;
+  padding:clamp(52px,7vw,96px) 0 !important;
+  width:90%;
+  text-align:left;
+}
+body.premium-home[data-r5-home] main #gti-global-discovery h2 {
+  font-size:clamp(30px,3.8vw,52px) !important;
+}
+body[data-r5-home] #global-discovery-snapshot {
+  border:0;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+body[data-r5-home] #gti-global-discovery p {
+  margin-block:12px !important;
+  line-height:1.55 !important;
+}
+body[data-r5-home] #gti-global-discovery .r5-global-layout {
+  grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+}
+@media(max-width:900px){
+  body[data-r5-home] .r5-visual-row,
+  body[data-r5-home] #gti-global-discovery .r5-global-layout {
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+  }
+  body[data-r5-home] .r5-art { max-width:680px; margin-inline:auto; }
+  body[data-r5-home] .r5-global-art { grid-row:1; }
+  body.premium-home[data-r5-home] main .hero-grid {gap:18px;padding-block:42px;}
+}
+@media(max-width:680px){
+  body[data-r5-home] .r5-evaluation-grid {grid-template-columns:1fr}
+  body.premium-home[data-r5-home] main > .section,
+  body.premium-home[data-r5-home] main > #gti-global-discovery {padding-block:46px !important;}
+}
