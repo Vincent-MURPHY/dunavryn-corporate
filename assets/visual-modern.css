@@ -1,0 +1,492 @@
+
+/* =========================================
+   DUNAVRYN — MODERN DESIGN SYSTEM V3
+   DEV PREVIEW ONLY
+   ========================================= */
+
+:root {
+    --forest: #142d50;
+    --ivory: #ffffff;
+    --graphite: #102749;
+    --muted: #526581;
+    --rule: #e4eaf3;
+    --paper: #f7f9fd;
+    --navy: #102749;
+    --cobalt: #405ac9;
+    --violet: #6355d9;
+    --surface: #f5f7fc;
+    --radius: 16px;
+}
+
+body {
+    background: #fff !important;
+    color: var(--navy);
+    font-family: Inter, -apple-system,
+      BlinkMacSystemFont, "Segoe UI",
+      Arial, sans-serif !important;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    width: 90%;
+    max-width: 1240px;
+}
+
+a, .product-link {
+    color: var(--cobalt);
+}
+
+a:focus-visible {
+    outline-color: var(--violet);
+}
+
+/* Modern typography */
+
+h1, h2, h3, h4 {
+    font-family: inherit !important;
+    color: var(--navy);
+}
+
+body:not(.lab) main h1 {
+    font-size: clamp(42px,5.5vw,76px) !important;
+    font-weight: 750 !important;
+    letter-spacing: -.055em !important;
+    line-height: 1.05 !important;
+    margin-bottom: 24px !important;
+}
+
+body:not(.lab) main h2 {
+    font-size: clamp(28px,3.3vw,44px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -.04em !important;
+    line-height: 1.16 !important;
+    margin-bottom: 18px !important;
+}
+
+h3 {
+    font-size: clamp(19px,2vw,24px);
+    font-weight: 650;
+    letter-spacing: -.025em;
+}
+
+.eyebrow, .num {
+    color: var(--violet) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.lead, .detail p, .cards p {
+    color: var(--muted);
+}
+
+/* Lightweight corporate navigation */
+
+body > header {
+    background: rgba(255,255,255,.96) !important;
+    border-bottom: 1px solid #e8edf5 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(16px);
+}
+
+body > header nav.wrap {
+    min-height: 74px;
+}
+
+body > header .brand {
+    color: var(--navy) !important;
+    font-weight: 750;
+    letter-spacing: .025em;
+}
+
+body > header .brand img {
+    filter: none !important;
+}
+
+header nav .links a,
+header nav .links summary {
+    color: #344967;
+    font-weight: 550;
+}
+
+header nav .links details > div {
+    background: white;
+    border: 1px solid #e5eaf4;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px #10274914;
+    padding: 10px;
+}
+
+header nav .lang-current,
+header nav .lang-switch {
+    border: 0;
+    border-radius: 20px;
+    color: var(--navy);
+}
+
+header nav .lang-current {
+    background: #edf0fc;
+}
+
+.links .signin-menu > summary {
+    border: 0;
+    border-radius: 24px;
+    background: var(--navy);
+    color: white !important;
+}
+
+/* Hero — white, cobalt and lavender */
+
+main .hero,
+main .subhero {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(
+        ellipse at 92% 10%,
+        #dcd5ff 0,
+        transparent 48%
+      ),
+      radial-gradient(
+        ellipse at 85% 85%,
+        #e1edff 0,
+        transparent 48%
+      ),
+      #fff !important;
+    border: 0 !important;
+    color: var(--navy) !important;
+}
+
+main .hero h1,
+main .hero h1 em,
+main .subhero h1 {
+    color: var(--navy) !important;
+}
+
+main .hero p,
+main .subhero p,
+main .hero p[style*="55c5ff"] {
+    color: var(--muted) !important;
+    font-size: clamp(16px,1.5vw,19px);
+}
+
+body:not(.lab) > main .hero-grid {
+    grid-template-columns:
+        minmax(0,1.05fr) minmax(0,.95fr);
+    gap: clamp(32px,5vw,72px);
+    padding-block: clamp(50px,7vw,100px);
+    align-items: center;
+}
+
+body:not(.lab) > main .subhero > .wrap {
+    padding-block: clamp(45px,6vw,84px);
+}
+
+.hero .visual {
+    background: transparent !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+.hero .visual img,
+.section figure img,
+.ats-signal-hero > img {
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+.hero .visual-label {
+    color: #697d9a !important;
+    letter-spacing: .1em;
+}
+
+/* Modern pill-shaped actions */
+
+.button, .portal-button,
+.btn.primary, .navcta,
+.hero .button {
+    border: 1px solid transparent !important;
+    border-radius: 24px !important;
+    background: var(--navy) !important;
+    color: #fff !important;
+    font-weight: 650;
+    padding: 12px 22px;
+}
+
+.outline, .secondary-button,
+.actions > a:not(.button),
+.dev-actions > a:not(.button),
+.page-actions > a:not(.button) {
+    border: 0 !important;
+    border-radius: 24px !important;
+    background: transparent !important;
+    color: var(--cobalt) !important;
+}
+
+.button:hover, .portal-button:hover,
+.btn.primary:hover {
+    background: var(--cobalt) !important;
+    text-decoration: none;
+}
+
+.outline:hover {
+    background: #edf1fc !important;
+}
+
+/* Spacious sections, fewer boxes */
+
+body:not(.lab) > main .section {
+    padding-block: clamp(36px,5vw,72px);
+}
+
+main .cards {
+    display: grid;
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+    gap: clamp(24px,3vw,48px);
+    border: 0;
+    margin-top: 32px;
+}
+
+main .cards article,
+main .cards article:not(:has(>.num)),
+main .ats-product-cards article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0 20px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-width: 0;
+}
+
+main .cards article h3 {
+    color: var(--navy);
+}
+
+main .cards article a {
+    color: var(--cobalt);
+    font-weight: 600;
+}
+
+main .ats-product {
+    background: #f7f9fd !important;
+    border: 0 !important;
+}
+
+main .ats-panel {
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 40px #20375e12;
+}
+
+main .ats-capabilities article {
+    border-top: 2px solid #d5def5;
+}
+
+main .detail article {
+    border-color: #e5ebf5;
+}
+
+main .strip {
+    background: #f5f7fc;
+    border: 0;
+}
+
+main .strip .wrap {
+    color: #526581;
+}
+
+/* Homepage callout — lighter and smaller */
+
+.hero .trust-check-callout {
+    background: rgba(255,255,255,.8) !important;
+    border: 1px solid #e3e8f5 !important;
+    border-radius: 16px !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 8px 30px #20375e0a;
+}
+
+.hero .trust-check-callout h2 {
+    color: var(--navy) !important;
+    font-size: clamp(17px,1.6vw,22px) !important;
+    letter-spacing: -.025em !important;
+    font-weight: 650 !important;
+    margin-bottom: 10px !important;
+}
+
+.hero .trust-check-callout a {
+    background: var(--navy) !important;
+    color: white !important;
+    border-radius: 24px !important;
+    padding: 8px 18px !important;
+}
+
+/* Discovery metrics — no heavy black rectangle */
+
+main #gti-global-discovery {
+    background: rgba(255,255,255,.85) !important;
+    color: var(--navy) !important;
+    border: 1px solid #e2e8f5 !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
+    box-shadow: 0 10px 36px #20375e0a;
+}
+
+main #gti-global-discovery h2 {
+    color: var(--navy) !important;
+    font-size: 21px !important;
+}
+
+main #gti-global-discovery .discovery-total {
+    color: var(--navy) !important;
+    font-weight: 750;
+    letter-spacing: -.045em;
+}
+
+main #gti-global-discovery p,
+main #gti-global-discovery span,
+main #gti-global-discovery .discovery-label {
+    color: var(--muted) !important;
+}
+
+main #gti-global-discovery a {
+    color: var(--cobalt) !important;
+}
+
+main #gti-global-discovery .discovery-metric {
+    background: #f5f7fd !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+}
+
+main #gti-global-discovery .discovery-metric strong {
+    color: var(--navy) !important;
+}
+
+main .hero #gti-global-discovery .discovery-total {
+    font-size: clamp(22px,2.6vw,34px) !important;
+}
+
+/* Developer and enterprise surfaces */
+
+main .forest, main .value-band {
+    background: linear-gradient(
+        135deg,#102749,#203e72
+    ) !important;
+    color: white;
+}
+
+main .forest h2,
+main .forest h3,
+main .value-band h2,
+main .value-band h3 {
+    color: white !important;
+}
+
+main .forest p,
+main .value-band p {
+    color: #d3def2;
+}
+
+main .forest .eyebrow,
+main .value-band .eyebrow {
+    color: #aabdf5 !important;
+}
+
+main .forest .button {
+    background: white !important;
+    color: var(--navy) !important;
+}
+
+main .forest pre {
+    background: #0c1d38;
+    color: #dbe6ff;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px #00000018;
+}
+
+.roi-results {
+    background: var(--navy);
+    border-radius: 16px;
+}
+
+.roi-grid input {
+    border-radius: 8px;
+    border-color: #d5deed;
+}
+
+/* Modern footer */
+
+footer {
+    background: #f5f7fc !important;
+    color: var(--navy) !important;
+    border-top: 1px solid #e3e9f4;
+}
+
+footer .brand,
+footer h4 {
+    color: var(--navy) !important;
+}
+
+footer p, footer .legal,
+footer .foot a:not(.brand),
+footer #contact a {
+    color: #526581 !important;
+}
+
+footer .legal {
+    border-color: #e0e6f0;
+}
+
+/* Responsive design */
+
+@media(max-width: 1050px) {
+    header nav .mobile-toggle {
+        border: 1px solid #e2e8f5;
+        border-radius: 20px;
+        background: #fff;
+    }
+    header nav .links details > div {
+        background: #f5f7fc;
+        box-shadow: none;
+    }
+}
+
+@media(max-width: 900px) {
+    body:not(.lab) > main .hero-grid {
+        grid-template-columns: minmax(0,1fr);
+        padding-block: 42px;
+        gap: 32px;
+    }
+    main .cards {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    body:not(.lab) main h1 {
+        font-size: clamp(36px,9vw,48px) !important;
+    }
+    main .cards {
+        grid-template-columns: minmax(0,1fr);
+        gap: 20px;
+    }
+    main .section {
+        padding-block: 32px !important;
+    }
+    main #gti-global-discovery {
+        padding: 12px !important;
+    }
+    main .hero #gti-global-discovery .discovery-total {
+        font-size: 22px !important;
+    }
+}

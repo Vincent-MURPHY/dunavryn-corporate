@@ -1,28 +1,9 @@
-# DUNAVRYN ATS — security boundary and interpretation
+# Developer API security and evidence interpretation
 
-Updated 2026-12-02. This page documents the restricted v0.1.0 preview and published research scope; it is not an independent security audit.
+Use HTTPS and an active Developer API key authorized for the target environment, scope and entitlement. Send it as a Bearer value from server-side code. Keep keys out of browser code, URLs, source control and logs. A 401 indicates a missing or invalid credential and a 403 indicates scope or entitlement denial. Handle 413 and 422 as invalid input, 429 as quota exhaustion and 503 as unavailable evidence. Follow `Retry-After` when supplied.
 
-## Assessment boundary
+Submit synthetic or explicitly authorised metadata. For MCP discovery, confirm authorization for the target and provide explicit consent. An assessment of a declared inventory or a discovery operation does not execute MCP tools, establish tool identity or permissions, or observe runtime behaviour. Fingerprint changes identify metadata differences. `no_observed_indicators` describes the evidence reviewed in that request.
 
-MCP tool inventory metadata → validation → canonical SHA-256 fingerprints → optional baseline comparison → heuristic suspicious-instruction review → structured evidence. This metadata assessment does not execute tools, grant permissions, detect runtime exfiltration or prove provider identity.
+Preserve baselines, evidence provenance, source coverage and freshness under access control. Treat stale, incomplete and unavailable evidence explicitly. Apply independent authorization and tool allowlists according to the consuming environment’s policy. A review finding does not grant authorization or certification.
 
-Indicators may include tool-description attempts to override instructions or request secrets. Heuristic signals may produce both false positives and false negatives. A changed hash indicates a changed serialised definition, not an established threat. No observed indicator is not proof of safety.
-
-## Integration controls
-
-- Submit only synthetic or explicitly authorised MCP tool metadata. Do not send credentials, confidential information or personal customer data.
-- Use HTTPS and short-lived scoped credentials where supported; keep sandbox Bearer credentials server-side.
-- Apply independent authorisation and tool allowlisting in the consuming environment.
-- Record baseline provenance, protect integrity and request renewed approval for relevant changes.
-- Rate-limit callers and treat 401, 413, 422, 429 and server failures as unavailable evidence rather than successful evaluation.
-- Do not use ATS observations as a sole automatic enforcement or certification decision.
-
-## Validation limitations
-
-Initial internal 144-case reference benchmark on 18 real MCP tools: precision 75%, recall 75%, false-positive rate 25%. A tuned result on the same cases achieved 100% precision/recall and 0% observed FPR, but it does not represent independent held-out production accuracy. Stripe MCP controlled evaluation is a separate laboratory sample; no financial operation was executed. No measured customer SLA, field accuracy or broad continuous monitoring coverage is established by these publications.
-
-Research: https://dunavryn.com/research.html
-Dated structured evidence: https://dunavryn.com/evidence/latest.json
-OpenAPI: https://dunavryn.com/docs/openapi.json
-
-Security disclosures: vincent@dunavryn.com. Do not include live secrets in email.
+See the [production REST reference](https://dunavryn.com/docs/api.html), the [French guide](https://dunavryn.com/docs/security-fr.html) or the [research and published evidence](https://dunavryn.com/research.html). For security reporting, contact vincent@dunavryn.com and omit credentials and customer records.

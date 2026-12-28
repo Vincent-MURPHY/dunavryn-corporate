@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 760 420">
+    <defs>
+      <linearGradient id="bg" x2="1" y2="1">
+        <stop stop-color="#fafbff"/>
+        <stop offset="1" stop-color="#e7edfc"/>
+      </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="758" height="418"
+    rx="22" fill="url(#bg)" stroke="#d6e0f2"/>
+    <rect x="40" y="55" width="440" height="310" rx="12" fill="#20375e" stroke="#20375e"/><text x="260" y="100" font-size="22" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">ATS / API</text><rect x="75" y="130" width="250" height="8" rx="4" fill="#8ca9df" opacity=".8"/><rect x="100" y="161" width="180" height="8" rx="4" fill="#8ca9df" opacity=".8"/><rect x="75" y="192" width="290" height="8" rx="4" fill="#8ca9df" opacity=".8"/><rect x="100" y="223" width="210" height="8" rx="4" fill="#8ca9df" opacity=".8"/><rect x="75" y="254" width="270" height="8" rx="4" fill="#8ca9df" opacity=".8"/><rect x="100" y="285" width="150" height="8" rx="4" fill="#8ca9df" opacity=".8"/><rect x="410" y="115" width="310" height="210" rx="12" fill="#fff" stroke="#b5c5e6"/><text x="565" y="150" font-size="18" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">Enterprise integration</text><rect x="430" y="175" width="270" height="34" rx="12" fill="#eef3ff" stroke="#b5c5e6"/><text x="565" y="197" font-size="13" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">Global Trust Index</text><rect x="430" y="218" width="270" height="34" rx="12" fill="#eef3ff" stroke="#b5c5e6"/><text x="565" y="240" font-size="13" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">European Intelligence</text><rect x="430" y="261" width="270" height="34" rx="12" fill="#eef3ff" stroke="#b5c5e6"/><text x="565" y="283" font-size="13" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">Trust Evaluation Engine</text></svg>

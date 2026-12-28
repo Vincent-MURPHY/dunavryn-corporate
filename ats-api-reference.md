@@ -1,61 +1,7 @@
-![DUNAVRYN](assets/dunavryn-mark.svg)
+# DUNAVRYN Unified Developer API — Production
 
-**DUNAVRYN · Agent Trust Signal**
+The production Developer API base URL is `https://developer-api.dunavryn.com`. Its OpenAPI 3.1 contract is version `1.0.0` and uses the published `/v1/` operation paths.
 
-# Agent Trust Signal — API reference
+Use the [REST reference](https://dunavryn.com/docs/api.md) for all operations and scopes, the [production OpenAPI](https://developer-api.dunavryn.com/developer/openapi.json) for parameters and schemas and the [Quickstart](https://dunavryn.com/docs/quickstart.html) for a server-side example. The [French reference](https://dunavryn.com/docs/api-fr.html) covers the same operations. A Developer API key and the appropriate grant are required for protected requests.
 
-DUNAVRYN | 29 November 2026 | Engineering preview
-
-## Availability and access
-This reference covers the restricted engineering preview v0.1.0. Public cloud access is not confirmed. Obtain the authorised service URL and authentication instructions from vincent@dunavryn.com. Do not send credentials or confidential tool definitions to public demonstrations.
-
-## Endpoint inventory
-| Method | Path | Input |
-|---|---|---|
-| GET | /health | None |
-| POST | /v1/assessments/mcp/tools | tools, optional baseline |
-
-
-
-
-
-This public contract covers health and MCP tool metadata assessment only.
-
-## Quickstart
-Set ATS_BASE_URL to the authorised endpoint and ATS_TOKEN to a valid identity token supplied via the agreed access procedure. The example assumes bearer authentication at the deployment boundary; confirm with the service operator.
-
-```bash
-curl --fail-with-body --max-time 30 "$ATS_BASE_URL/v1/assessments/mcp/tools" \
-  -H "Authorization: Bearer $ATS_TOKEN" \
-  -H 'Content-Type: application/json' \
-  --data '{"tools":[{"name":"quote","description":"Calculate a synthetic rental quote"}]}'
-```
-
-Save the returned fingerprints map as baseline in a subsequent request. Change the tool description, resubmit, and inspect drift.modified. Do not interpret a changed fingerprint as proof of malicious intent.
-
-## Tool assessment request
-tools: array of JSON objects with unique nonempty string names. Restricted preview requires 1–20 tools and a maximum 32768-byte request with Content-Length. baseline: optional mapping of tool names to lowercase SHA-256 hexadecimal hashes; restricted preview permits up to 20 entries.
-
-## Response
-- fingerprints: map of observed tool names to SHA-256 digests.
-- drift: null without baseline; otherwise added, removed and modified arrays.
-- findings: array of tool and rule identifiers.
-- status: review_required if drift or findings exist; otherwise no_observed_indicators.
-- limitations: scope disclaimer.
-
-## Errors
-HTTP 422: invalid inventory or schema; HTTP 413: restricted preview request exceeds body limit or required Content-Length is absent/invalid. Deployment authentication and infrastructure errors depend on the deployment boundary. Treat non-2xx as unavailable evidence, never as a successful assessment.
-
-## Architecture
-MCP tools/list → inventory validation → deterministic JSON serialization → SHA-256 fingerprint → baseline comparison + heuristic review → structured evidence. No MCP tool execution occurs in this assessment.
-
-## Evidence and limits
-Metadata review does not establish runtime behaviour, permissions, identity or safety. Internal benchmark: 144 synthetic cases across 18 real tools; 75% precision, 75% recall, 25% false-positive rate. Independent validation and full reproducibility artifacts are pending. No measured cloud latency or SLA is published.
-
-## Standards and references
-- [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Research and benchmark](https://dunavryn.com/research.html)
-- [Developers](https://dunavryn.com/developers.html)
-
-Contact: vincent@dunavryn.com
+ATS Signal and ASE review tool metadata. ATSI offers exact package version correlation and CVE lookup against the sources in the production contract. See the [security guide](https://dunavryn.com/docs/security.html) for limitations and independent authorization. The [European Observatory](https://dunavryn.com/european-intelligence.html) publishes a separate rights-filtered snapshot.

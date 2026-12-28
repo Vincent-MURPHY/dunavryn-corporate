@@ -28,10 +28,12 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_site_regression.py -v
           python3 -m unittest discover -s tests -p test_gti_collection_publisher.py -v
+          python3 -m unittest discover -s tests -p test_r5_home_refinement.py -v
+          python3 -m unittest discover -s tests -p test_r5_production_reconciliation.py -v
       - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
       - name: Start local website
         run: |
           python3 -m http.server 8000 > /tmp/site-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && exit 0; sleep 1; done
           exit 1
-      - run: npx playwright test tests/site-navigation.spec.js --workers=2 --reporter=list
+      - run: npx playwright test tests/site-navigation.spec.js tests/european-observatory-navigation.spec.js --workers=2 --reporter=list

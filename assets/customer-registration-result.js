@@ -6,8 +6,8 @@ window.dunavrynRegistrationResult = (result, french) => {
   let message;
   if (approved) {
     message = french
-      ? "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder à votre espace d'administration client."
-      : "Your organisation is already registered and approved. You can sign in to customer administration.";
+      ? "Votre organisation est déjà enregistrée et approuvée. Vous pouvez accéder au Portail client."
+      : "Your organisation is already registered and approved. You can sign in to the Customer Portal.";
   } else if (result.status === "provisioning") {
     message = french
       ? "Votre demande a été validée. Nous préparons votre accès au portail client."

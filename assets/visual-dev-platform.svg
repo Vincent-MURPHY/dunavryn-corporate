@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 760 440">
+<defs>
+ <linearGradient id="top" x2="1" y2="1">
+  <stop stop-color="#809cf2"/>
+  <stop offset="1" stop-color="#354eae"/>
+ </linearGradient>
+ <linearGradient id="base" x2="1" y2="1">
+  <stop stop-color="#eef1ff"/>
+  <stop offset="1" stop-color="#b9c9ed"/>
+ </linearGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#b8c9ff" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#f4f2eb" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="shadow">
+  <feDropShadow dx="0" dy="12" stdDeviation="15"
+   flood-color="#29467c" flood-opacity=".14"/>
+ </filter>
+</defs>
+<ellipse cx="380" cy="215" rx="340" ry="210"
+ fill="url(#glow)"/>
+<g fill="none" stroke="#aabce0" stroke-width="1">
+ <ellipse cx="380" cy="220" rx="310" ry="140"/>
+ <ellipse cx="380" cy="220" rx="260" ry="112"/>
+ <ellipse cx="380" cy="220" rx="210" ry="85"/>
+</g>
+<g stroke="#91a8d7" stroke-width="1.5"
+ stroke-dasharray="4 6" fill="none">
+ <path d="M380 220L115 90M380 220L645 90
+ M380 220L80 250M380 220L680 250
+ M380 220L185 365M380 220L575 365"/>
+</g>
+<g filter="url(#shadow)">
+ <path d="M220 254L380 168L540 254L380 340Z"
+  fill="url(#base)" stroke="#a6b8df"/>
+ <path d="M220 254V270L380 356V340Z"
+  fill="#a2b5de"/>
+ <path d="M540 254V270L380 356V340Z"
+  fill="#829bcf"/>
+ <path d="M220 211L380 125L540 211L380 297Z"
+  fill="#dbe4fa" stroke="#9eb4de"/>
+ <path d="M220 211V229L380 315V297Z"
+  fill="#8ca4d7"/>
+ <path d="M540 211V229L380 315V297Z"
+  fill="#6483c2"/>
+ <path d="M220 165L380 79L540 165L380 251Z"
+  fill="url(#top)"/>
+ <path d="M220 165V185L380 271V251Z"
+  fill="#425fa9"/>
+ <path d="M540 165V185L380 271V251Z"
+  fill="#253e80"/>
+</g>
+<g font-family="Arial,sans-serif"
+ text-anchor="middle">
+ <text x="380" y="169" fill="white"
+  font-size="35" font-weight="700">ATS</text>
+ <text x="380" y="193" fill="#e1e9ff"
+  font-size="11" letter-spacing="3">TRUST INTELLIGENCE</text>
+
+    <rect x="83" y="64"
+     width="64" height="52" rx="12"
+     fill="#f7f9ff" stroke="#a6b9e2"/>
+    <text x="115" y="95"
+     font-size="13" font-weight="600"
+     fill="#385a96">CT</text>
+    <rect x="613" y="64"
+     width="64" height="52" rx="12"
+     fill="#f7f9ff" stroke="#a6b9e2"/>
+    <text x="645" y="95"
+     font-size="13" font-weight="600"
+     fill="#385a96">DNS</text>
+    <rect x="48" y="224"
+     width="64" height="52" rx="12"
+     fill="#f7f9ff" stroke="#a6b9e2"/>
+    <text x="80" y="255"
+     font-size="13" font-weight="600"
+     fill="#385a96">WEB</text>
+    <rect x="648" y="224"
+     width="64" height="52" rx="12"
+     fill="#f7f9ff" stroke="#a6b9e2"/>
+    <text x="680" y="255"
+     font-size="13" font-weight="600"
+     fill="#385a96">MCP</text>
+    <rect x="153" y="339"
+     width="64" height="52" rx="12"
+     fill="#f7f9ff" stroke="#a6b9e2"/>
+    <text x="185" y="370"
+     font-size="13" font-weight="600"
+     fill="#385a96">PKG</text>
+    <rect x="543" y="339"
+     width="64" height="52" rx="12"
+     fill="#f7f9ff" stroke="#a6b9e2"/>
+    <text x="575" y="370"
+     font-size="13" font-weight="600"
+     fill="#385a96">API</text>
+<text x="380" y="402" fill="#385a96"
+ font-size="15" font-weight="700"
+ letter-spacing="3">MCP RADAR</text>
+</g></svg>

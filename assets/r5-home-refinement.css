@@ -1,0 +1,264 @@
+/* Scoped R5 homepage refinement; no shared navigation or customer flow changes. */
+body[data-r5-home] #trust-evaluation-example .r5-evaluation {border:1px solid #dce3f4;border-radius:16px;background:#f7f8ff;padding:clamp(16px,3vw,32px);color:#182b4b}
+body[data-r5-home] .r5-evaluation-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body[data-r5-home] .r5-evaluation-grid article {min-width:0;background:#fff;border:1px solid #dce3f4;border-radius:12px;padding:clamp(12px,2vw,24px)}
+body[data-r5-home] .r5-evaluation-grid dt {font-size:.875rem;font-weight:600;color:#526581}
+body[data-r5-home] .r5-evaluation-grid dd {margin:0 0 12px;overflow-wrap:anywhere}
+body[data-r5-home] .r5-evaluation-result {margin-top:16px;padding:16px;border-left:4px solid #a47722;background:#fff8e6;color:#182b4b}
+body[data-r5-home] .r5-evaluation-result p {margin-bottom:0}
+body[data-r5-home] #developer-resources .card {min-width:0}
+body[data-r5-home] .hero .actions {flex-wrap:wrap}
+@media(max-width:680px){body[data-r5-home] .r5-evaluation-grid{grid-template-columns:1fr}}
+
+/* R5 visual integration — the images fade into the canvas, not into cards. */
+body[data-r5-home] { background:#fff; }
+body[data-r5-home] main { background:#fff; }
+body.premium-home[data-r5-home] main .hero {
+  background:radial-gradient(ellipse at 87% 45%,#eef1ff 0,transparent 58%),#fff !important;
+}
+body.premium-home[data-r5-home] main .hero-grid {
+  gap:clamp(16px,3vw,48px);
+  padding-block:clamp(48px,7vw,100px);
+}
+body[data-r5-home] .r5-art {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  background:none;
+  border:0;
+  padding:0;
+  box-shadow:none;
+  overflow:visible;
+}
+body.premium-home[data-r5-home] main .r5-art img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  max-height:none;
+  object-fit:contain;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  filter:none !important;
+  /* Both axes gently fade at the outer edge, preserving the logo and subject. */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 90%,transparent);
+  mask-composite:intersect;
+}
+body[data-r5-home] .r5-visual-row {
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,60px);
+  margin:clamp(20px,3vw,40px) 0;
+}
+body[data-r5-home] .r5-visual-row > * { min-width:0; }
+body.premium-home[data-r5-home] main > .section {
+  padding-block:clamp(52px,7vw,96px);
+}
+body[data-r5-home] #trust-evaluation-example .r5-evaluation {
+  background:none;
+  border:0;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
+}
+body[data-r5-home] .r5-evaluation-grid {
+  gap:clamp(12px,2vw,24px);
+}
+body[data-r5-home] .r5-evaluation-grid article {
+  border:0;
+  border-top:2px solid #dfe6f5;
+  border-radius:0;
+  padding:16px 0 0;
+}
+body[data-r5-home] .r5-evaluation-grid h3 { font-size:clamp(19px,2vw,24px); }
+body[data-r5-home] .r5-evaluation-result {
+  background:#fff9ed;
+  border-radius:0;
+}
+body.premium-home[data-r5-home] main > #gti-global-discovery {
+  background:#fff !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  margin:0 auto !important;
+  padding:clamp(52px,7vw,96px) 0 !important;
+  width:90%;
+  text-align:left;
+}
+body.premium-home[data-r5-home] main #gti-global-discovery h2 {
+  font-size:clamp(30px,3.8vw,52px) !important;
+}
+body[data-r5-home] #global-discovery-snapshot {
+  border:0;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+}
+body[data-r5-home] #gti-global-discovery p {
+  margin-block:12px !important;
+  line-height:1.55 !important;
+}
+body[data-r5-home] #gti-global-discovery .r5-global-layout {
+  grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+}
+@media(max-width:900px){
+  body[data-r5-home] .r5-visual-row,
+  body[data-r5-home] #gti-global-discovery .r5-global-layout {
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+  }
+  body[data-r5-home] .r5-art { max-width:680px; margin-inline:auto; }
+  body[data-r5-home] .r5-global-art { grid-row:1; }
+  body.premium-home[data-r5-home] main .hero-grid {gap:18px;padding-block:42px;}
+}
+@media(max-width:680px){
+  body[data-r5-home] .r5-evaluation-grid {grid-template-columns:1fr}
+  body.premium-home[data-r5-home] main > .section,
+  body.premium-home[data-r5-home] main > #gti-global-discovery {padding-block:46px !important;}
+}
+
+/* Production-authorized discovery callout, compact and integrated into the hero. */
+body.premium-home[data-r5-home] main .hero-grid { padding-bottom:clamp(20px,3vw,40px); }
+body.premium-home[data-r5-home] .r5-discovery-callout {
+  border-top:1px solid #dfe6f5;
+  padding-block:clamp(16px,2.4vw,28px) clamp(24px,3.8vw,48px);
+  text-align:left;
+  color:#182b4b;
+}
+body.premium-home[data-r5-home] .r5-discovery-callout h2 {
+  margin:0 0 12px!important;
+  font-family:inherit;
+  font-size:clamp(11px,1.3vw,14px)!important;
+  font-weight:750;
+  letter-spacing:.075em;
+  line-height:1.45;
+  color:#526581;
+}
+body[data-r5-home] .r5-discovery-callout-row {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(16px,3vw,48px);
+}
+body[data-r5-home] .r5-discovery-callout dl {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2vw,28px);
+  margin:0;
+}
+body[data-r5-home] .r5-discovery-callout dl > div {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:5px;
+}
+body[data-r5-home] .r5-discovery-callout dt {
+  order:1;
+  color:#526581;
+  font-size:clamp(12px,1.45vw,15px);
+  line-height:1.4;
+}
+body[data-r5-home] .r5-discovery-callout dd {
+  order:0;
+  margin:0;
+  font-size:clamp(26px,4.2vw,48px);
+  font-weight:750;
+  color:#182b4b;
+  line-height:1.12;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+}
+body[data-r5-home] .r5-discovery-callout-link {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-self:end;
+  gap:4px;
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+  padding:12px 19px;
+  border:1px solid #bccbdc;
+  border-radius:6px;
+  background:#fff;
+  color:#182b4b!important;
+  text-decoration:none;
+  line-height:1.35;
+}
+body[data-r5-home] .r5-discovery-callout-link strong {font-size:clamp(15px,1.7vw,18px);}
+body[data-r5-home] .r5-discovery-callout-link span {font-size:13px;color:#526581;}
+body[data-r5-home] .r5-discovery-callout-link:hover {border-color:#182b4b;background:#f7f9ff;}
+body[data-r5-home] .r5-discovery-callout-link:focus-visible {outline:2px solid #182b4b;outline-offset:3px;}
+body.premium-home[data-r5-home] .r5-discovery-callout p.r5-discovery-callout-note,
+body.premium-home[data-r5-home] .r5-discovery-callout p.r5-discovery-callout-credit {
+  margin:9px 0 0!important;
+  color:#526581;
+  font-size:12px!important;
+  line-height:1.5;
+}
+body.premium-home[data-r5-home] .r5-discovery-callout p.r5-discovery-callout-credit {font-weight:650;}
+@media(max-width:680px){
+  body[data-r5-home] .r5-discovery-callout-row {grid-template-columns:1fr;gap:14px;}
+  body[data-r5-home] .r5-discovery-callout-link {justify-self:start;}
+  body[data-r5-home] .r5-discovery-callout dd {font-size:clamp(24px,7vw,36px);}
+}
+
+/* Retain the illustrated production trust-check callout alongside the qualified discovery figures. */
+body[data-r5-home] .r5-discovery-callout-row {
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);
+}
+body[data-r5-home] .r5-trust-check {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(96px,.48fr);
+  align-items:center;
+  gap:clamp(8px,1.3vw,20px);
+  padding:clamp(14px,2.4vw,25px);
+  border-radius:20px;
+  background:#fff;
+  color:#182b4b;
+}
+body[data-r5-home] .r5-trust-check-copy { min-width:0; }
+body.premium-home[data-r5-home] .r5-trust-check h3 {
+  margin:0 0 14px!important;
+  font-family:inherit;
+  font-size:clamp(17px,2vw,25px)!important;
+  line-height:1.22;
+  color:#102746;
+}
+body[data-r5-home] .r5-trust-check .r5-discovery-callout-link {
+  display:inline-flex;
+  border:0;
+  border-radius:999px;
+  background:#102746;
+  color:#fff!important;
+  padding:12px 19px;
+  justify-self:start;
+}
+body[data-r5-home] .r5-trust-check .r5-discovery-callout-link strong {font-size:clamp(13px,1.35vw,16px);}
+body[data-r5-home] .r5-trust-check .r5-discovery-callout-link span {color:#e1e9fa;font-size:12px;}
+body[data-r5-home] .r5-trust-check .r5-discovery-callout-link:hover {background:#254568;}
+body.premium-home[data-r5-home] main .r5-trust-check-shield {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  max-width:100%;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  mix-blend-mode:multiply;
+}
+@media(max-width:850px){
+  body[data-r5-home] .r5-discovery-callout-row {grid-template-columns:1fr;gap:14px;}
+}
+@media(max-width:420px){
+  body[data-r5-home] .r5-trust-check {grid-template-columns:minmax(0,1fr) minmax(78px,.42fr);gap:8px;}
+  body[data-r5-home] .r5-trust-check .r5-discovery-callout-link {padding:10px 12px;}
+}

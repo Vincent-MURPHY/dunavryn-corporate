@@ -36,6 +36,7 @@ class SiteConfig:
     registration: str
     developers: str
     customers: str
+    customer_portal: str
     documentation: str
 
     @classmethod
@@ -45,18 +46,59 @@ class SiteConfig:
             raise ValueError("Configure a supported website environment")
         urls = tuple(_origin(env.get("DUNAVRYN_" + key, "")) for key in (
             "SITE_ORIGIN", "REGISTRATION_UPSTREAM", "DEVELOPER_ORIGIN", "CUSTOMER_ORIGIN",
-            "DEVELOPER_API_ORIGIN",
+            "CUSTOMER_PORTAL_ORIGIN", "DEVELOPER_API_ORIGIN",
         ))
-        site, registration, developers, customers, documentation = map(lambda url: urlsplit(url).hostname, urls)
+        site, registration, developers, customers, customer_portal, documentation = map(
+            lambda url: urlsplit(url).hostname, urls
+        )
         if mode == "dev":
-            prefix = ("dunavryn-corporate-sandbox", "ats-customer-registration", "ats-developer-onboarding",
-                      "ats-customer-portal", "ats-developer-api")
-            expected = tuple(name + "-308629595069.europe-west1.run.app" for name in prefix)
-            if (site, registration, developers, customers, documentation) != expected:
+            expected_registration = "ats-customer-registration-308629595069.europe-west1.run.app"
+            if site in {
+                "r3-p0---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+                "r3-canonical-product---dunavryn-corporate-sandbox-k3cxcbcyxq-ew.a.run.app",
+            }:
+                customer = "r3-stabilization---ats-customer-portal-k3cxcbcyxq-ew.a.run.app"
+                if (registration, developers, customers, customer_portal) != (
+                    expected_registration,
+                    "r3-stabilization---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app",
+                    customer,
+                    customer,
+                ) or documentation not in {
+                    "r3-stabilization---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                    "r3-canonical-scanner---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                }:
+                    raise ValueError("The R3 corporate entry requires the stabilization destinations")
+                return cls(mode, *urls)
+            approved_developers = {
+                "ats-developer-onboarding-308629595069.europe-west1.run.app",
+                "r3-devhub---ats-developer-onboarding-k3cxcbcyxq-ew.a.run.app",
+            }
+            approved_customers = {
+                "ats-customer-portal-308629595069.europe-west1.run.app",
+                "r3-008---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+                "r3-integrated---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+                "r3-002-public-url---ats-customer-portal-k3cxcbcyxq-ew.a.run.app",
+            }
+            approved_documentation = {
+                "ats-developer-api-308629595069.europe-west1.run.app",
+                "r3-008---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                "r3-integrated---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+                "r3-002-public-url---ats-developer-api-k3cxcbcyxq-ew.a.run.app",
+            }
+            if (
+                site != "dunavryn-corporate-sandbox-308629595069.europe-west1.run.app"
+                or registration != expected_registration
+                or developers not in approved_developers
+                or customers not in approved_customers
+                or customer_portal not in approved_customers
+                or documentation not in approved_documentation
+            ):
                 raise ValueError("DEV destinations must be approved DEV services")
         else:
             if (site != "dunavryn.com" or developers != "developers.dunavryn.com"
-                    or customers != "customers.dunavryn.com" or documentation != "developer-api.dunavryn.com"):
+                    or customers != "customers.dunavryn.com"
+                    or customer_portal != "customers.dunavryn.com"
+                    or documentation != "developer-api.dunavryn.com"):
                 raise ValueError("Production destinations must be canonical DUNAVRYN domains")
             service = "ats-customer-registration-ppat" if mode == "private-production" else "ats-customer-registration"
             if registration != service + "-567919253115.europe-west1.run.app":
@@ -68,17 +110,31 @@ class SiteConfig:
         return self.environment == "production"
 
     def render_html(self, text):
-        text = re.sub(r'(href=["\'])https://(?:www\.)?dunavryn\.com(/register/)', r"\1\2", text)
-        for domain, configured in (
-            ("developers.dunavryn.com", self.developers),
-            ("customers.dunavryn.com", self.customers),
-            ("developer-api.dunavryn.com", self.documentation),
-            ("www.dunavryn.com", self.site),
-            ("dunavryn.com", self.site),
-        ):
-            text = re.sub(r"https://" + re.escape(domain) + r"(?=[/\"'?#\s<]|$)",
-                          lambda _: configured, text)
-        return text
+        # The gateway rewrites navigation. Canonical and alternate metadata
+        # continue identifying the public website in private deployments.
+        metadata = re.compile(r"(<link\b[^>]*\brel=[\"'](?:canonical|alternate)[\"'][^>]*>)", re.IGNORECASE)
+
+        def render_navigation(text):
+            text = re.sub(r'(href=["\'])https://(?:www\.)?dunavryn\.com(/register/)', r"\1\2", text)
+            text = re.sub(
+                r'href=(["\'])https://portal\.dunavryn\.com/\?lang=(en|fr)#scanner\1',
+                lambda match: f'href={match.group(1)}/free-scanner{"-fr" if match.group(2) == "fr" else ""}.html#scanner{match.group(1)}',
+                text,
+            )
+            for domain, configured in (
+                ("developers.dunavryn.com", self.developers),
+                ("customers.dunavryn.com", self.customers),
+                ("portal.dunavryn.com", self.customer_portal),
+                ("developer-api.dunavryn.com", self.documentation),
+                ("www.dunavryn.com", self.site),
+                ("dunavryn.com", self.site),
+            ):
+                text = re.sub(r"https://" + re.escape(domain) + r"(?=[/\"'?#\s<]|$)",
+                              lambda _: configured, text)
+            return text
+
+        return "".join(part if index % 2 else render_navigation(part)
+                       for index, part in enumerate(metadata.split(text)))
 
 
 def _registration_token(origin):
@@ -109,7 +165,12 @@ class SiteHandler(SimpleHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; object-src 'none'")
+        api_origin = self.config.documentation
+        self.send_header(
+            "Content-Security-Policy",
+            "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; "
+            f"connect-src 'self' {api_origin}; object-src 'none'",
+        )
         super().end_headers()
 
     def send_head(self):

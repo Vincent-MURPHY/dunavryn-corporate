@@ -1,0 +1,1677 @@
+{
+  "historical_checked_at": "2026-12-14T13:08:35.747679+00:00",
+  "historical_records": [
+    {
+      "applicability": "requires_verified_identity_and_version",
+      "cna": "GitHub_M",
+      "cve": "CVE-2025-66414",
+      "euvd": [
+        {
+          "id": "EUVD-2025-200274",
+          "identifiers": {
+            "cve": [
+              "CVE-2025-66414"
+            ],
+            "euvd": [
+              "EUVD-2025-200274"
+            ],
+            "ghsa": [
+              "GHSA-W48Q-CV73-MX4W"
+            ]
+          },
+          "modified_at": "2025-12-02T06:46:02+00:00",
+          "published_at": "2025-12-02T06:12:29+00:00",
+          "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-200274"
+        }
+      ],
+      "independent_corroboration": "unasserted",
+      "receipt": {
+        "http_status": 200,
+        "retrieved_at": "2026-12-14T13:08:07.034209+00:00",
+        "sha256": "9d30ff1ca244aad5c7db65c3da4fa980a20db04f01fec4f5b1884614e46b5313",
+        "source": "https://vulnerability.circl.lu/api/cve/CVE-2025-66414"
+      },
+      "record": {
+        "acquired_at": "2026-12-14T13:08:07.034209+00:00",
+        "affected_products": [
+          {
+            "affected_versions": [
+              {
+                "version": "< 1.24.0"
+              }
+            ],
+            "product": "typescript-sdk",
+            "vendor": "modelcontextprotocol"
+          }
+        ],
+        "identifier_coverage": "bounded",
+        "identifiers": {
+          "cve": [
+            "CVE-2025-66414"
+          ],
+          "euvd": [],
+          "ghsa": []
+        },
+        "modified_at": "2025-12-02T18:46:02.374000+00:00",
+        "published_at": "2025-12-02T18:12:29.848000+00:00",
+        "publisher_id": "CVE-2025-66414",
+        "source": "circl",
+        "source_role": "aggregator",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2025-66414"
+      }
+    },
+    {
+      "applicability": "requires_verified_identity_and_version",
+      "cna": "GitHub_M",
+      "cve": "CVE-2025-49596",
+      "euvd": [
+        {
+          "id": "EUVD-2025-20870",
+          "identifiers": {
+            "cve": [
+              "CVE-2025-49596"
+            ],
+            "euvd": [
+              "EUVD-2025-20870"
+            ],
+            "ghsa": [
+              "GHSA-7F8R-222P-6F5G"
+            ]
+          },
+          "modified_at": "2025-07-09T08:19:02+00:00",
+          "published_at": "2025-06-13T08:11:40+00:00",
+          "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-20870"
+        }
+      ],
+      "independent_corroboration": "unasserted",
+      "receipt": {
+        "http_status": 200,
+        "retrieved_at": "2026-12-14T13:08:11.237987+00:00",
+        "sha256": "0e6ec046f53fa93d815b4e049d1bce662e351428b808cd5d47203df640d268f0",
+        "source": "https://vulnerability.circl.lu/api/cve/CVE-2025-49596"
+      },
+      "record": {
+        "acquired_at": "2026-12-14T13:08:11.237987+00:00",
+        "affected_products": [
+          {
+            "affected_versions": [
+              {
+                "version": "< 0.14.1"
+              }
+            ],
+            "product": "inspector",
+            "vendor": "modelcontextprotocol"
+          }
+        ],
+        "identifier_coverage": "bounded",
+        "identifiers": {
+          "cve": [
+            "CVE-2025-49596"
+          ],
+          "euvd": [],
+          "ghsa": []
+        },
+        "modified_at": "2025-07-09T20:19:02.667000+00:00",
+        "published_at": "2025-06-13T20:11:40.453000+00:00",
+        "publisher_id": "CVE-2025-49596",
+        "source": "circl",
+        "source_role": "aggregator",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2025-49596"
+      }
+    },
+    {
+      "applicability": "requires_verified_identity_and_version",
+      "cna": "JFROG",
+      "cve": "CVE-2025-6514",
+      "euvd": [
+        {
+          "id": "EUVD-2025-20823",
+          "identifiers": {
+            "cve": [
+              "CVE-2025-6514"
+            ],
+            "euvd": [
+              "EUVD-2025-20823"
+            ],
+            "ghsa": [
+              "GHSA-6XPM-GGF7-WC3P"
+            ]
+          },
+          "modified_at": "2025-07-09T01:06:05+00:00",
+          "published_at": "2025-07-09T12:41:44+00:00",
+          "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-20823"
+        }
+      ],
+      "independent_corroboration": "unasserted",
+      "receipt": {
+        "http_status": 200,
+        "retrieved_at": "2026-12-14T13:08:14.849065+00:00",
+        "sha256": "c261e3f9ba5a3758cfe59be5c898a9b8415f19340cd5a5d9616e25551039b6c0",
+        "source": "https://vulnerability.circl.lu/api/cve/CVE-2025-6514"
+      },
+      "record": {
+        "acquired_at": "2026-12-14T13:08:14.849065+00:00",
+        "affected_products": [
+          {
+            "affected_versions": [
+              {
+                "lessThanOrEqual": "0.1.15",
+                "version": "0.0.5",
+                "versionType": "semver"
+              }
+            ],
+            "package_name": "mcp-remote",
+            "product": "mcp-remote",
+            "vendor": null
+          }
+        ],
+        "identifier_coverage": "bounded",
+        "identifiers": {
+          "cve": [
+            "CVE-2025-6514"
+          ],
+          "euvd": [],
+          "ghsa": []
+        },
+        "modified_at": "2025-07-09T13:06:05.402000+00:00",
+        "published_at": "2025-07-09T12:41:44.921000+00:00",
+        "publisher_id": "CVE-2025-6514",
+        "source": "circl",
+        "source_role": "aggregator",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2025-6514"
+      }
+    },
+    {
+      "applicability": "requires_verified_identity_and_version",
+      "cna": "GitHub_M",
+      "cve": "CVE-2026-111768",
+      "euvd": [
+        {
+          "id": "EUVD-2026-117803",
+          "identifiers": {
+            "cve": [
+              "CVE-2026-111768"
+            ],
+            "euvd": [
+              "EUVD-2026-117803"
+            ],
+            "ghsa": [
+              "GHSA-46JR-4WX8-V453"
+            ]
+          },
+          "modified_at": "2026-11-09T05:41:55+00:00",
+          "published_at": "2026-11-05T09:22:44+00:00",
+          "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-117803"
+        }
+      ],
+      "independent_corroboration": "unasserted",
+      "receipt": {
+        "http_status": 200,
+        "retrieved_at": "2026-12-14T13:08:18.629248+00:00",
+        "sha256": "71c1406c8ede5820fb2583ac7e4f832b2d8e8e4c94f940c2b986244cd482a2a8",
+        "source": "https://vulnerability.circl.lu/api/cve/CVE-2026-111768"
+      },
+      "record": {
+        "acquired_at": "2026-12-14T13:08:18.629248+00:00",
+        "affected_products": [
+          {
+            "affected_versions": [
+              {
+                "version": ">= 1.3.0, < 1.32.0"
+              }
+            ],
+            "product": "typescript-sdk",
+            "vendor": "modelcontextprotocol"
+          },
+          {
+            "affected_versions": [
+              {
+                "version": ">= 2.0.0, < 2.3.0"
+              }
+            ],
+            "product": "server",
+            "vendor": "@modelcontextprotocol"
+          },
+          {
+            "affected_versions": [
+              {
+                "version": ">= 1.3.0, < 1.32.0"
+              }
+            ],
+            "product": "sdk",
+            "vendor": "@modelcontextprotocol"
+          }
+        ],
+        "identifier_coverage": "bounded",
+        "identifiers": {
+          "cve": [
+            "CVE-2026-111768"
+          ],
+          "euvd": [],
+          "ghsa": []
+        },
+        "modified_at": "2026-11-09T17:41:55.626000+00:00",
+        "published_at": "2026-11-05T21:22:44.119000+00:00",
+        "publisher_id": "CVE-2026-111768",
+        "source": "circl",
+        "source_role": "aggregator",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2026-111768"
+      }
+    },
+    {
+      "applicability": "requires_verified_identity_and_version",
+      "cna": "VulnCheck",
+      "cve": "CVE-2026-148943",
+      "euvd": [
+        {
+          "id": "EUVD-2026-151843",
+          "identifiers": {
+            "cve": [
+              "CVE-2026-148943"
+            ],
+            "euvd": [
+              "EUVD-2026-151843"
+            ],
+            "ghsa": [
+              "GHSA-WX2R-22RF-Q3FH"
+            ]
+          },
+          "modified_at": "2026-12-10T07:25:00+00:00",
+          "published_at": "2026-12-09T06:37:33+00:00",
+          "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151843"
+        }
+      ],
+      "independent_corroboration": "unasserted",
+      "receipt": {
+        "http_status": 200,
+        "retrieved_at": "2026-12-14T13:08:22.845891+00:00",
+        "sha256": "6eb80a87de4855a1c02ad2c04fecd259b91073c1cf0957a5eda9d65f80676560",
+        "source": "https://vulnerability.circl.lu/api/cve/CVE-2026-148943"
+      },
+      "record": {
+        "acquired_at": "2026-12-14T13:08:22.845891+00:00",
+        "affected_products": [
+          {
+            "affected_versions": [
+              {
+                "lessThanOrEqual": "1.5.3",
+                "version": "1.1.21",
+                "versionType": "semver"
+              }
+            ],
+            "product": "langchainjs",
+            "vendor": "langchain-ai"
+          }
+        ],
+        "identifier_coverage": "bounded",
+        "identifiers": {
+          "cve": [
+            "CVE-2026-148943"
+          ],
+          "euvd": [],
+          "ghsa": []
+        },
+        "modified_at": "2026-12-10T19:25:00.091000+00:00",
+        "published_at": "2026-12-09T18:37:33.229000+00:00",
+        "publisher_id": "CVE-2026-148943",
+        "source": "circl",
+        "source_role": "aggregator",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2026-148943"
+      }
+    },
+    {
+      "applicability": "requires_verified_identity_and_version",
+      "cna": "VulnCheck",
+      "cve": "CVE-2026-149833",
+      "euvd": [
+        {
+          "id": "EUVD-2026-153499",
+          "identifiers": {
+            "cve": [
+              "CVE-2026-149833"
+            ],
+            "euvd": [
+              "EUVD-2026-153499"
+            ],
+            "ghsa": [
+              "GHSA-7GP5-F69R-X6RM"
+            ]
+          },
+          "modified_at": "2026-12-11T06:38:37+00:00",
+          "published_at": "2026-12-10T07:56:21+00:00",
+          "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-153499"
+        }
+      ],
+      "independent_corroboration": "unasserted",
+      "receipt": {
+        "http_status": 200,
+        "retrieved_at": "2026-12-14T13:08:26.636058+00:00",
+        "sha256": "6ff5ae9bc02315c176c8ec020d7e03dafe239733a7ef85f405847fc09ccfedaa",
+        "source": "https://vulnerability.circl.lu/api/cve/CVE-2026-149833"
+      },
+      "record": {
+        "acquired_at": "2026-12-14T13:08:26.636058+00:00",
+        "affected_products": [
+          {
+            "affected_versions": [
+              {
+                "lessThan": "0.39.0",
+                "version": "0",
+                "versionType": "semver"
+              }
+            ],
+            "product": "gptme",
+            "vendor": "gptme"
+          }
+        ],
+        "identifier_coverage": "bounded",
+        "identifiers": {
+          "cve": [
+            "CVE-2026-149833"
+          ],
+          "euvd": [],
+          "ghsa": []
+        },
+        "modified_at": "2026-12-11T18:38:37.251000+00:00",
+        "published_at": "2026-12-10T19:56:21.146000+00:00",
+        "publisher_id": "CVE-2026-149833",
+        "source": "circl",
+        "source_role": "aggregator",
+        "url": "https://vulnerability.circl.lu/vuln/cve-2026-149833"
+      }
+    }
+  ],
+  "methodology": {
+    "official_document": {
+      "release": "2026-10",
+      "sha256": "4298083c4987bb655a2c98ade0d93e778ce5b9f50110ce2c8a208a13ee16ddd9",
+      "title": "S\u00e9curiser un syst\u00e8me IA agentique",
+      "url": "https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf",
+      "version": "1.0"
+    },
+    "profile": "anssi-agentic-v1.0",
+    "recommendations": [
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          },
+          {
+            "implementation": "ats/r3_scanner/offline_inventory.py::assess_capture",
+            "test": "tests/test_r3_scanner_offline_inventory.py::test_passive_capture_reports_verified_fingerprints_and_redacts_values"
+          }
+        ],
+        "gap": "The operator owns lifecycle risk analysis across the model, runtime and business effects.",
+        "id": "ANSSI-IA-1.0-P01-R01",
+        "observation": "Passive inventory comparison surfaces selected changes for a risk review.",
+        "page": 1,
+        "principle": 1,
+        "recommendation": 1,
+        "scope": "Analyse agent-specific risks at design and when the system changes."
+      },
+      {
+        "coverage": "OUTSIDE_PRODUCT_SCOPE",
+        "evidence": [],
+        "gap": "Risk acceptance and organizational ownership belong to the system operator.",
+        "id": "ANSSI-IA-1.0-P01-R02",
+        "observation": "",
+        "page": 1,
+        "principle": 1,
+        "recommendation": 2,
+        "scope": "Select mitigations and owners, and gate rollout on residual risk."
+      },
+      {
+        "coverage": "OUTSIDE_PRODUCT_SCOPE",
+        "evidence": [],
+        "gap": "Supplier selection and contractual requirements belong to the buyer.",
+        "id": "ANSSI-IA-1.0-P01-R03",
+        "observation": "",
+        "page": 1,
+        "principle": 1,
+        "recommendation": 3,
+        "scope": "Include risk-derived controls in procurement."
+      },
+      {
+        "coverage": "NOT_OBSERVABLE_FROM_METADATA",
+        "evidence": [],
+        "gap": "An inventory does not expose mandates, review cadence or business outcomes.",
+        "id": "ANSSI-IA-1.0-P02-R01",
+        "observation": "",
+        "page": 1,
+        "principle": 2,
+        "recommendation": 1,
+        "scope": "Define and regularly reassess the mission and its outcomes."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/offline_inventory.py::assess_capture",
+            "test": "tests/test_r3_scanner_offline_inventory.py::test_passive_capture_reports_verified_fingerprints_and_redacts_values"
+          },
+          {
+            "implementation": "ats/foundation_access.py::_resolve_key",
+            "test": "tests/test_foundation_integration.py::test_r3_portal_profiles_authorize_exact_services_and_isolate_two_tenants"
+          }
+        ],
+        "gap": "Customer resource grants and business justification require independent evidence.",
+        "id": "ANSSI-IA-1.0-P02-R02",
+        "observation": "Tool inventories and DUNAVRYN API scopes provide separate inventory and own-service access evidence.",
+        "page": 1,
+        "principle": 2,
+        "recommendation": 2,
+        "scope": "Inventory and externally enforce minimum justified access."
+      },
+      {
+        "coverage": "NOT_ASSESSED",
+        "evidence": [],
+        "gap": "Customer deployment progression and incident procedure qualification are unassessed.",
+        "id": "ANSSI-IA-1.0-P02-R03",
+        "observation": "",
+        "page": 1,
+        "principle": 2,
+        "recommendation": 3,
+        "scope": "Expand autonomy gradually after controls and incident procedures are tested."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          },
+          {
+            "implementation": "benchmarks/baselines/anssi-agentic-v1.0.json",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          }
+        ],
+        "gap": "Business intent, action effects and thresholds come from the customer policy.",
+        "id": "ANSSI-IA-1.0-P03-R01",
+        "observation": "Observable indicators can suggest human review. The response exposes coverage for all three classes.",
+        "page": 1,
+        "principle": 3,
+        "recommendation": 1,
+        "scope": "Classify actions using explicit criteria and business impact."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          },
+          {
+            "implementation": "ats/mcp_security.py::review",
+            "test": "tests/test_ase_deterministic_engine.py::test_deterministic_engine_requires_exact_qualification_manifest"
+          }
+        ],
+        "gap": "Approval workflows, sensitive runtime actions and release authority remain outside the scanner.",
+        "id": "ANSSI-IA-1.0-P03-R02",
+        "observation": "Qualified metadata indicators can prompt independent review.",
+        "page": 1,
+        "principle": 3,
+        "recommendation": 2,
+        "scope": "Require external human approval for critical actions."
+      },
+      {
+        "coverage": "NOT_SUPPORTED",
+        "evidence": [],
+        "gap": "The product does not bind or execute customer approvals; the integration guide describes the required external binding.",
+        "id": "ANSSI-IA-1.0-P03-R03",
+        "observation": "",
+        "page": 1,
+        "principle": 3,
+        "recommendation": 3,
+        "scope": "Give approvers exact effects and enforce the approved action only."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/foundation_access.py::_resolve_key",
+            "test": "tests/test_foundation_integration.py::test_r3_portal_profiles_authorize_exact_services_and_isolate_two_tenants"
+          }
+        ],
+        "gap": "Customer environment, connector, secret and hardware separation require their own qualification.",
+        "id": "ANSSI-IA-1.0-P04-R01",
+        "observation": "Own-service credentials are checked against tenant and licensed service boundaries.",
+        "page": 2,
+        "principle": 4,
+        "recommendation": 1,
+        "scope": "Separate identities, secrets and connectors by environment."
+      },
+      {
+        "coverage": "NOT_OBSERVABLE_FROM_METADATA",
+        "evidence": [],
+        "gap": "Customer agent memory and sharing boundaries require runtime or configuration evidence.",
+        "id": "ANSSI-IA-1.0-P04-R02",
+        "observation": "",
+        "page": 2,
+        "principle": 4,
+        "recommendation": 2,
+        "scope": "Separate tenant and environment memory and apply access rules."
+      },
+      {
+        "coverage": "NOT_ASSESSED",
+        "evidence": [],
+        "gap": "Customer execution environments and tool hardening are unassessed.",
+        "id": "ANSSI-IA-1.0-P04-R03",
+        "observation": "",
+        "page": 2,
+        "principle": 4,
+        "recommendation": 3,
+        "scope": "Harden and isolate the agent and connector runtime."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/public_api.py::free_scanner",
+            "test": "tests/test_anssi_methodology.py::test_opt_in_preserves_public_contract_and_consent"
+          },
+          {
+            "implementation": "ats/r3_scanner/discovery.py::public_endpoint_url",
+            "test": "tests/test_r3_scanner_discovery.py::test_redirect_refused_without_additional_request"
+          }
+        ],
+        "gap": "This qualifies the scanner path; the agent\u2019s egress and allowed data require independent evidence.",
+        "id": "ANSSI-IA-1.0-P04-R04",
+        "observation": "The public metadata path enforces HTTPS, public-address validation and redirect refusal.",
+        "page": 2,
+        "principle": 4,
+        "recommendation": 4,
+        "scope": "Authenticate, encrypt and filter external communications."
+      },
+      {
+        "coverage": "OUTSIDE_PRODUCT_SCOPE",
+        "evidence": [],
+        "gap": "Provider access terms and customer data-processing decisions belong to the system operator.",
+        "id": "ANSSI-IA-1.0-P04-R05",
+        "observation": "",
+        "page": 2,
+        "principle": 4,
+        "recommendation": 5,
+        "scope": "Account for hosted-model provider access to submitted data."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/production_policy.py::policy_decision",
+            "test": "tests/test_foundation_security.py::test_policy_denial_survives_fingerprint_changes_and_fails_closed_after_restore"
+          },
+          {
+            "implementation": "ats/foundation_access.py::_resolve_key",
+            "test": "tests/test_foundation_integration.py::test_r3_portal_profiles_authorize_exact_services_and_isolate_two_tenants"
+          }
+        ],
+        "gap": "The customer must mediate every relevant tool/resource in a separate trusted runtime.",
+        "id": "ANSSI-IA-1.0-P05-R01",
+        "observation": "Existing own-service policy and credential decisions can be tested independently of heuristic findings.",
+        "page": 2,
+        "principle": 5,
+        "recommendation": 1,
+        "scope": "Use independent deterministic mediation of tools and resources."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/production_policy.py::policy_decision",
+            "test": "tests/test_foundation_security.py::test_policy_denial_survives_fingerprint_changes_and_fails_closed_after_restore"
+          },
+          {
+            "implementation": "ats/foundation_access.py::_resolve_key",
+            "test": "tests/test_foundation_integration.py::test_r3_portal_profiles_authorize_exact_services_and_isolate_two_tenants"
+          }
+        ],
+        "gap": "Exact customer action/argument matching, immutable rules, sequencing and mediation need customer evidence.",
+        "id": "ANSSI-IA-1.0-P05-R02",
+        "observation": "Own-service scope checks and fail-closed policy logic are evidenced.",
+        "page": 2,
+        "principle": 5,
+        "recommendation": 2,
+        "scope": "Check identity, scope, exact action, parameters and target against default-deny policy."
+      },
+      {
+        "coverage": "NOT_SUPPORTED",
+        "evidence": [],
+        "gap": "The methodology layer detects selected changes and does not enforce invocation sequences.",
+        "id": "ANSSI-IA-1.0-P05-R03",
+        "observation": "",
+        "page": 2,
+        "principle": 5,
+        "recommendation": 3,
+        "scope": "Restrict sequences of individually permitted actions."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/production_policy.py::policy_decision",
+            "test": "tests/test_foundation_security.py::test_policy_denial_survives_fingerprint_changes_and_fails_closed_after_restore"
+          },
+          {
+            "implementation": "ats/foundation_access.py::_resolve_key",
+            "test": "tests/test_foundation_integration.py::test_r3_portal_profiles_authorize_exact_services_and_isolate_two_tenants"
+          }
+        ],
+        "gap": "Customer authorization, delegation and tool mediation remain separate.",
+        "id": "ANSSI-IA-1.0-P05-R04",
+        "observation": "Existing denial survives a fingerprint change and own-service access requires an eligible scope.",
+        "page": 2,
+        "principle": 5,
+        "recommendation": 4,
+        "scope": "Avoid implicit trust or privilege."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/offline_inventory.py::assess_capture",
+            "test": "tests/test_r3_scanner_offline_inventory.py::test_passive_capture_reports_verified_fingerprints_and_redacts_values"
+          },
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          }
+        ],
+        "gap": "Customer filtering and memory retention, deletion and quarantine are unobserved.",
+        "id": "ANSSI-IA-1.0-P06-R01",
+        "observation": "Bounded passive capture redacts selected values and projects indicators without publishing descriptions.",
+        "page": 2,
+        "principle": 6,
+        "recommendation": 1,
+        "scope": "Treat inputs, outputs and memory as untrusted and control their retention."
+      },
+      {
+        "coverage": "NOT_OBSERVABLE_FROM_METADATA",
+        "evidence": [],
+        "gap": "Inter-agent call chains and frequencies require runtime telemetry.",
+        "id": "ANSSI-IA-1.0-P06-R02",
+        "observation": "",
+        "page": 2,
+        "principle": 6,
+        "recommendation": 2,
+        "scope": "Limit successive inter-agent calls and detect abnormal rates."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/foundation_access.py::_resolve_key",
+            "test": "tests/test_foundation_integration.py::test_r3_portal_profiles_authorize_exact_services_and_isolate_two_tenants"
+          },
+          {
+            "implementation": "ats/r3_scanner/offline_inventory.py::assess_capture",
+            "test": "tests/test_r3_scanner_offline_inventory.py::test_passive_capture_reports_verified_fingerprints_and_redacts_values"
+          }
+        ],
+        "gap": "Customer vaults, proxies, agent logs and token lifetimes require external evidence.",
+        "id": "ANSSI-IA-1.0-P06-R03",
+        "observation": "Own-service access is scoped and passive capture redacts values.",
+        "page": 2,
+        "principle": 6,
+        "recommendation": 3,
+        "scope": "Keep secrets outside models and logs; issue narrow, short-lived access."
+      },
+      {
+        "coverage": "NOT_OBSERVABLE_FROM_METADATA",
+        "evidence": [],
+        "gap": "Customer stop controls and degraded operation cannot be deduced from exposed inventory.",
+        "id": "ANSSI-IA-1.0-P06-R04",
+        "observation": "",
+        "page": 2,
+        "principle": 6,
+        "recommendation": 4,
+        "scope": "Provide emergency stop, revocation and safe degraded operation."
+      },
+      {
+        "coverage": "NOT_ASSESSED",
+        "evidence": [],
+        "gap": "Customer restoration and replay safety require their own qualified fault tests.",
+        "id": "ANSSI-IA-1.0-P06-R05",
+        "observation": "",
+        "page": 2,
+        "principle": 6,
+        "recommendation": 5,
+        "scope": "Test recovery and prevent replay of actions with external effects."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          },
+          {
+            "implementation": "ats/r3_scanner/offline_inventory.py::assess_capture",
+            "test": "tests/test_r3_scanner_offline_inventory.py::test_passive_capture_reports_verified_fingerprints_and_redacts_values"
+          },
+          {
+            "implementation": "ats/mcp_security.py::review",
+            "test": "tests/test_ase_deterministic_engine.py::test_deterministic_engine_requires_exact_qualification_manifest"
+          },
+          {
+            "implementation": "ats/european_intelligence.py::correlate_many",
+            "test": "tests/test_anssi_methodology.py::test_four_sources_and_integrity_checked_storage"
+          }
+        ],
+        "gap": "Runtime linkage, prompt coverage and complete customer dependency inventory remain unverified.",
+        "id": "ANSSI-IA-1.0-P07-R01",
+        "observation": "Stable inventory fingerprints, qualified ASE manifests and integrity-checked CVE context are tested.",
+        "page": 2,
+        "principle": 7,
+        "recommendation": 1,
+        "scope": "Inventory, version and verify component provenance, integrity and vulnerabilities."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "benchmarks/baselines/anssi-agentic-v1.0.json",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          },
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          }
+        ],
+        "gap": "Model drift, periodic customer schedules and end-to-end customer rollback require separate evidence.",
+        "id": "ANSSI-IA-1.0-P07-R02",
+        "observation": "Reproducible benchmarks cover observed metadata drift and fixed-input reproducibility.",
+        "page": 2,
+        "principle": 7,
+        "recommendation": 2,
+        "scope": "Test before rollout and periodically, monitor drift and support rollback."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/r3_scanner/methodology.py::scan_context",
+            "test": "tests/test_anssi_methodology.py::test_benchmark"
+          },
+          {
+            "implementation": "ats/foundation_monitor.py",
+            "test": "tests/test_foundation_security.py::test_firestore_monitor_tenant_isolation_alerts_and_baseline"
+          }
+        ],
+        "gap": "The product has no proof of customer runtime actions, business mission adherence or actor behavior.",
+        "id": "ANSSI-IA-1.0-P07-R03",
+        "observation": "Own-service monitoring and inventory comparison cover selected changes.",
+        "page": 2,
+        "principle": 7,
+        "recommendation": 3,
+        "scope": "Monitor runtime actions against mission, tools and expected sequences."
+      },
+      {
+        "coverage": "PARTIALLY_SUPPORTED",
+        "evidence": [
+          {
+            "implementation": "ats/foundation_audit.py::stage_audit",
+            "test": "tests/test_foundation_security.py::test_firestore_policy_revision_evidence_and_tenant_isolation"
+          }
+        ],
+        "gap": "Customer runtime audit chains and log tamper resistance require evidence from the enforcement plane.",
+        "id": "ANSSI-IA-1.0-P07-R04",
+        "observation": "Own-service policy revision events provide tenant-isolated audit evidence.",
+        "page": 2,
+        "principle": 7,
+        "recommendation": 4,
+        "scope": "Protect audit records and reconstruct request, authorization, action and result."
+      },
+      {
+        "coverage": "OUTSIDE_PRODUCT_SCOPE",
+        "evidence": [],
+        "gap": "Named ownership and customer review cadence are operational governance duties.",
+        "id": "ANSSI-IA-1.0-P07-R05",
+        "observation": "",
+        "page": 2,
+        "principle": 7,
+        "recommendation": 5,
+        "scope": "Maintain accountable ownership of rules, alerts and exceptions."
+      }
+    ]
+  },
+  "mode": "verified_snapshot",
+  "observed_at": "2026-12-16T16:59:39.447906+00:00",
+  "provenance": {
+    "history_receipt_sha256": "38aa37eb5ddf3e366f942d2f08133e2e6a53efd7f99c4e13faf2e1dff489452c",
+    "methodology_sha256": "62d97277cad795e448b13e8045177074542a2ca2fdd195c129f4b801d2853fb9",
+    "national_base_snapshot_sha256": "f0e18f5feb01bca79ca28c927256e8c78a54a17138a78e1679d63d5a40675f1b",
+    "national_source_register_sha256": "132e5aa33e2b5eb6959654b280584fd3f212def42a2b365345083d29f512fb12",
+    "package_sha256": "4933da574f11dbcd7843e0306a428891f42347792798232e4b7c3dbcee0d9688",
+    "public_snapshot_sha256": "d4428c0fa59c1683581a3e8aab3b768c206b1ae28f585eafc6b7ac5432554542",
+    "publication_filter": {
+      "policy": "Irish advisory content withheld until feed-specific commercial rights are confirmed.",
+      "publisher_link_preserved": "https://www.ncsc.gov.ie/news/",
+      "source_status": "feed_specific_grant_unresolved"
+    },
+    "runtime_receipt_sha256": "79fac749e78c2e83503d3d3d6b7bc4fcf1129566d47835c71a7d5d17be21b41d",
+    "runtime_source_commit": "fdc65d37ba5d2f724c7aa7015927661f3be37103",
+    "source_register_sha256": "3271e7cf55ed8620b47ab1cb52ef8d73b4e615721308c1e1bdd858ddbbf84abc"
+  },
+  "publishers": [
+    {
+      "acquisition_method": "JSON indexes and exact publisher detail",
+      "archive": null,
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "Credit the publisher, source and update date and preserve meaning.",
+        "confirmed_conditions": "Licence Ouverte 2.0 unless otherwise stated. The licence permits commercial reuse of covered material.",
+        "official_references": [
+          "https://www.cert.cyber.gouv.fr/mentions-legales/",
+          "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+        ],
+        "status": "confirmed_with_exceptions",
+        "unresolved": "Site-specific exceptions and third-party rights require review."
+      },
+      "historical_coverage": "Indexed advisory and alert history, with 2025 details sampled. Recent runtime also qualified.",
+      "id": "cert_fr",
+      "interfaces": [
+        {
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:c4faa0d452b0f6d5d74ee348c44ae272279130a084052773ce9f766c3a65125a",
+          "evidence": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:18.322382+00:00",
+              "sha256": "0d503dd2972e25ff4a1f7357337865b338f41851f3e12fdc9e4f8f71d4c910be",
+              "source": "https://www.cert.cyber.gouv.fr/avis/json/",
+              "validators": {
+                "etag": "\"ae74e46b801bdc1a0ad0c8d8a3a98b6c\"",
+                "last-modified": "Wed, 16 Dec 2026 16:15:33 GMT"
+              }
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:18.765988+00:00",
+              "sha256": "36ffeb96d7e3322fe0aba760959aeecdbc22374ffad316608eda53a57cd76491",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:19.760892+00:00",
+              "sha256": "4dca740210cc4a875e6a02050fd61d1c49e9273d05523a245c7f4dbd8832bd44",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:20.774237+00:00",
+              "sha256": "9fee9256b22b3dd35838b97ea2ca7b0446ec1b296c0ab4c35e8c5f66ca4bda6c",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1622/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:25.370161+00:00",
+              "sha256": "fe1e54ca77115d6549b427d40c87c64a95bdf5b2b655a1bc26b0eae044ed34df",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1738/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:26.369867+00:00",
+              "sha256": "aff58ed84a0afc5d0980ebf6800bb17e9e533236e0af4aec61f4e646aaa29285",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1737/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:27.412235+00:00",
+              "sha256": "577d6a89c10ee578c3b0462dd01f1243953b8daa68dc54d79f58352b889c3abe",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1736/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:28.348101+00:00",
+              "sha256": "4fb6a9a6047b9f545a3d588e791c637cb4ab50f1756dfa711f35b10179af0ab8",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:29.349262+00:00",
+              "sha256": "d25e995d19b824dc713eec52c80fceb1b8a53b24e2053a2252103b99b4f20963",
+              "source": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1734/json/"
+            }
+          ],
+          "failure_reason": null,
+          "id": "anssi_avis",
+          "kind": "verified_snapshot",
+          "last_attempt_at": "2026-12-16T16:59:17.732604+00:00",
+          "last_publisher_update": "2026-12-16T00:00:00+00:00",
+          "last_success_at": "2026-12-16T16:59:29.354555+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
+          "publisher_freshness": "stale",
+          "quarantined_count": 0,
+          "record_count": 8,
+          "snapshot_generation": null,
+          "snapshot_sha256": "317b8c3edcb9c1d316c10a0a3e610d13fffbc32df25841d6921295aee4a8c434",
+          "status": "success",
+          "updated_count": 0,
+          "window_record_count": 8
+        },
+        {
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:c884ab2f3f3774e6ba8647a4e1f1aae27124f344539e909846d5ce417f98b452",
+          "evidence": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:30.349684+00:00",
+              "sha256": "bd73232ec50d68ae55a8f060302696d5ed12e1d9a41a59499da5cea18bb2af3b",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/json/",
+              "validators": {
+                "etag": "\"93b14f93366226688e82f03c90af8505\"",
+                "last-modified": "Wed, 16 Dec 2026 16:12:02 GMT"
+              }
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:31.345366+00:00",
+              "sha256": "a993752e98277c9e1b91c17c326d557d6f769d63e3f443840c90a9f6e449d9cb",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:32.352539+00:00",
+              "sha256": "675b2c15162e2a802b2bbe9870bb91b3f566d906385a1d963f90caa8f794566a",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:33.403915+00:00",
+              "sha256": "fb30fdcbd423b4a79d201a36c59fceb9fcb4b10552c34fe4f2f4e7f8c347414f",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:34.348974+00:00",
+              "sha256": "97ebd304b4a04d9a0dd2a0f5bba38a96db1fd7b4d6d6e2cd87f5041ed1536382",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:35.366364+00:00",
+              "sha256": "e6893e4b6f6e99b320b55250003d23176d112a28a9da0d028178f56d68d40bb5",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:36.429069+00:00",
+              "sha256": "af3a12b882dd3f82fa6028dc626a7574ae84e64fb9bf36bd80968909174606eb",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-016/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:37.344341+00:00",
+              "sha256": "4cdc7082e892e8adb745f61bbce47c05562606ceadc86601c97e05ac6989390c",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/json/"
+            },
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:38.348221+00:00",
+              "sha256": "17a64142bd68919f934097051770a3138855fa61ee00207004c0cbfe0081bbbb",
+              "source": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/json/"
+            }
+          ],
+          "failure_reason": null,
+          "id": "anssi_alertes",
+          "kind": "verified_snapshot",
+          "last_attempt_at": "2026-12-16T16:59:29.358434+00:00",
+          "last_publisher_update": "2026-12-14T00:00:00+00:00",
+          "last_success_at": "2026-12-16T16:59:38.348681+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
+          "publisher_freshness": "stale",
+          "quarantined_count": 0,
+          "record_count": 8,
+          "snapshot_generation": null,
+          "snapshot_sha256": "9f5e8502f973eb76cff69890f00277b1aec0426a460b1ee053526d5ec6dbd94f",
+          "status": "success",
+          "updated_count": 0,
+          "window_record_count": 8
+        }
+      ],
+      "official_api_urls": [
+        "https://www.cert.cyber.gouv.fr/avis/json/",
+        "https://www.cert.cyber.gouv.fr/alerte/json/"
+      ],
+      "official_documentation_urls": [
+        "https://cert.cyber.gouv.fr/openapi",
+        "https://cert.cyber.gouv.fr/flux-rss"
+      ],
+      "publisher": "ANSSI / CERT-FR",
+      "publisher_authority": "Official French national CSIRT advisories and alerts",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 1
+      },
+      "syndication_relationship": "Advisories can summarize vendor and CVE Program records. Common identifiers alone convey no independent corroboration.",
+      "verified_acquisition_status": "acquired"
+    },
+    {
+      "acquisition_method": "Recent EUVD list and bounded exact-CVE search",
+      "archive": null,
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "Acknowledge ENISA and retain links to originating records.",
+        "confirmed_conditions": "The ENISA legal notice permits reproduction of its material with acknowledgment unless otherwise stated.",
+        "official_references": [
+          "https://www.enisa.europa.eu/about-enisa/legal-notice"
+        ],
+        "status": "confirmed_general_notice_feed_scope_unresolved",
+        "unresolved": "Confirm scope for EUVD records derived from third parties and any indicated exemptions before commercial bulk redistribution."
+      },
+      "historical_coverage": "Exact 2025\u20132026 CVE search sampled, breadth beyond samples unmeasured.",
+      "id": "euvd",
+      "interfaces": [
+        {
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:7d8ac5770e003595c129184fb1da00e90fd0e734af1465d70665049b9dd071b9",
+          "evidence": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:38.491427+00:00",
+              "sha256": "a3922d99c663f45d6680abb9e520a3662f32b38f4755ef20833e451a78396eef",
+              "source": "https://euvdservices.enisa.europa.eu/api/lastvulnerabilities",
+              "validators": {}
+            }
+          ],
+          "failure_reason": null,
+          "id": "euvd",
+          "kind": "verified_snapshot",
+          "last_attempt_at": "2026-12-16T16:59:38.348928+00:00",
+          "last_publisher_update": "2026-12-16T09:34:43+00:00",
+          "last_success_at": "2026-12-16T16:59:38.493414+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
+          "publisher_freshness": "stale",
+          "quarantined_count": 0,
+          "record_count": 8,
+          "snapshot_generation": null,
+          "snapshot_sha256": "73d00da961fc681353a7b15505e71859f88634569036825bf4616e02b2f69fa2",
+          "status": "success",
+          "updated_count": 0,
+          "window_record_count": 8
+        }
+      ],
+      "official_api_urls": [
+        "https://euvdservices.enisa.europa.eu/api/lastvulnerabilities",
+        "https://euvdservices.enisa.europa.eu/api/search"
+      ],
+      "official_documentation_urls": [
+        "https://euvd.enisa.europa.eu/apidoc"
+      ],
+      "publisher": "European Union Agency for Cybersecurity (ENISA)",
+      "publisher_authority": "EU vulnerability database and coordinator",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 1
+      },
+      "syndication_relationship": "Records can repeat published CNA/GHSA and supplier data. ENISA report role does not identify an independent finding.",
+      "verified_acquisition_status": "acquired"
+    },
+    {
+      "acquisition_method": "Public recent RSS and canonical year archive HTML",
+      "archive": null,
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "Credit CERT-EU, link to licence and identify changes. Respect exclusions.",
+        "confirmed_conditions": "CC BY 4.0 for covered material unless otherwise stated. Commercial reuse falls within the license.",
+        "official_references": [
+          "https://cert.europa.eu/legal-notice"
+        ],
+        "status": "confirmed_with_exceptions",
+        "unresolved": "Confirm third-party work or specifically marked exclusions."
+      },
+      "historical_coverage": "Official 2025 annual index and sampled advisory links. No structured affected-version contract on the verified archive.",
+      "id": "cert_eu",
+      "interfaces": [
+        {
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:850125b27cfb6a503a84762aacccb8e59622099f8f3a7b560c12b63274791d0a",
+          "evidence": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:38.832355+00:00",
+              "sha256": "080fb9aab2eff8d34eeb4861282858f3d83a0f0a206550bf2e4b98dfcd9dc72a",
+              "source": "https://cert.europa.eu/publications/security-advisories-rss",
+              "validators": {}
+            }
+          ],
+          "failure_reason": null,
+          "id": "cert_eu",
+          "kind": "verified_snapshot",
+          "last_attempt_at": "2026-12-16T16:59:38.493577+00:00",
+          "last_publisher_update": "2026-12-10T23:19:17+00:00",
+          "last_success_at": "2026-12-16T16:59:38.842412+00:00",
+          "new_count": 10,
+          "next_scheduled_at": null,
+          "publisher_freshness": "stale",
+          "quarantined_count": 0,
+          "record_count": 10,
+          "snapshot_generation": null,
+          "snapshot_sha256": "f2ab4f10198d445ca168f65fcd9139926f795b3a011859981368634d9bd84df7",
+          "status": "success",
+          "updated_count": 0,
+          "window_record_count": 10
+        }
+      ],
+      "official_api_urls": [
+        "https://cert.europa.eu/publications/security-advisories-rss",
+        "https://cert.europa.eu/publications/security-advisories/2025"
+      ],
+      "official_documentation_urls": [
+        "https://cert.europa.eu/publications/security-advisories",
+        "https://cert.europa.eu/blog/read-feed-and-lead-fresh-features-for-our-cyber-fans"
+      ],
+      "publisher": "Cybersecurity Service for EU Institutions, Bodies, Offices and Agencies (CERT-EU)",
+      "publisher_authority": "Official EU institutional CSIRT",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 1
+      },
+      "syndication_relationship": "Common upstream CNA, supplier and national CERT information may reappear in advisories.",
+      "verified_acquisition_status": "acquired"
+    },
+    {
+      "acquisition_method": "Recent mixed-format feed and canonical exact CVE JSON API",
+      "archive": null,
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "Identify the original CNA and the CIRCL retrieval path. Observe upstream attribution terms.",
+        "confirmed_conditions": "The software license is distinct from record licenses. Apply source-level terms and the instance API policy.",
+        "official_references": [
+          "https://vulnerability.circl.lu/about",
+          "https://vulnerability.circl.lu/.well-known/api-policy.json"
+        ],
+        "status": "upstream_terms_apply",
+        "unresolved": "Any broader commercial republication across third-party sources requires a record-level rights review."
+      },
+      "historical_coverage": "Exact published 2025\u20132026 CVE records checked with CNA affected-product and version evidence.",
+      "id": "circl",
+      "interfaces": [
+        {
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:d27ccca6d184ab926cadaabbe8610830fb9a0591850306c80544caaea5b17b3e",
+          "evidence": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:39.164486+00:00",
+              "sha256": "9992bca72d866c00a4eaa90320816b0e995677dac3429f96657664e73902ab39",
+              "source": "https://vulnerability.circl.lu/api/vulnerability/last/10",
+              "validators": {
+                "last-modified": "Wed, 16 Dec 2026 16:57:26 GMT"
+              }
+            }
+          ],
+          "failure_reason": null,
+          "id": "circl",
+          "kind": "verified_snapshot",
+          "last_attempt_at": "2026-12-16T16:59:38.842592+00:00",
+          "last_publisher_update": "2026-12-16T16:39:55.641188+00:00",
+          "last_success_at": "2026-12-16T16:59:39.165097+00:00",
+          "new_count": 8,
+          "next_scheduled_at": null,
+          "publisher_freshness": "timestamp_anomaly_future",
+          "quarantined_count": 2,
+          "record_count": 8,
+          "snapshot_generation": null,
+          "snapshot_sha256": "48414afffc56be45b3c9b873cd30aa41d9fcb18850725529eb2c393a4128299e",
+          "status": "success",
+          "updated_count": 0,
+          "window_record_count": 8
+        }
+      ],
+      "official_api_urls": [
+        "https://vulnerability.circl.lu/api/vulnerability/last/10",
+        "https://vulnerability.circl.lu/api/cve/{cve}"
+      ],
+      "official_documentation_urls": [
+        "https://www.vulnerability-lookup.org/documentation/webservice.html",
+        "https://vulnerability.circl.lu/.well-known/api-policy.json"
+      ],
+      "publisher": "Computer Incident Response Center Luxembourg (CIRCL)",
+      "publisher_authority": "National CSIRT-operated aggregator and lookup platform",
+      "rate_limits": {
+        "confirmed_publisher_limits": {
+          "anonymous_per_minute": 20,
+          "authenticated_per_minute": 40,
+          "rate_limit_response": "429 Retry-After"
+        },
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 4
+      },
+      "syndication_relationship": "Treat CVE 5 records as the originating CNA's evidence. CIRCL's copy does not establish independent corroboration.",
+      "verified_acquisition_status": "acquired"
+    },
+    {
+      "acquisition_method": "Public CSAF provider metadata, bounded CVD ROLIE and official CSAF details",
+      "archive": {
+        "checked_at": "2026-12-14T13:08:35.747679+00:00",
+        "indexed_records": 8,
+        "receipts": [
+          {
+            "http_status": 200,
+            "retrieved_at": "2026-12-14T13:08:27.018915+00:00",
+            "sha256": "54536454000710365c1a38ec927690e99658c4bca0ea9da029b79e4071a7c569",
+            "source": "https://wid.cert-bund.de/.well-known/csaf/provider-metadata.json"
+          },
+          {
+            "http_status": 200,
+            "retrieved_at": "2026-12-14T13:08:27.961397+00:00",
+            "sha256": "0f23201b6f49e9e8f819ea40927cfb52c21fe0a8aeded9bb636655dffe8d7e5f",
+            "source": "https://wid.cert-bund.de/.well-known/csaf/white/bsi-cvd-white.json"
+          }
+        ],
+        "record_count": 2,
+        "records": [
+          {
+            "modified_at": "2022-07-14T08:20:40.872Z",
+            "published_at": "2022-03-17T13:03:42.105Z",
+            "publisher_id": "BSI-2022-0001",
+            "receipt": {
+              "http_status": 200,
+              "retrieved_at": "2026-12-14T13:08:28.696354+00:00",
+              "sha256": "6768e463d08d7b16dfb64cd5375fc16a4826c40e03032b1455ea11cecfc82b81",
+              "source": "https://wid.cert-bund.de/.well-known/csaf/white/2022/bsi-2022-0001.json"
+            }
+          },
+          {
+            "modified_at": "2022-08-01T10:00:00.000Z",
+            "published_at": "2022-08-01T10:00:00.000Z",
+            "publisher_id": "BSI-2022-0002",
+            "receipt": {
+              "http_status": 200,
+              "retrieved_at": "2026-12-14T13:08:29.674384+00:00",
+              "sha256": "eeff540f92128e706e1bbb9289cbe6f979a50799aa7ab032b987890205be001f",
+              "source": "https://wid.cert-bund.de/.well-known/csaf/white/2022/bsi-2022-0002.json"
+            }
+          }
+        ],
+        "status": "acquired",
+        "years": []
+      },
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "Preserve publisher, advisory ID, URL, source timestamps, and upstream rights notices.",
+        "confirmed_conditions": "Public TLP labels govern distribution expectations. No commercial copyright grant verified for the feed corpus.",
+        "official_references": [
+          "https://wid.cert-bund.de/.well-known/csaf/provider-metadata.json",
+          "https://www.bsi.bund.de/"
+        ],
+        "status": "unresolved",
+        "unresolved": "Verify applicable dataset redistribution and any underlying supplier rights before use beyond qualification."
+      },
+      "historical_coverage": "CVD feed includes historical records. WID white feed is roughly 52 MB and excluded from bounded repeated polling.",
+      "id": "bsi",
+      "interfaces": [],
+      "official_api_urls": [
+        "https://wid.cert-bund.de/.well-known/csaf/provider-metadata.json",
+        "https://wid.cert-bund.de/.well-known/csaf/white/bsi-cvd-white.json",
+        "https://wid.cert-bund.de/.well-known/csaf/white/bsi-wid-white.json"
+      ],
+      "official_documentation_urls": [
+        "https://wid.cert-bund.de/.well-known/csaf/provider-metadata.json",
+        "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03191/BSI-TR-03191.pdf?__blob=publicationFile&v=5"
+      ],
+      "publisher": "Bundesamt f\u00fcr Sicherheit in der Informationstechnik (BSI / CERT-Bund)",
+      "publisher_authority": "German federal cybersecurity authority and CERT-Bund coordinator/publisher",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 1
+      },
+      "syndication_relationship": "Separate BSI-coordinated disclosures from WID advisories redistributing vendor/CNA statements.",
+      "verified_acquisition_status": "acquired_cvd_wid_observed_over_bound"
+    },
+    {
+      "acquisition_method": "Public CSAF provider, index and exact detail samples",
+      "archive": {
+        "checked_at": "2026-12-14T13:08:35.747679+00:00",
+        "indexed_records": 1253,
+        "receipts": [
+          {
+            "http_status": 200,
+            "retrieved_at": "2026-12-14T13:08:29.886769+00:00",
+            "sha256": "463a0766a021bbfac05254a567ca23693696fca9cb98cf32acec1f8ebbfa1dd4",
+            "source": "https://advisories.ncsc.nl/csaf/provider-metadata.json"
+          },
+          {
+            "http_status": 200,
+            "retrieved_at": "2026-12-14T13:08:33.290817+00:00",
+            "sha256": "a5c333b1d469f2a4b4dc86cfcba64d8c2949d9ae7f57cd680c780b96e841bd73",
+            "source": "https://advisories.ncsc.nl/csaf/v2/index.txt"
+          }
+        ],
+        "record_count": 2,
+        "records": [
+          {
+            "modified_at": "2025-01-08T11:00:21.273985Z",
+            "published_at": "2024-12-11T08:50:15.463062Z",
+            "publisher_id": "NCSC-2024-0484",
+            "receipt": {
+              "http_status": 200,
+              "retrieved_at": "2026-12-14T13:08:34.242279+00:00",
+              "sha256": "0712c4e3a1dd11a61513c41867cfac133656ba54b16821ab94e366618f444bcf",
+              "source": "https://advisories.ncsc.nl/csaf/v2/2024/ncsc-2024-0484.json"
+            }
+          },
+          {
+            "modified_at": "2026-03-27T18:09:03.259108Z",
+            "published_at": "2025-10-15T15:21:14.871532Z",
+            "publisher_id": "NCSC-2025-0319",
+            "receipt": {
+              "http_status": 200,
+              "retrieved_at": "2026-12-14T13:08:35.264820+00:00",
+              "sha256": "a97345c90a8a26c978b956b11726452eeae74dbfb07a2980ea9f2a1cb9c05de7",
+              "source": "https://advisories.ncsc.nl/csaf/v2/2025/ncsc-2025-0319.json"
+            }
+          }
+        ],
+        "status": "acquired",
+        "years": [
+          "2024",
+          "2025",
+          "2026"
+        ]
+      },
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "NCSC general CC0 notice imposes no attribution for covered material. DUNAVRYN preserves provenance regardless.",
+        "confirmed_conditions": "NCSC's website notice states CC0 unless otherwise noted. Confirm applicability to the CSAF distribution and third-party record material.",
+        "official_references": [
+          "https://www.ncsc.nl/copyright",
+          "https://www.ncsc.nl/en/producten-en-diensten/security-advisories"
+        ],
+        "status": "general_notice_confirmed_subdomain_scope_unresolved",
+        "unresolved": "Verify CSAF subdomain coverage, any advisory-specific notices, and third-party rights for commercial republication."
+      },
+      "historical_coverage": "Historical index and bounded dated samples verified, no comprehensive topic search attested.",
+      "id": "ncsc_nl",
+      "interfaces": [],
+      "official_api_urls": [
+        "https://advisories.ncsc.nl/csaf/provider-metadata.json",
+        "https://advisories.ncsc.nl/csaf/v2/index.txt",
+        "https://advisories.ncsc.nl/csaf/v2/changes.csv"
+      ],
+      "official_documentation_urls": [
+        "https://www.ncsc.nl/en/producten-en-diensten/security-advisories",
+        "https://advisories.ncsc.nl/csaf/"
+      ],
+      "publisher": "National Cyber Security Centre Netherlands (NCSC-NL)",
+      "publisher_authority": "Official Netherlands national cybersecurity and advisory authority",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 1
+      },
+      "syndication_relationship": "The CSAF distribution can carry vendor/CNA-derived claims.",
+      "verified_acquisition_status": "acquired"
+    },
+    {
+      "acquisition_method": "Public warning RSS, bounded XML probe",
+      "archive": {
+        "checked_at": "2026-12-14T13:08:35.747679+00:00",
+        "indexed_records": null,
+        "receipts": [
+          {
+            "http_status": 200,
+            "retrieved_at": "2026-12-14T13:08:35.632335+00:00",
+            "sha256": "157cd2ff9636ac4096e56152f2b91e27e9f232f33c0e6f8f456acc75a7cb2770",
+            "source": "https://www.cert.at/cert-at.de.warnings.rss_2.0.xml"
+          }
+        ],
+        "record_count": 50,
+        "records": [],
+        "status": "acquired",
+        "years": []
+      },
+      "authentication": {
+        "qualification_path": "public_no_credentials",
+        "restricted_interfaces": "out_of_scope"
+      },
+      "commercial_reuse": {
+        "attribution": "Keep CERT.at attribution, item URLs and source timestamp during qualification.",
+        "confirmed_conditions": "Public feed publication was verified. No blanket commercial reuse condition for the feed corpus was confirmed.",
+        "official_references": [
+          "https://www.cert.at/de/services/feeds/"
+        ],
+        "status": "unresolved",
+        "unresolved": "Verify commercial redistribution terms and any third-party material. Do not equate public access to a copyright grant."
+      },
+      "historical_coverage": "Current machine-readable warning window verified. Structured affected-version history and historical query remain unverified.",
+      "id": "cert_at",
+      "interfaces": [],
+      "official_api_urls": [
+        "https://www.cert.at/cert-at.de.warnings.rss_2.0.xml"
+      ],
+      "official_documentation_urls": [
+        "https://www.cert.at/de/services/feeds/"
+      ],
+      "publisher": "CERT.at, Austrian national CSIRT",
+      "publisher_authority": "Austrian national coordination and warning publisher",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Honor published limits; stop on HTTP 429.",
+        "qualification_pacing_seconds": 1
+      },
+      "syndication_relationship": "The warning feed can summarize upstream vendor/CNA notices.",
+      "verified_acquisition_status": "acquired_current_only"
+    },
+    {
+      "acquisition_method": "Official Alerts & Advisories RSS 2.0; bounded public GET; exact CVE in the publisher title or canonical advisory document name. Conflicting identifiers are excluded.",
+      "authentication": {
+        "qualification_path": "public_no_credentials"
+      },
+      "commercial_reuse": {
+        "attribution": "Credit NCSC Ireland / CSIRT-IE and retain canonical URLs and publication dates. The snapshot keeps only advisory identifiers, links, timestamps and verification metadata.",
+        "confirmed_conditions": "The Irish public-sector reuse framework and standard CC BY policy were verified. A grant covering this specific RSS feed and its advisory corpus was not located.",
+        "official_references": [
+          "https://www.ncsc.gov.ie/news/",
+          "https://data.gov.ie/pages/re-useofpublicsectorinformation",
+          "https://data.gov.ie/pages/opendatalicence"
+        ],
+        "status": "feed_specific_grant_unresolved",
+        "unresolved": "Feed text, PDFs, logos and commercial corpus republication require source-specific rights confirmation."
+      },
+      "country": "IE",
+      "historical_coverage": "Sampled recent RSS window only. No completeness or affected-version assertion.",
+      "id": "ncsc_ie",
+      "interfaces": [],
+      "official_api_urls": [
+        "https://www.ncsc.gov.ie/news/alerts.rss"
+      ],
+      "official_documentation_urls": [
+        "https://www.ncsc.gov.ie/news/",
+        "https://www.ncsc.gov.ie/CSIRT/"
+      ],
+      "publication_scope": "publisher_link_only",
+      "publisher": "NCSC Ireland / CSIRT-IE",
+      "publisher_authority": "Irish national cybersecurity authority and national CSIRT",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Existing per-source pacing and stop on HTTP 429."
+      },
+      "syndication_relationship": "National alerts can cite vendor disclosures. An identifier match is not independent confirmation.",
+      "verified_acquisition_status": "rights_restricted"
+    },
+    {
+      "acquisition_method": "Official News RSS 2.0; bounded public GET; explicit CVEs in UK NCSC news items about vulnerabilities or security updates.",
+      "archive": null,
+      "authentication": {
+        "qualification_path": "public_no_credentials"
+      },
+      "commercial_reuse": {
+        "attribution": "Credit NCSC UK and link the Open Government Licence. Preserve original advisory URLs and publication dates.",
+        "confirmed_conditions": "The publisher's website terms permit Open Government Licence v3.0 reuse, including commercial reuse, of covered Crown material. Third-party material, logos and content marked otherwise are excluded.",
+        "official_references": [
+          "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+          "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        ],
+        "status": "confirmed_general_notice_with_exceptions",
+        "unresolved": "Any broader republication needs record-level checks for third-party or specifically excluded material."
+      },
+      "country": "GB",
+      "historical_coverage": "Sampled recent News RSS window only. The official Threat Reports sample had no explicit CVEs; the legacy alerts candidate redirected to the RSS directory.",
+      "id": "ncsc_uk",
+      "interfaces": [
+        {
+          "acquisition_freshness": "fresh",
+          "conditional_evidence": null,
+          "content_sha256": "sha256:df8104b458968e02e92eb1f4925d204900e6a3cc840f6d2d1836eeb51d7c240c",
+          "evidence": [
+            {
+              "http_status": 200,
+              "retrieved_at": "2026-12-16T16:59:39.446373+00:00",
+              "sha256": "6e25d14b6a1a51f106fa7fe6db9e84acec710e8e0fd762cdf2dde702eb501765",
+              "source": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
+              "validators": {
+                "etag": "\"1797438002\"",
+                "last-modified": "Wed, 16 Dec 2026 16:20:02 GMT"
+              }
+            }
+          ],
+          "failure_reason": null,
+          "id": "ncsc_uk",
+          "kind": "verified_snapshot",
+          "last_attempt_at": "2026-12-16T16:59:39.171669+00:00",
+          "last_publisher_update": "2026-12-09T12:00:00+00:00",
+          "last_success_at": "2026-12-16T16:59:39.447344+00:00",
+          "new_count": 2,
+          "next_scheduled_at": null,
+          "publisher_freshness": "stale",
+          "quarantined_count": 0,
+          "record_count": 2,
+          "record_scope": "exact_cve_mention_only",
+          "records": [
+            {
+              "acquired_at": "2026-12-16T16:59:39.171669+00:00",
+              "identifier_coverage": "bounded",
+              "identifiers": {
+                "cve": [
+                  "CVE-2026-109618",
+                  "CVE-2026-109619"
+                ],
+                "euvd": [],
+                "ghsa": []
+              },
+              "modified_at": null,
+              "published_at": "2026-10-21T12:00:00+00:00",
+              "publisher_id": "critical-security-issue-affecting-php",
+              "source": "ncsc_uk",
+              "source_role": "publisher",
+              "url": "https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php"
+            },
+            {
+              "acquired_at": "2026-12-16T16:59:39.171669+00:00",
+              "identifier_coverage": "bounded",
+              "identifiers": {
+                "cve": [
+                  "CVE-2026-142748"
+                ],
+                "euvd": [],
+                "ghsa": []
+              },
+              "modified_at": null,
+              "published_at": "2026-12-09T12:00:00+00:00",
+              "publisher_id": "active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
+              "source": "ncsc_uk",
+              "source_role": "publisher",
+              "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
+            }
+          ],
+          "snapshot_generation": null,
+          "snapshot_sha256": null,
+          "status": "success",
+          "updated_count": 0,
+          "window_record_count": 2
+        }
+      ],
+      "official_api_urls": [
+        "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml"
+      ],
+      "official_documentation_urls": [
+        "https://www.ncsc.gov.uk/information/rss-feeds",
+        "https://www.ncsc.gov.uk/section/keep-up-to-date/reports-advisories"
+      ],
+      "publisher": "NCSC UK",
+      "publisher_authority": "United Kingdom national cybersecurity authority within GCHQ",
+      "rate_limits": {
+        "confirmed_publisher_limits": null,
+        "handling": "Existing per-source pacing and stop on HTTP 429."
+      },
+      "syndication_relationship": "National news can cite vendors or joint advisories. An identifier match is not independent confirmation.",
+      "verified_acquisition_status": "not_modified"
+    }
+  ],
+  "schema": "dunavryn.european.observatory.v1",
+  "shared_identifiers": {
+    "CVE-2026-105519": [
+      "anssi_alertes",
+      "cert_eu"
+    ],
+    "CVE-2026-114938": [
+      "anssi_alertes",
+      "cert_eu"
+    ],
+    "CVE-2026-123007": [
+      "anssi_alertes",
+      "cert_eu"
+    ],
+    "CVE-2026-142748": [
+      "anssi_alertes",
+      "cert_eu"
+    ],
+    "CVE-2026-145693": [
+      "anssi_alertes",
+      "cert_eu"
+    ],
+    "CVE-2026-148943": [
+      "euvd",
+      "circl"
+    ],
+    "CVE-2026-149833": [
+      "euvd",
+      "circl"
+    ]
+  },
+  "totals": {
+    "current_window_interfaces": 6,
+    "fresh_acquisitions": 6,
+    "historical_cves": 6,
+    "national_advisory_identifier_groups": 3,
+    "national_advisory_records": 2,
+    "publishers": 9,
+    "shared_groups_in_snapshot": 7,
+    "unique_records": 440,
+    "unique_records_scope": "original_european_collection"
+  }
+}

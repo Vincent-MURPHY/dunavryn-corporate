@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 760 420">
+    <defs>
+      <linearGradient id="bg" x2="1" y2="1">
+        <stop stop-color="#fafbff"/>
+        <stop offset="1" stop-color="#e7edfc"/>
+      </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="758" height="418"
+    rx="22" fill="url(#bg)" stroke="#d6e0f2"/>
+    <circle cx="380" cy="205" r="170" fill="#e1e9fa" stroke="#a4b9e2"/><ellipse cx="380" cy="205" rx="45" ry="170" fill="none" stroke="#b4c6e8"/><ellipse cx="380" cy="205" rx="95" ry="170" fill="none" stroke="#b4c6e8"/><ellipse cx="380" cy="205" rx="140" ry="170" fill="none" stroke="#b4c6e8"/><ellipse cx="380" cy="205" rx="170" ry="45" fill="none" stroke="#b4c6e8"/><ellipse cx="380" cy="205" rx="170" ry="95" fill="none" stroke="#b4c6e8"/><ellipse cx="380" cy="205" rx="170" ry="140" fill="none" stroke="#b4c6e8"/><path d="M270 110Q380 20 410 75" fill="none" stroke="#6e8bd0"/><circle cx="270" cy="110" r="6" fill="#4262b2"/><path d="M410 75Q380 20 410 75" fill="none" stroke="#6e8bd0"/><circle cx="410" cy="75" r="6" fill="#4262b2"/><path d="M490 150Q380 20 410 75" fill="none" stroke="#6e8bd0"/><circle cx="490" cy="150" r="6" fill="#4262b2"/><path d="M280 265Q380 20 410 75" fill="none" stroke="#6e8bd0"/><circle cx="280" cy="265" r="6" fill="#4262b2"/><path d="M435 305Q380 20 410 75" fill="none" stroke="#6e8bd0"/><circle cx="435" cy="305" r="6" fill="#4262b2"/><path d="M350 180Q380 20 410 75" fill="none" stroke="#6e8bd0"/><circle cx="350" cy="180" r="6" fill="#4262b2"/><rect x="25" y="175" width="160" height="60" rx="12" fill="#fff" stroke="#b5c5e6"/><text x="105" y="210" font-size="15" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">MCP RADAR</text><rect x="575" y="175" width="160" height="60" rx="12" fill="#fff" stroke="#b5c5e6"/><text x="655" y="200" font-size="15" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">Global</text><text x="655" y="220" font-size="15" fill="#304b85" text-anchor="middle" font-family="Arial,sans-serif">Trust Index</text><path d="M185 205L210 205" stroke="#9bafe0" stroke-width="2" fill="none"/><path d="M550 205L575 205" stroke="#9bafe0" stroke-width="2" fill="none"/></svg>

@@ -17,8 +17,15 @@
 .reg-card legend{font-weight:700;padding:0 6px}
 .reg-card .option{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.4;margin:13px 0}
 .reg-card .option input{width:18px;height:18px;flex-shrink:0;accent-color:#00865a}
-.reg-card button{border:0;background:#00865a;color:white;font-size:16px;font-weight:bold;padding:14px 22px;cursor:pointer;border-radius:5px;min-height:46px}
+.reg-card button{border:1px solid var(--forest);background:var(--forest);color:var(--ivory);font-size:14px;font-weight:600;padding:12px 20px;cursor:pointer;border-radius:0;min-height:46px}
 .reg-card button:disabled{opacity:.55;cursor:not-allowed}
+.existing-customer,.new-customer{border:1px solid #dfe7df;border-radius:8px;padding:18px 20px;margin-bottom:18px}
+.existing-customer h2,.new-customer h2{font-size:20px;margin:0 0 7px}
+.existing-customer p{margin:0 0 14px}
+.portal-button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border-radius:5px;font-weight:700;text-decoration:none}
+.portal-button{background:var(--forest);color:var(--ivory)}
+.secondary-button{background:transparent;color:var(--forest);border:1px solid var(--forest);cursor:pointer}
+.secondary-button:hover,.secondary-button:focus{background:#e2e8df}
 .reg-card .small{font-size:13px;color:#597066;margin:16px 0 0}
 .reg-card .status{font-weight:600;min-height:28px;margin-top:18px;overflow-wrap:anywhere}
 .reg-card .error{color:#a12032}.reg-card .success{color:#00734e}
@@ -27,15 +34,24 @@
 .reg-languages a{font-weight:700}
 @media(max-width:500px){.name-fields{grid-template-columns:1fr;gap:0}.reg-layout{margin-top:32px}.reg-card{padding:22px}}
 </style>
-<script defer src="/assets/runtime-config.js?v=r2-runtime"></script><script defer src="/assets/customer-registration-result.js?v=r2-onboarding-stability-2"></script><script defer src="/assets/customer-register.js?v=r2-onboarding-stability-2"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"></head>
-<body><header><nav class="wrap"><a class="brand" href="/"><img src="/assets/dunavryn-mark.svg" width="37" height="37" alt="">DUNAVRYN</a><div class="links"><a href="/technology.html">Technology</a><a href="/developers.html">Developers</a><a href="/company.html">Company</a></div></nav></header>
+<script defer src="/assets/runtime-config.js?v=r2-runtime"></script><script defer src="/assets/customer-registration-result.js?v=r2-onboarding-stability-2"></script><script defer src="/assets/customer-register.js?v=portal-navigation"></script><script defer src="/assets/navigation.js?v=7f555d686403"></script><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=1"><link rel="stylesheet" href="/assets/visual-modern.css?v=54"><link rel="stylesheet" href="/assets/unified-design.css?v=541"></head>
+<body class="unified-secondary"><header><nav class="wrap"><a class="brand" href="/"><img src="/assets/dunavryn-mark.svg" width="37" height="37" alt="">DUNAVRYN</a><div class="links"><a href="/technology.html">Technology</a><a href="/developers.html">Developers</a><a href="/company.html">Company</a></div></nav></header>
 <main class="reg-layout">
 <div class="reg-languages"><a href="/register/" id="en-lang" lang="en">English</a><a href="/register/?lang=fr" id="fr-lang" lang="fr">Français</a></div>
 <p class="eyebrow">DUNAVRYN / CUSTOMER ACCESS</p>
 <h1 data-en="Register your organisation" data-fr="Enregistrer votre organisation">Register your organisation</h1>
 <p data-en="Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval." data-fr="Vérifiez votre adresse e-mail professionnelle et indiquez les fonctionnalités qui vous intéressent. L’accès nécessite une validation.">Verify your business email and tell us which capabilities you are interested in. Access is activated only after approval.</p>
 <div class="reg-card">
-<form id="register-form" method="post">
+<section class="existing-customer" aria-labelledby="existing-customer-title">
+<h2 id="existing-customer-title" data-en="Already a customer?" data-fr="Déjà client ?">Already a customer?</h2>
+<p data-en="Use the Customer Portal to sign in and manage your approved access." data-fr="Utilisez le Portail client pour accéder à votre espace et gérer vos accès approuvés.">Use the Customer Portal to sign in and manage your approved access.</p>
+<a class="portal-button" id="customer-portal-sign-in" href="https://customers.dunavryn.com/?lang=en" data-en="Sign in to Customer Portal" data-fr="Se connecter au Portail client">Sign in to Customer Portal</a>
+</section>
+<section class="new-customer" aria-labelledby="new-customer-title">
+<h2 id="new-customer-title" data-en="New customer?" data-fr="Nouveau client ?">New customer?</h2>
+<button id="show-registration" type="button" class="secondary-button" data-en="Register a new customer" data-fr="Inscrire un nouveau client">Register a new customer</button>
+</section>
+<form id="register-form" method="post" hidden>
 <div class="name-fields"><div><label for="first" data-en="First name" data-fr="Prénom">First name</label><input id="first" name="first_name" type="text" autocomplete="given-name" minlength="1" maxlength="80" required></div>
 <div><label for="last" data-en="Last name" data-fr="Nom">Last name</label><input id="last" name="last_name" type="text" autocomplete="family-name" minlength="1" maxlength="80" required></div></div>
 <label for="company" data-en="Organisation" data-fr="Organisation">Organisation</label>
@@ -60,5 +76,5 @@
 <p id="status" class="status" role="status" aria-live="polite"></p>
 </div>
 <p id="approval-guidance" style="font-size:14px;margin-top:22px" data-en="Customer console access is provided separately after approval." data-fr="L’accès à la console client est fourni séparément après validation.">Customer console access is provided separately after approval.</p>
-<p><a id="customer-admin-link" href="https://customers.dunavryn.com/" data-en="Sign in to customer administration" data-fr="Accéder à l’administration client">Sign in to customer administration</a></p>
+<p><a id="customer-admin-link" href="https://customers.dunavryn.com/" data-en="Sign in to Customer Portal" data-fr="Se connecter au Portail client">Sign in to Customer Portal</a></p>
 </main></body></html>

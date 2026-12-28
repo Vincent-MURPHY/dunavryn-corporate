@@ -33,7 +33,12 @@ jobs:
           curl --fail --show-error --silent --location --retry 4 --retry-delay 10 --output /tmp/dunavryn-sitemap "https://dunavryn.com/sitemap.xml"
           grep -Fq '<urlset' /tmp/dunavryn-sitemap
           grep -Fq 'https://dunavryn.com/adversarial-lab/' /tmp/dunavryn-sitemap
-          grep -Fq 'https://dunavryn.com/stripe-mcp/' /tmp/dunavryn-sitemap
+          for lab in stripe-mcp telecom-lab murphy-rentals; do
+            if grep -Fq "https://dunavryn.com/$lab/" /tmp/dunavryn-sitemap; then
+              echo "Retired lab is listed in the public sitemap: $lab" >&2
+              exit 1
+            fi
+          done
           echo "Public pages and sitemap accessible."
       - name: Verify deployed registration and navigation
         shell: bash

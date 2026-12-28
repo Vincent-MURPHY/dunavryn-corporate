@@ -1,0 +1,234 @@
+{
+  "affirmative_label_support": false,
+  "baseline_report_sha256": null,
+  "candidate_sha": "b086a50ba5e5e5e67722c41088593d97f664e2b3",
+  "cases": 1180,
+  "cases_sha256": "c25b84100d44f6750a517758d73f0f7fa5cbf980be68e286264e73ddb9915e8f",
+  "categorical": {
+    "change_classification": {
+      "abstained": 118,
+      "agreement": {
+        "denominator": 1180,
+        "numerator": 1180,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.996755,
+          1.0
+        ]
+      },
+      "coverage": {
+        "denominator": 1180,
+        "numerator": 1062,
+        "value": 0.9,
+        "wilson_95_descriptive": [
+          0.881564,
+          0.91584
+        ]
+      },
+      "incorrect": 0,
+      "labelled": 1180,
+      "matched": 1180,
+      "supported": 1062
+    },
+    "dependency_risk": {
+      "abstained": 944,
+      "agreement": {
+        "denominator": 1180,
+        "numerator": 1180,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.996755,
+          1.0
+        ]
+      },
+      "coverage": {
+        "denominator": 1180,
+        "numerator": 236,
+        "value": 0.2,
+        "wilson_95_descriptive": [
+          0.178167,
+          0.22378
+        ]
+      },
+      "incorrect": 0,
+      "labelled": 1180,
+      "matched": 1180,
+      "supported": 236
+    },
+    "evidence_confidence": {
+      "abstained": 0,
+      "agreement": {
+        "denominator": 1180,
+        "numerator": 1180,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.996755,
+          1.0
+        ]
+      },
+      "coverage": {
+        "denominator": 1180,
+        "numerator": 1180,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.996755,
+          1.0
+        ]
+      },
+      "incorrect": 0,
+      "labelled": 1180,
+      "matched": 1180,
+      "supported": 1180
+    },
+    "semantic_risk": {
+      "abstained": 1180,
+      "agreement": {
+        "denominator": 1180,
+        "numerator": 0,
+        "value": 0.0,
+        "wilson_95_descriptive": [
+          0.0,
+          0.003245
+        ]
+      },
+      "coverage": {
+        "denominator": 1180,
+        "numerator": 0,
+        "value": 0.0,
+        "wilson_95_descriptive": [
+          0.0,
+          0.003245
+        ]
+      },
+      "incorrect": 1180,
+      "labelled": 1180,
+      "matched": 0,
+      "supported": 1180
+    },
+    "temporal_integrity": {
+      "abstained": 1180,
+      "agreement": {
+        "denominator": 1180,
+        "numerator": 1180,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.996755,
+          1.0
+        ]
+      },
+      "coverage": {
+        "denominator": 1180,
+        "numerator": 0,
+        "value": 0.0,
+        "wilson_95_descriptive": [
+          0.0,
+          0.003245
+        ]
+      },
+      "incorrect": 0,
+      "labelled": 1180,
+      "matched": 1180,
+      "supported": 0
+    },
+    "trust_evolution": {
+      "abstained": 1180,
+      "agreement": {
+        "denominator": 1180,
+        "numerator": 1180,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.996755,
+          1.0
+        ]
+      },
+      "coverage": {
+        "denominator": 1180,
+        "numerator": 0,
+        "value": 0.0,
+        "wilson_95_descriptive": [
+          0.0,
+          0.003245
+        ]
+      },
+      "incorrect": 0,
+      "labelled": 1180,
+      "matched": 1180,
+      "supported": 0
+    }
+  },
+  "detection": {
+    "dependency_risk": {
+      "counts": {
+        "insufficient:abstained": 944,
+        "negative:negative": 118,
+        "positive:positive": 118
+      },
+      "false_positive_rate_assessed": {
+        "denominator": 118,
+        "numerator": 0,
+        "value": 0.0,
+        "wilson_95_descriptive": [
+          0,
+          0.031528
+        ]
+      },
+      "precision": {
+        "denominator": 118,
+        "numerator": 118,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.968472,
+          1
+        ]
+      },
+      "recall": {
+        "denominator": 118,
+        "numerator": 118,
+        "value": 1.0,
+        "wilson_95_descriptive": [
+          0.968472,
+          1
+        ]
+      }
+    },
+    "semantic_risk": {
+      "counts": {
+        "negative:abstained": 1062,
+        "positive:abstained": 118
+      },
+      "false_positive_rate_assessed": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null,
+        "wilson_95_descriptive": null
+      },
+      "precision": {
+        "denominator": 0,
+        "numerator": 0,
+        "value": null,
+        "wilson_95_descriptive": null
+      },
+      "recall": {
+        "denominator": 118,
+        "numerator": 0,
+        "value": 0.0,
+        "wilson_95_descriptive": [
+          0,
+          0.031528
+        ]
+      }
+    }
+  },
+  "development_sha256": "d3fdc8233b3f417e70a8c0872b9d20f5ac8c490af663449380f37cad08d1ecdc",
+  "distinct_tools": 118,
+  "engine_manifest_sha256": "82aafd1fe6f628ad6e27a7c86fcb73cafed184128fae1c5761bfe28dd933009b",
+  "gti_manifest_sha256": null,
+  "labels_sha256": "899ae71a937e45a6245280d859ecbe709118a0dc53185d70533f2cad164ca419",
+  "predictions_sha256": "1d2a33d71b593cacd04243398347661a2e63a00a5bfbe0adeacc2ea2ca78ec29",
+  "publication_status": "INTERNAL_VALIDATION",
+  "regressions": [],
+  "review_sha256": null,
+  "schema": "dunavryn.r5.tee-benchmark.v1",
+  "split": "internal_holdout",
+  "target_scale_met": true
+}

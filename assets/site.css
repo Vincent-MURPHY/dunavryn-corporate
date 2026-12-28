@@ -36,6 +36,65 @@ h1 em{color:var(--forest);font-style:italic}.hero .eyebrow,.subhero .eyebrow{col
 header nav .links summary{color:var(--graphite)}.links details>div{background:var(--paper);border-color:var(--rule);border-radius:0;box-shadow:none}.lang-current,.lang-switch{border-color:var(--rule);border-radius:0;color:var(--forest)}.lang-current{background:#e2e8df}.value-band,.roi-results{background:var(--forest);color:var(--ivory);border-radius:0}.value-band .eyebrow,.value-band a,.metric-grid strong{color:#d2e3d4}.value-band p{color:#d0d5ce}.roi-grid input{border-color:var(--rule);border-radius:0}.foot{grid-template-columns:2fr 1fr 1fr 1.4fr}.utility a{color:var(--ivory)!important}.hero p[style*="55c5ff"]{color:var(--forest)!important}
 @media(max-width:1050px){header nav .mobile-toggle{background:var(--ivory);color:var(--forest);border-color:var(--rule);border-radius:0}header nav .links details>div{background:#e8e9e0}header nav .links>details,header nav .links>a{border-color:var(--rule)}.foot{grid-template-columns:1fr 1fr}}
 
+/* Shared CTA system: primary actions are filled; all secondary actions are outlined. */
+.button,.outline,.portal-button,.secondary-button,
+.actions>a:not(.button):not(.outline),
+.dev-actions>a:not(.button):not(.outline),
+.page-actions>a:not(.button):not(.outline){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:12px 20px;
+  border:1px solid var(--forest);
+  border-radius:0;
+  font:600 14px/1.2 Arial,Helvetica,sans-serif;
+  text-align:center;
+  text-decoration:none;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.button,.portal-button{
+  background:var(--forest);
+  color:var(--ivory);
+}
+.outline,.secondary-button,
+.actions>a:not(.button):not(.outline),
+.dev-actions>a:not(.button):not(.outline),
+.page-actions>a:not(.button):not(.outline){
+  background:transparent;
+  color:var(--forest);
+}
+.button:hover,.portal-button:hover{
+  background:#0f2c24;
+  color:var(--ivory);
+  text-decoration:none;
+}
+.outline:hover,.secondary-button:hover,
+.actions>a:not(.button):not(.outline):hover,
+.dev-actions>a:not(.button):not(.outline):hover,
+.page-actions>a:not(.button):not(.outline):hover{
+  background:#e2e8df;
+  color:var(--forest);
+  text-decoration:none;
+}
+.button:focus-visible,.outline:focus-visible,.portal-button:focus-visible,.secondary-button:focus-visible,
+.actions>a:not(.button):not(.outline):focus-visible,
+.dev-actions>a:not(.button):not(.outline):focus-visible,
+.page-actions>a:not(.button):not(.outline):focus-visible{
+  outline:3px solid #a64b32;
+  outline-offset:3px;
+}
+.button:active,.outline:active,.portal-button:active,.secondary-button:active,
+.actions>a:not(.button):not(.outline):active,
+.dev-actions>a:not(.button):not(.outline):active,
+.page-actions>a:not(.button):not(.outline):active{
+  transform:translateY(1px);
+}
+@media(max-width:600px){
+  .actions>a,.dev-actions>a,.page-actions>a{width:100%;max-width:100%}
+}
+.hero .button.european-intelligence-cta{background:var(--forest);color:var(--ivory)}
+
 /* Minimal masthead: remove utility strapline, retain a single subtle separator */
 body > .utility{display:none!important}body > header{border-bottom:1px solid #d8d8d2;background:#f4f2eb}body > header nav{border:0}
 
@@ -45,6 +104,9 @@ body > .utility{display:none!important}body > header{border-bottom:1px solid #d8
 
 /* Neutral language selectors */
 header nav .lang-current,header nav .lang-switch{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:34px;padding:0;border:1px solid currentColor;border-radius:0;background:transparent;flex-shrink:0;text-decoration:none}header nav .lang-current{border-width:2px}header nav .lang-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.links .signin-menu>summary{background:var(--forest);color:var(--ivory)!important;padding:9px 13px;border:1px solid var(--forest);font-weight:700}
+.links .signin-menu>div{min-width:220px;border-color:var(--forest)}
+.links .signin-menu>div a{color:var(--forest)}
 
 
 /* Consistent, persistent corporate masthead. No fixed-content overlap. */
@@ -82,6 +144,27 @@ body:not(.lab) > :is(main,section,.hero) .cards{margin-top:24px}
 body:not(.lab) > :is(main,section,.hero) .actions{margin-top:20px}
 body:not(.lab) > :is(main,section) .detail article,body:not(.lab) > section.detail article{padding-block:16px}
 body:not(.lab) > :is(main,section,.hero,.subhero) .cards article > *{margin-bottom:0}
+
+.ats-signal-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 32px;
+}
+.ats-signal-hero > img {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 900px) {
+  .ats-signal-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
 
 .ats-product-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border:0}
 .ats-product-cards article,.ats-product-cards article:not(:has(>.num)){display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:24px;border:1px solid var(--rule);background:var(--paper)}
