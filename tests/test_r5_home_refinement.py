@@ -52,6 +52,22 @@ class HomeRefinement(unittest.TestCase):
         self.assertIn("mask-composite:intersect",css)
         self.assertIn("body[data-r5-home] .r5-visual-row",css)
 
+    def test_r5_static_signin_links_follow_existing_gateway_environment(self):
+        # Presentation links only: the existing gateway performs the environment rewrite.
+        from test_sandbox_gateway import config
+        for suffix in ("", "-fr"):
+            for stem in ("index", "developers"):
+                source=(ROOT/f"{stem}{suffix}.html").read_text()
+                self.assertEqual(source.count('class="signin-menu"'),1)
+                for mode in ("dev", "production"):
+                    rules=config(mode)
+                    header=rules.render_html(source).split("<header>",1)[1].split("</header>",1)[0]
+                    self.assertIn(f'href="{rules.developers}/"',header)
+                    self.assertIn(f'href="{rules.customers}/"',header)
+                    if mode == "dev":
+                        self.assertNotIn('href="https://developers.dunavryn.com/',header)
+                        self.assertNotIn('href="https://customers.dunavryn.com/',header)
+
     def test_developer_catalogue_preserved(self):
         for suffix in ("","-fr"):
             source=(ROOT/f"developers{suffix}.html").read_text()

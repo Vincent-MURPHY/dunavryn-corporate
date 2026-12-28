@@ -97,8 +97,10 @@ for (const language of ["en", "fr"]) {
       ? "Renseignement européen"
       : "European Intelligence");
     await expect(cta).toHaveAttribute("href", target.slice(1));
-    await expect(page.locator(".hero .actions > a")).toHaveCount(1);
-    await expect(page.locator(".hero .actions > a")).toHaveAttribute("href", `free-scanner${suffix}.html`);
+    const heroActions=page.locator(".hero .actions > a");
+    await expect(heroActions).toHaveCount(2);
+    await expect(heroActions.nth(0)).toHaveAttribute("href", `free-scanner${suffix}.html`);
+    await expect(heroActions.nth(1)).toHaveAttribute("href", `docs/commercial-apis${suffix}.html`);
     await cta.click();
     await expect(page).toHaveURL(`${base}${target}`);
     await page.locator("header .brand").click();

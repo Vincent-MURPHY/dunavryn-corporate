@@ -300,8 +300,16 @@ for(const width of [390,768,1024,1440])test('Bilingual enterprise onboarding '+w
   await expect(page.locator('html')).toHaveAttribute('lang',french?'fr':'en');
   const access=section.getByRole('link',{name:french?'Demander un accès entreprise':'Request enterprise access'});
   expect(await access.evaluate(link=>link.href)).toBe(base+'/docs/access'+suffix+'.html');
-  await expect(section.getByRole('link',{name:french?'Inscrire votre organisation':'Register your organisation'})).toHaveAttribute('href','/register/'+(french?'?lang=fr':''));
-  await expect(section.getByRole('link',{name:french?'Échanger sur vos besoins':'Discuss your requirements'})).toHaveAttribute('href',/^mailto:/);
+  // R5 keeps one enterprise CTA; the unchanged customer registration route remains in Resources.
+  await expect(section.locator('a.button')).toHaveCount(1);
+  await expect(section.locator('a[href*="evidence-centre"][href$="#partners"]')).toBeVisible();
+  if(width<1051)await page.locator('header .mobile-toggle').click();
+  const resources=page.locator('header .links > details').filter({has:page.locator('summary').getByText(french?'Ressources':'Resources',{exact:true})});
+  await resources.locator(':scope > summary').click();
+  const register=resources.getByRole('link',{name:french?'Inscription client':'Customer registration',exact:true});
+  await expect(register).toBeVisible();
+  await expect(register).toHaveAttribute('href','/register/'+(french?'?lang=fr':''));
+  await expect(page.locator('footer a[href="mailto:vincent@dunavryn.com"]')).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
  }
 });
