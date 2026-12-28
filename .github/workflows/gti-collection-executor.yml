@@ -1,0 +1,59 @@
+name: Publish signed GTI collection status
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  sign:
+    if: github.repository_id == '1474849683' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      envelope: ${{ steps.sign.outputs.envelope }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+      - id: cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          workload_identity_provider: projects/567919253115/locations/global/workloadIdentityPools/github-ats-prod/providers/r2-intelligence
+          project_id: dunavryn-ats-prod
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Sign the collection timestamp from the committed cloud checkpoint
+        id: sign
+        env:
+          EXECUTOR_SHA: ${{ job.workflow_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GTI_CLOUD_TOKEN: ${{ steps.cloud.outputs.auth_token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXECUTOR_SHA"
+          python3 scripts/publish-gti-collection-status.py sign
+
+  publish:
+    needs: sign
+    if: needs.sign.outputs.envelope != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+      - name: Verify and write the collection timestamp to the public data ref
+        env:
+          EXECUTOR_SHA: ${{ job.workflow_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GTI_COLLECTION_ENVELOPE: ${{ needs.sign.outputs.envelope }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXECUTOR_SHA"
+          python3 scripts/publish-gti-collection-status.py publish

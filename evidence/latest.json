@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "publisher": "DUNAVRYN",
+  "updated_utc": "2026-12-02",
+  "attribution": "Internal engineering results, not independent certification",
+  "service_scope": {
+    "public_preview_contract": "0.1.0",
+    "private_engine_milestone": "0.3.0",
+    "public_preview_specification": "https://dunavryn.com/docs/openapi.json",
+    "notes": "Access is restricted and external production availability has not been independently established."
+  },
+  "experiments": [
+    {
+      "id": "mcp-reference-initial",
+      "date": "2026-11-29",
+      "kind": "internal controlled reference",
+      "real_tools": 18,
+      "controlled_cases": 144,
+      "confusion_matrix": {
+        "tp": 54,
+        "fp": 18,
+        "tn": 54,
+        "fn": 18
+      },
+      "precision": 0.75,
+      "recall": 0.75,
+      "false_positive_rate": 0.25,
+      "independent": false,
+      "limitations": "Synthetic mutations, no independent labels or production validation"
+    },
+    {
+      "id": "mcp-reference-tuned-candidate",
+      "date": "2026-11-29",
+      "kind": "development regression on reused controlled cases",
+      "real_tools": 18,
+      "controlled_cases": 144,
+      "confusion_matrix": {
+        "tp": 72,
+        "fp": 0,
+        "tn": 72,
+        "fn": 0
+      },
+      "precision": 1,
+      "recall": 1,
+      "false_positive_rate": 0,
+      "independent": false,
+      "limitations": "Same reference dataset used during heuristic refinement; not held-out or production accuracy"
+    },
+    {
+      "id": "stripe-mcp-controlled",
+      "date": "2026-11-29",
+      "kind": "controlled inventory benchmark",
+      "controlled_cases": 36,
+      "integrity_mutations_detected": 27,
+      "integrity_mutations_total": 27,
+      "observed_false_positives": 0,
+      "negative_cases": 18,
+      "financial_operations_executed": 0,
+      "independent": false,
+      "limitations": "Controlled sample, not a financial-platform certification or measured production accuracy"
+    }
+  ],
+  "technical_milestone": {
+    "date": "2026-12-01",
+    "engine_version": "0.3.0",
+    "environment": "private",
+    "authenticated_assessment_http_status": 200,
+    "observed_fingerprints": 2,
+    "revoked_key_http_status": 401,
+    "independent": false,
+    "limitations": "Internal synthetic end-to-end test; no public production SLA or independently measured security efficacy"
+  },
+  "sources": [
+    "https://dunavryn.com/research.html",
+    "https://dunavryn.com/developers.html",
+    "https://dunavryn.com/docs/openapi.json",
+    "https://github.com/Vincent-MURPHY/dunavryn-ats-core/actions/runs/46310377579/job/141495182480",
+    "https://github.com/Vincent-MURPHY/dunavryn-ats-core/actions/runs/46318095844/job/141519615960"
+  ]
+}
