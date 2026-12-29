@@ -1,0 +1,25 @@
+name: Retry approved production Pages build
+on:
+  push:
+    branches:
+      - deploy/retry-pages-20261229
+    paths:
+      - .github/workflows/retry-pages-build.yml
+permissions:
+  contents: read
+  pages: write
+jobs:
+  request:
+    if: github.repository == 'Vincent-MURPHY/dunavryn-corporate'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm exact approved main revision and request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_MAIN: c625d2d0ea9046da9701bc68e97f8e1ce5c65697
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          test "$actual" = "$EXPECTED_MAIN"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
