@@ -1,4 +1,4 @@
-# API · GTI / European Intelligence / Trust Evaluation Engine
+# API · GTI / Cyber Intelligence / Trust Evaluation Engine
 
 En production, définissez `DUNAVRYN_API_BASE` sur `https://developer-api.dunavryn.com` et chargez
 `DUNAVRYN_API_KEY` depuis le gestionnaire de secrets de votre serveur. Consultez

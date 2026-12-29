@@ -13,10 +13,10 @@ Base URL `https://developer-api.dunavryn.com`. The OpenAPI 3.1 contract version 
 | `POST /v1/mcp/scanner/free` | Public, explicit consent and rate limits |
 | `POST /v1/mcp/scanner/discover` | `ats.signal.assessment.write`, approved tenant target and explicit consent |
 | `POST /v1/mcp/scanner/discover-public` | `ats.signal.assessment.write`, eligible public HTTPS target and explicit consent |
-| `GET /v1/european-intelligence/advisories` | `eui.advisory.read` and the European Intelligence entitlement |
-| `GET /v1/european-intelligence/cve` | `eui.advisory.read` and the European Intelligence entitlement |
-| `POST /v1/european-intelligence/package` | `eui.package.assess` and the European Intelligence entitlement |
-| `GET /v1/european-intelligence/sources` | `eui.advisory.read` and the European Intelligence entitlement |
+| `GET /v1/european-intelligence/advisories` | `eui.advisory.read` and the Cyber Intelligence entitlement (existing EUI grant) |
+| `GET /v1/european-intelligence/cve` | `eui.advisory.read` and the Cyber Intelligence entitlement (existing EUI grant) |
+| `POST /v1/european-intelligence/package` | `eui.package.assess` and the Cyber Intelligence entitlement (existing EUI grant) |
+| `GET /v1/european-intelligence/sources` | `eui.advisory.read` and the Cyber Intelligence entitlement (existing EUI grant) |
 | `GET /v1/gti/server` | `gti.registry.read` and the Global Trust Index entitlement |
 | `GET /v1/gti/servers` | `gti.registry.read` and the Global Trust Index entitlement |
 | `POST /v1/trust/check` | `tee.assessment.write` and the Trust Evaluation Engine entitlement |
@@ -26,6 +26,6 @@ Use a server-side Developer API key as `Authorization: Bearer <developer-key>` f
 
 ATS Signal accepts 1–20 declared tools with unique, nonempty names and an optional map of approved tool names to lowercase SHA-256 fingerprints. The assessment requires Content-Length and a body no larger than 32,768 bytes. Inspect `fingerprints`, `drift`, `findings`, `status` and `limitations`. Retain `X-Request-ID` for support. When supplied, respect `Retry-After` on rate-limited responses.
 
-Both authenticated discovery operations accept `format=json|markdown`. They inspect declared metadata. The CVE contract lists NVD, CISA KEV and EPSS and reports source availability, evidence and coverage. Package assessment correlates declared exact versions with OSV. The [European Observatory](https://dunavryn.com/european-intelligence.html) is a separate public snapshot. The restricted European Intelligence API has separate source, advisory, CVE and exact package operations with per-source freshness and coverage.
+Both authenticated discovery operations accept `format=json|markdown`. They inspect declared metadata. The CVE contract lists NVD, CISA KEV and EPSS and reports source availability, evidence and coverage. Package assessment correlates declared exact versions with OSV. The [European Observatory](https://dunavryn.com/european-intelligence.html) is a separate public snapshot. The restricted Cyber Intelligence API has separate source, advisory, CVE and exact package operations with per-source freshness and coverage.
 
 Illustrative shell examples appear in the [Quickstart](https://dunavryn.com/docs/quickstart.html). Use the [security guide](https://dunavryn.com/docs/security.html) to interpret results.
