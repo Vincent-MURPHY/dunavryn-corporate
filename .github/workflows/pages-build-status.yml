@@ -1,0 +1,22 @@
+name: Inspect production Pages source and build
+on:
+  push:
+    branches:
+      - deploy/retry-pages-20261229
+    paths:
+      - .github/workflows/pages-build-status.yml
+permissions:
+  pages: read
+jobs:
+  inspect:
+    if: github.repository == 'Vincent-MURPHY/dunavryn-corporate'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read configured source and latest build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,build_type,source,html_url}'
+          gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '{status,commit,created_at,updated_at,error: .error.message}'
