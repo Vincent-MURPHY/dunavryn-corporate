@@ -4,7 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 
 ROOT=Path(__file__).resolve().parents[1]
-PRODUCTS=("Global Trust Index API","European Intelligence API","Trust Evaluation Engine API")
+PRODUCTS=("Global Trust Index API","Cyber Intelligence API","Trust Evaluation Engine API")
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
