@@ -1,4 +1,4 @@
-name: Retry approved production Pages build
+name: Observe approved production Pages build
 on:
   push:
     branches:
@@ -6,20 +6,27 @@ on:
     paths:
       - .github/workflows/retry-pages-build.yml
 permissions:
-  contents: read
-  pages: write
+  pages: read
 jobs:
-  request:
+  observe:
     if: github.repository == 'Vincent-MURPHY/dunavryn-corporate'
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm exact approved main revision and request Pages build
+      - name: Observe latest Pages build for approved commit
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_MAIN: c625d2d0ea9046da9701bc68e97f8e1ce5c65697
         shell: bash
         run: |
           set -euo pipefail
-          actual="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
-          test "$actual" = "$EXPECTED_MAIN"
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in $(seq 1 36); do
+            response="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest")"
+            jq -c '{status,commit,created_at,updated_at,error: .error.message}' <<< "$response"
+            if [[ "$(jq -r '.commit' <<< "$response")" == "$EXPECTED_MAIN" ]]; then
+              status="$(jq -r '.status' <<< "$response")"
+              if [[ "$status" == built ]]; then exit 0; fi
+              if [[ "$status" == errored ]]; then exit 1; fi
+            fi
+            sleep 10
+          done
+          exit 1
