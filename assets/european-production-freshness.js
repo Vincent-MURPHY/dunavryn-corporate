@@ -26,12 +26,14 @@
   const feed = "https://raw.githubusercontent.com/Vincent-MURPHY/dunavryn-corporate/operations/european-freshness-data/assets/european-production-freshness.json";
   const fallback = "/assets/european-production-freshness.json";
   let snapshot;
+  let publishedStatus;
 
   function render() {
     const now = Date.now();
     const verifiedAt = Date.parse(snapshot?.verified_at);
     const valid = snapshot?.schema === "dunavryn.european-production-freshness.v1"
       && snapshot.freshness_ttl_seconds === 3600 && verifiedAt <= now;
+    const statuses = {};
     list.replaceChildren(...Object.entries(sourceNames).map(([id, name]) => {
       const row = valid ? snapshot.sources?.[id] : null;
       const success = Date.parse(row?.last_success_at);
@@ -39,6 +41,7 @@
         && /^[a-f0-9]{64}$/.test(row?.snapshot_sha256 || "");
       const status = !hasEvidence ? "unavailable"
         : row.status === "verified" && now - success < 3600000 ? "fresh" : "stale";
+      statuses[id] = { status, row: hasEvidence ? row : null };
       const item = document.createElement("li");
       const source = document.createElement("strong");
       source.textContent = name;
@@ -54,6 +57,11 @@
       }
       return item;
     }));
+    const signature = JSON.stringify(statuses);
+    if (signature !== publishedStatus) {
+      publishedStatus = signature;
+      document.dispatchEvent(new CustomEvent("dunavryn:production-source-status", { detail: statuses }));
+    }
   }
 
   async function load() {
@@ -67,7 +75,7 @@
         if (candidate.schema === "dunavryn.european-production-freshness.v1"
             && candidate.freshness_ttl_seconds === 3600 && Date.parse(candidate.verified_at) <= Date.now()) {
           if (!snapshot || Date.parse(candidate.verified_at) >= Date.parse(snapshot.verified_at)) snapshot = candidate;
-          break;
+          // Check both sources and retain the newest verified publication.
         }
       } catch {
         // The dated fallback remains independent from the status publication feed.
