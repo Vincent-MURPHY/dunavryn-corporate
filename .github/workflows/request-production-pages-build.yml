@@ -1,0 +1,36 @@
+name: Request production Pages build
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/request-production-pages-build.yml
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: request-production-pages-build
+  cancel-in-progress: false
+jobs:
+  request:
+    if: github.repository_id == '1474849683' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - name: Request Pages build for current production main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          test "$head" = "$GITHUB_SHA"
+          settings="$(gh api "repos/$GITHUB_REPOSITORY/pages")"
+          jq -e '.build_type == "legacy" and .source.branch == "main"' <<< "$settings" >/dev/null
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest")"
+          if jq -e --arg sha "$head" '.commit == $sha and (.status == "built" or .status == "building" or .status == "queued")' <<< "$latest" >/dev/null; then
+            echo "Production commit is already built or building."
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
