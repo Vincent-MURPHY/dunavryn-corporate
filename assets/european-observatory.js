@@ -87,7 +87,7 @@
   function showCollectionSummary(status, publishers, now) {
     const feeds = publishers.flatMap(publisher => publisher.interfaces || []);
     const successes = feeds.map(feed => successfulCollection(feed, now)).filter(time => time !== null);
-    status.textContent = productionLabels.summary + " · ";
+    status.textContent = c.lastCollection + " (archive) · ";
     if (successes.length === 0) {
       status.append(c.unknownDate);
       return;

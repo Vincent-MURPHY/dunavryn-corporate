@@ -140,3 +140,23 @@ for (const language of ["en", "fr"]) {
     await expect(rows.filter({hasText: "CIRCL"}).locator("time")).toHaveAttribute("datetime", success);
   });
 }
+
+for (const language of ["en", "fr"]) {
+  test("publisher cards show current production evidence separately from archive (" + language + ")", async ({page}) => {
+    const current = require("../assets/european-production-freshness.json");
+    await page.route("https://raw.githubusercontent.com/**/european-production-freshness.json", route =>
+      route.fulfill({ json: current, headers: { "Access-Control-Allow-Origin": "*" } }));
+    await page.route("**/v1/observatory/european-intelligence", route => route.fulfill({status: 404}));
+    await page.clock.setFixedTime(new Date(Date.parse(current.verified_at) + 60000));
+    await page.goto(base + (language === "en" ? "/european-intelligence.html" : "/european-intelligence-fr.html"));
+    const panel = page.locator("#source-details");
+    for (const [publisher, feeds] of Object.entries({
+      cert_fr: ["anssi_avis", "anssi_alertes"], cert_eu: ["cert_eu"], euvd: ["euvd"], circl: ["circl"],
+    })) {
+      await page.locator('#publisher-directory button[data-source="' + publisher + '"]').click();
+      for (const id of feeds) await expect(panel).toContainText(current.sources[id].snapshot_sha256);
+      await expect(panel).not.toContainText("null");
+      await expect(panel.locator("details > summary").filter({hasText: language === "fr" ? "Consulter l’instantané historique" : "View historical snapshot"})).toHaveCount(feeds.length);
+    }
+  });
+}
