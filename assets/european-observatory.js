@@ -24,6 +24,16 @@
   let locations = {};
   let selection;
   let loading = false;
+  let productionStatus = {};
+  const productionLabels = language === "fr" ? {
+    current: "Collecte de production", fresh: "Actualisé", stale: "Fraîcheur dépassée", unavailable: "État de production non vérifié",
+    archive: "Consulter l’instantané historique", window: "Enregistrements dans la fenêtre", metadata: "Métadonnées de production — preuves JSON",
+    summary: "Dernière collecte de l’archive", retained: "Enregistrements conservés en production",
+  } : {
+    current: "Production collection", fresh: "Fresh", stale: "Freshness window exceeded", unavailable: "Production status unverified",
+    archive: "View historical snapshot", window: "Records in source window", metadata: "Production metadata — JSON evidence",
+    summary: "Last archive collection", retained: "Records retained in production",
+  };
 
   function el(tag, value, className) {
     const node = document.createElement(tag);
@@ -77,7 +87,7 @@
   function showCollectionSummary(status, publishers, now) {
     const feeds = publishers.flatMap(publisher => publisher.interfaces || []);
     const successes = feeds.map(feed => successfulCollection(feed, now)).filter(time => time !== null);
-    status.textContent = c.lastCollection + " · ";
+    status.textContent = c.lastCollection + " (archive) · ";
     if (successes.length === 0) {
       status.append(c.unknownDate);
       return;
@@ -216,7 +226,12 @@
         : publisher.id === "cert_at" ? c.warnings : c.archive;
       const small = el("small");
       small.append(el("i", null, feeds.length ? "eu-dot" : "eu-dot historical"), document.createTextNode(type));
-      if (feeds.some(feed => collectionFailed(feed, now))) small.append(" · " + c.collectionFailed);
+      const live = feeds.map(feed => productionStatus[feed.id]).filter(item => item?.row);
+      if (live.length) {
+        const state = live.some(item => item.status === "unavailable") ? "unavailable"
+          : live.some(item => item.status === "stale") ? "stale" : "fresh";
+        small.append(" · " + productionLabels[state]);
+      } else if (feeds.some(feed => collectionFailed(feed, now))) small.append(" · " + c.collectionFailed);
       else if (feeds.some(feed => collectionTiming(feed, now) === "collectionDelayed")) small.append(" · " + c.collectionDelayed);
       body.append(small);
       const arrow = el("span", "›", "arrow"); arrow.setAttribute("aria-hidden","true");
@@ -255,7 +270,36 @@
       if (feed.snapshot_sha256 || feed.content_sha256) box.append(el("p", c.proof),
         el("code", feed.snapshot_sha256 || feed.content_sha256));
       box.append(receiptEntries([...(feed.evidence || []), ...(feed.conditional_evidence ? [feed.conditional_evidence] : [])]));
-      group.append(box);
+      const live = productionStatus[feed.id];
+      if (live && live.row) {
+        const row = live.row;
+        const current = el("article");
+        current.append(el("h4", titles[language === "fr" ? 1 : 0]),
+          el("p", productionLabels.current),
+          detailsList([
+            [c.fields[0], row.status === "verified" ? c.success : productionLabels.unavailable],
+            [c.fields[1], productionLabels[live.status]],
+            [c.fields[2], localizedDate(row.last_attempt_at)],
+            [c.fields[3], localizedDate(row.last_success_at)],
+            [c.fields[4], localizedDate(row.publisher_last_update)],
+            [productionLabels.retained, row.retained_records],
+            [productionLabels.window, row.window_records],
+          ]),
+          el("p", c.proof), el("code", row.snapshot_sha256));
+        const source = el("p", undefined, "eu-refs");
+        source.append(official(row.publisher_url, linkLabel(row.publisher_url)));
+        const evidence = el("a", productionLabels.metadata);
+        evidence.href = document.querySelector("#production-source-freshness a")?.href || "/assets/european-production-freshness.json";
+        source.append(evidence);
+        current.append(source);
+        const archived = el("details");
+        archived.append(el("summary", productionLabels.archive), box);
+        current.append(archived);
+        group.append(current);
+      } else {
+        if (live) box.prepend(el("p", productionLabels.unavailable));
+        group.append(box);
+      }
     }
     if (publisher.archive) {
       const a=publisher.archive, box=el("article");
@@ -279,7 +323,7 @@
     const restriction = publisher.publication_scope === "publisher_link_only"
       ? el("p", c.publisherLinkOnlyDescription, "eu-rights-restriction")
       : null;
-    panel.replaceChildren(title,el("p",terms?.[2]),restriction,links,group,rights);
+    panel.replaceChildren(title,el("p",terms?.[2]),...(restriction ? [restriction] : []),links,group,rights);
   }
   function select(id) {
     const publisher = data?.publishers?.find(item=>item.id===id);
@@ -466,6 +510,12 @@
     } finally { loading=false; }
   }
 
+  document.addEventListener("dunavryn:production-source-status", event => {
+    productionStatus = event.detail || {};
+    if (!data) return;
+    directory(qualifiedPublishers(data.publishers), Date.now());
+    if (selection) select(selection);
+  });
   $("vulnerability-filter").addEventListener("input", records);
   $("clear-vulnerability-filter").addEventListener("click", () => {
     $("vulnerability-filter").value=""; records(); $("vulnerability-filter").focus();
