@@ -7,6 +7,8 @@
     "mcp_tool_listings": 1012414,
     "python_candidates": 25096,
     "python_metadata": 24696,
-    "python_release_versions": 160886
-  }
+    "python_release_versions": 160886,
+    "mcp_server_listings": 257162
+  },
+  "server_listings_checkpoint_date": "2026-12-27"
 }

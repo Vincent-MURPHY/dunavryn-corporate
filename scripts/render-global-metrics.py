@@ -13,7 +13,7 @@ DATA = ROOT / "assets/data/global-metrics.json"
 PAGES = tuple(f"{name}{suffix}.html" for name in
               ("index", "global-trust-index", "observatory", "ats-signal", "company")
               for suffix in ("", "-fr"))
-KEYS = frozenset(["web_records_processed","mcp_declarations","mcp_tool_listings","python_candidates","python_metadata","python_release_versions"])
+KEYS = frozenset(["web_records_processed","mcp_declarations","mcp_server_listings","mcp_tool_listings","python_candidates","python_metadata","python_release_versions"])
 HTML = re.compile(r"<!--metric:([a-z_]+):([a-z_]+)-->([^<]*)<!--/metric-->")
 MONTHS_FR = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 MONTHS_EN = "January February March April May June July August September October November December".split()
@@ -21,17 +21,18 @@ MONTHS_EN = "January February March April May June July August September October
 
 def read_public_snapshot(path=DATA):
     data = json.loads(path.read_text(encoding="utf-8"))
-    if set(data) != {"schema_version", "checkpoint_date", "metrics"} or data["schema_version"] != 1:
+    if set(data) != {"schema_version", "checkpoint_date", "server_listings_checkpoint_date", "metrics"} or data["schema_version"] != 1:
         raise ValueError("Invalid public metrics schema")
     day = date.fromisoformat(data["checkpoint_date"])
-    if day > date.today():
+    server_day = date.fromisoformat(data["server_listings_checkpoint_date"])
+    if day > date.today() or server_day > day:
         raise ValueError("Future checkpoint date")
     metrics = data["metrics"]
     if not isinstance(metrics, dict) or set(metrics) != KEYS:
         raise ValueError("Unexpected or missing public metric keys")
     if any(type(n) is not int or n < 0 or n > 10**15 for n in metrics.values()):
         raise ValueError("Invalid public metric count")
-    return day, metrics
+    return day, server_day, metrics
 
 
 def render_number(n, kind, fr):
@@ -61,12 +62,13 @@ def render_number(n, kind, fr):
     raise ValueError(f"Unknown metric format: {kind}")
 
 
-def render_page(source, day, metrics, fr):
+def render_page(source, day, server_day, metrics, fr):
     def replace(match):
         key, kind = match.group(1, 2)
-        if key == "checkpoint_date" and kind == "date":
-            month = (MONTHS_FR if fr else MONTHS_EN)[day.month - 1]
-            value = f"{day.day} {month} {day.year}"
+        if key in ("checkpoint_date", "server_listings_checkpoint_date") and kind == "date":
+            checkpoint = server_day if key == "server_listings_checkpoint_date" else day
+            month = (MONTHS_FR if fr else MONTHS_EN)[checkpoint.month - 1]
+            value = f"{checkpoint.day} {month} {checkpoint.year}"
         else:
             value = render_number(metrics[key], kind, fr)
         return f"<!--metric:{key}:{kind}-->{value}<!--/metric-->"
@@ -81,12 +83,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Reject stale generated HTML")
     args = parser.parse_args()
-    day, metrics = read_public_snapshot()
+    day, server_day, metrics = read_public_snapshot()
     changes = {}
     for name in PAGES:
         path = ROOT / name
         before = path.read_text(encoding="utf-8")
-        after = render_page(before, day, metrics, name.endswith("-fr.html"))
+        after = render_page(before, day, server_day, metrics, name.endswith("-fr.html"))
         if before != after:
             changes[path] = after
     if args.check:
