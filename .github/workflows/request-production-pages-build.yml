@@ -25,10 +25,12 @@ jobs:
         run: |
           set -euo pipefail
           head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
-          test "$head" = "$GITHUB_SHA"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then echo "Main changed: expected $GITHUB_SHA, found $head"; exit 1; fi
           settings="$(gh api "repos/$GITHUB_REPOSITORY/pages")"
-          jq -e '.build_type == "legacy" and .source.branch == "main"' <<< "$settings" >/dev/null
-          latest="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest")"
+          jq '{build_type, source, status}' <<< "$settings"
+          # The API requests a build of the default branch. Never alter Pages settings.
+          jq -e '(.source.branch == "main") or (.source.branch == null)' <<< "$settings" >/dev/null
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" || echo "{}")"
           if jq -e --arg sha "$head" '.commit == $sha and (.status == "built" or .status == "building" or .status == "queued")' <<< "$latest" >/dev/null; then
             echo "Production commit is already built or building."
             exit 0
