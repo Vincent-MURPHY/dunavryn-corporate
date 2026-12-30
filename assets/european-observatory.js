@@ -412,7 +412,16 @@
   }
   function provenance() {
     const panel=$("provenance"), source=data.provenance;
-    panel.replaceChildren(el("p",c.notAttested), detailsList([
+    const live = Object.values(productionStatus).filter(item => item?.row);
+    const latest = live.map(item => Date.parse(item.row.last_success_at)).filter(Number.isFinite);
+    const production = el("div", undefined, "eu-source-registry");
+    production.append(el("h3", productionLabels.current));
+    if (latest.length) production.append(el("p", c.lastCollection + " · " + localizedDate(Math.max(...latest))));
+    else production.append(el("p", productionLabels.unavailable));
+    const evidence = el("a", productionLabels.metadata);
+    evidence.href = document.querySelector("#production-source-freshness a")?.href || "/assets/european-production-freshness.json";
+    production.append(evidence);
+    panel.replaceChildren(production, el("h3", c.archiveProvenance), el("p",c.notAttested), detailsList([
       [c.snapshotTime,localizedDate(data.historical_checked_at)],[c.digest,el("code",source.package_sha256)],
       [c.historicalRun,el("code",source.history_receipt_sha256)],[c.liveReceipt,el("code",source.runtime_receipt_sha256)],
     ],"eu-inline-data"));
@@ -515,6 +524,7 @@
     if (!data) return;
     directory(qualifiedPublishers(data.publishers), Date.now());
     if (selection) select(selection);
+    provenance();
   });
   $("vulnerability-filter").addEventListener("input", records);
   $("clear-vulnerability-filter").addEventListener("click", () => {
