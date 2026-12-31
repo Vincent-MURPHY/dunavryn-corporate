@@ -44,11 +44,11 @@ def render_number(n, kind, fr):
     if kind == "integer":
         return group(n)
     if kind == "billion":
-        return scaled(10**9, 2) + (" Md" if fr else "B")
+        return scaled(10**9, 3) + (" Md" if fr else "B")
     if kind == "billion_floor":
         return group(n // 10**9)
     if kind == "billion_long":
-        return scaled(10**9, 2) + (" milliards" if fr else " Billion")
+        return scaled(10**9, 3) + (" milliards" if fr else " Billion")
     if kind == "million_floor":
         return scaled(10**6, 1, ROUND_DOWN) + (" M+" if fr else "M+")
     if kind == "million_floor_compact":
