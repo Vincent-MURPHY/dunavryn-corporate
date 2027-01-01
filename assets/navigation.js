@@ -98,3 +98,6 @@ for (const selector of document.querySelectorAll('header .lang-switch')) {
   const abbreviation = selector.textContent.trim();
   if (name && abbreviation) selector.setAttribute('aria-label', abbreviation + ' ' + name);
 }
+
+/* Public live demonstration entry point, identical label in both languages. */
+(()=>{const links=document.querySelector('header nav .links');if(!links||links.querySelector('.live-demo-link'))return;const a=document.createElement('a');a.className='live-demo-link';a.href='https://demo.dunavryn.com/';a.textContent='Live Demo';links.insertBefore(a,links.querySelector('.signin-menu'));})();
