@@ -98,3 +98,24 @@ for (const selector of document.querySelectorAll('header .lang-switch')) {
   const abbreviation = selector.textContent.trim();
   if (name && abbreviation) selector.setAttribute('aria-label', abbreviation + ' ' + name);
 }
+
+/* Live Demo: after Sign in and before the EN/FR selector. Release only after the
+   production demonstration has passed its hosted live API gate. */
+(()=>{
+  const nav=document.querySelector('body > header nav');
+  if(!nav||nav.querySelector('.live-demo-nav'))return;
+  const fr=document.documentElement.lang.toLowerCase().startsWith('fr');
+  const a=document.createElement('a');
+  a.className='live-demo-nav';
+  a.href='https://demo.dunavryn.com/';
+  a.textContent=fr?'Démo en direct':'Live Demo';
+  const signIn=nav.querySelector('.signin-menu');
+  if(signIn)signIn.insertAdjacentElement('afterend',a);
+  else {
+    const language=nav.querySelector('.lang-switch,.lang-current');
+    if(language)language.insertAdjacentElement('beforebegin',a);else nav.append(a);
+  }
+  const style=document.createElement('style');
+  style.textContent='body > header nav a.live-demo-nav{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box;padding:.65rem .95rem;border:1px solid #4055a5;border-radius:999px;background:#eef1ff;color:#344a9b;text-decoration:none;font-weight:650;font-size:clamp(12px,1vw,15px);line-height:1.15;flex-shrink:0}body > header nav a.live-demo-nav:hover{background:#e2e8ff}body > header nav a.live-demo-nav:focus-visible{outline:2px solid #4055a5;outline-offset:3px}@media(max-width:600px){body > header nav a.live-demo-nav{padding:.5rem .65rem;font-size:12px}}';
+  document.head.append(style);
+})();
