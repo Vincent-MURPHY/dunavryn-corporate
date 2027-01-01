@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checkpoint_date": "2026-12-31",
+  "checkpoint_date": "2027-01-01",
   "metrics": {
-    "web_records_processed": 191318000000,
-    "mcp_declarations": 1503283,
+    "web_records_processed": 206361693234,
+    "mcp_declarations": 1628303,
     "mcp_tool_listings": 1012414,
     "python_candidates": 25096,
     "python_metadata": 24696,
     "python_release_versions": 160886,
-    "mcp_server_listings": 257162
+    "mcp_server_listings": 258804
   },
-  "server_listings_checkpoint_date": "2026-12-27"
+  "server_listings_checkpoint_date": "2027-01-01"
 }
