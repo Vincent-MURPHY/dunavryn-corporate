@@ -101,3 +101,5 @@ for (const selector of document.querySelectorAll('header .lang-switch')) {
 
 /* Public live demonstration entry point, identical label in both languages. */
 (()=>{const links=document.querySelector('header nav .links');if(!links||links.querySelector('.live-demo-link'))return;const a=document.createElement('a');a.className='live-demo-link';a.href='https://demo.dunavryn.com/';a.textContent='Live Demo';links.insertBefore(a,links.querySelector('.signin-menu'));})();
+
+;(()=>{function press(){const fr=document.documentElement.lang.startsWith('fr');for(const d of document.querySelectorAll('header details')){if(!/^(Company|Entreprise)$/.test(d.querySelector('summary')?.textContent.trim()))continue;const box=d.querySelector('div');if(box&&!box.querySelector('a[href$="press.html"],a[href$="press-fr.html"]')){const a=document.createElement('a');a.href=fr?'/press-fr.html':'/press.html';a.textContent=fr?'Espace Presse':'Press Centre';box.append(a);}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',press);else press();})();
