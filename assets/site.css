@@ -178,3 +178,24 @@ body:not(.lab) > :is(main,section,.hero,.subhero) .cards article > *{margin-bott
 
 footer #contact a{color:var(--ivory);text-decoration:underline}
 .forest pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* French desktop navigation — single-line hotfix */
+@media(min-width:1051px){
+  html[lang="fr"] body > header nav.wrap{
+    gap:8px;
+    max-width:1440px;
+    width:96%;
+  }
+  html[lang="fr"] body > header nav .links{
+    flex-wrap:nowrap;
+    gap:8px;
+    align-items:center;
+  }
+  html[lang="fr"] body > header nav .links > *,
+  html[lang="fr"] body > header nav .navcta{
+    white-space:nowrap;
+  }
+  html[lang="fr"] body > header nav .links .signin-menu > summary{
+    padding:9px 10px;
+  }
+}
